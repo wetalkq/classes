@@ -183,6 +183,7 @@
   }
   .flip-back{
     background:linear-gradient(155deg, var(--navy-deep) 0%, var(--navy) 100%);
+    transform:rotateY(180deg);
   }
   .flip-ipa{
     color:var(--cream-text);
@@ -640,9 +641,17 @@ if('speechSynthesis' in window){
   window.speechSynthesis.onvoiceschanged = loadVoices;
 }
 
+window.__ttsQueue = window.__ttsQueue || [];
 function speak(text){
   if(!('speechSynthesis' in window)) return;
   const synth = window.speechSynthesis;
+  // Cancel and speak synchronously, in the same click handler call —
+  // iOS Safari only allows speechSynthesis.speak() while it's still
+  // inside the original user-gesture call stack; any setTimeout/delay
+  // here causes it to silently refuse to play.
+  if(synth.speaking || synth.pending){
+    synth.cancel();
+  }
   const utter = new SpeechSynthesisUtterance(text);
   utter.lang = 'en-GB';
   utter.rate = 0.95;
@@ -650,14 +659,11 @@ function speak(text){
   const voices = cachedVoices.length ? cachedVoices : synth.getVoices();
   const gbVoice = voices.find(v => /en[-_]gb/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
   if(gbVoice) utter.voice = gbVoice;
-
-  const doSpeak = () => synth.speak(utter);
-  if(synth.speaking || synth.pending){
-    synth.cancel();
-    setTimeout(doSpeak, 80);
-  } else {
-    doSpeak();
-  }
+  // Keep a reference so the browser doesn't garbage-collect the
+  // utterance mid-speech (a known Chrome/WebKit bug that cuts audio off).
+  window.__ttsQueue.push(utter);
+  if(window.__ttsQueue.length > 5) window.__ttsQueue.shift();
+  synth.speak(utter);
 }
 
 /* ============ RENDER: VOCAB FLIP CARDS ============ */
