@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conditionals 0-1-2-3: Movie Edition — We Talk</title>
+<style>
+  :root{
+    --bg:#15110e;
+    --bg-alt:#1d1713;
+    --card:#241c17;
+    --gold:#c9a227;
+    --gold-bright:#e8c25a;
+    --red:#8f1d1d;
+    --red-bright:#b5312f;
+    --cream:#f1e8d8;
+    --cream-dim:#bdb09a;
+    --border:#3d3127;
+    --correct:#4f9d5c;
+    --wrong:#b5312f;
+  }
+  *{box-sizing:border-box;}
+  body{
+    font-family:'TNR','Times New Roman',serif;
+    background:
+      radial-gradient(ellipse at top, #2a2018 0%, var(--bg) 55%);
+    color:var(--cream);
+    margin:0;
+    padding:30px 16px 70px;
+    font-size:19px;
+    line-height:1.55;
+  }
+  .wrap{max-width:920px;margin:0 auto;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    text-align:center;
+    margin-bottom:34px;
+    padding:38px 20px 30px;
+    border:1px solid var(--gold);
+    border-radius:4px;
+    background:linear-gradient(180deg, #221a13 0%, #18120d 100%);
+    position:relative;
+  }
+  header::before{
+    content:"— ★ —";
+    display:block;
+    color:var(--gold);
+    letter-spacing:6px;
+    font-size:14px;
+    margin-bottom:14px;
+  }
+  h1{
+    margin:0 0 10px;
+    font-size:38px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--gold-bright);
+    text-shadow:0 0 18px rgba(201,162,39,0.35);
+  }
+  .subtitle{
+    color:var(--cream-dim);
+    font-style:italic;
+    font-size:18px;
+  }
+  .badge-row{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-top:18px;
+    flex-wrap:wrap;
+  }
+  .badge{
+    background:var(--red);
+    color:var(--cream);
+    padding:5px 16px;
+    border-radius:2px;
+    font-size:14px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    border:1px solid var(--gold);
+  }
+
+  /* ---------- SECTION ---------- */
+  .section{
+    margin-bottom:44px;
+  }
+  .section-title{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:18px;
+  }
+  .section-title .reel{
+    font-size:26px;
+  }
+  .section-title h2{
+    margin:0;
+    font-size:26px;
+    color:var(--gold-bright);
+    letter-spacing:1px;
+    text-transform:uppercase;
+    border-bottom:2px solid var(--gold);
+    padding-bottom:6px;
+    flex:1;
+  }
+  .note{
+    background:var(--bg-alt);
+    border-left:3px solid var(--gold);
+    padding:12px 18px;
+    margin:14px 0 22px;
+    font-style:italic;
+    color:var(--cream-dim);
+    font-size:16.5px;
+  }
+
+  /* ---------- VOCAB CARDS ---------- */
+  .vocab-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+    gap:14px;
+  }
+  .vocab-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:4px;
+    padding:14px 16px;
+    border-top:3px solid var(--gold);
+  }
+  .vocab-term{
+    font-weight:bold;
+    color:var(--gold-bright);
+    font-size:19px;
+  }
+  .vocab-ru{
+    color:var(--cream-dim);
+    font-size:15.5px;
+    display:block;
+    margin:3px 0 6px;
+  }
+  .vocab-ex{
+    font-style:italic;
+    font-size:15.5px;
+    color:var(--cream);
+  }
+
+  /* ---------- GRAMMAR TABLE ---------- */
+  .cond-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:4px;
+    margin-bottom:14px;
+    overflow:hidden;
+  }
+  .cond-head{
+    background:var(--red);
+    padding:10px 18px;
+    font-size:19px;
+    letter-spacing:1px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .cond-head .formula{
+    font-size:15px;
+    color:var(--cream-dim);
+    font-style:italic;
+  }
+  .cond-body{padding:14px 18px;}
+  .cond-body .ex{
+    display:block;
+    margin-top:6px;
+    font-style:italic;
+    color:var(--cream-dim);
+    font-size:16px;
+  }
+
+  /* ---------- EXERCISE ITEMS ---------- */
+  .ex-item{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:4px;
+    padding:14px 18px;
+    margin-bottom:12px;
+  }
+  .ex-num{
+    color:var(--gold);
+    font-weight:bold;
+    margin-right:6px;
+  }
+  select.gap-select{
+    font-family:inherit;
+    font-size:17px;
+    background:var(--bg-alt);
+    color:var(--cream);
+    border:1px solid var(--gold);
+    border-radius:3px;
+    padding:3px 8px;
+    margin:0 4px;
+  }
+  select.gap-select.correct{border-color:var(--correct); color:var(--correct);}
+  select.gap-select.wrong{border-color:var(--wrong); color:var(--wrong);}
+
+  .type-btns{
+    display:flex;
+    gap:8px;
+    margin-top:10px;
+    flex-wrap:wrap;
+  }
+  .type-btn{
+    background:var(--bg-alt);
+    color:var(--cream);
+    border:1px solid var(--gold);
+    border-radius:20px;
+    padding:6px 18px;
+    font-family:inherit;
+    font-size:16px;
+    cursor:pointer;
+  }
+  .type-btn:hover{background:#2a2016;}
+  .type-btn.correct{background:var(--correct); border-color:var(--correct); color:#fff;}
+  .type-btn.wrong{background:var(--wrong); border-color:var(--wrong); color:#fff;}
+  .type-btn[disabled]{cursor:default;}
+
+  .reveal-card .ru-prompt{
+    color:var(--cream);
+  }
+  .reveal-card .req-type{
+    display:inline-block;
+    background:var(--red);
+    color:var(--cream);
+    font-size:13px;
+    padding:2px 10px;
+    border-radius:10px;
+    margin-left:8px;
+    vertical-align:middle;
+  }
+  .reveal-btn{
+    background:none;
+    border:1px solid var(--gold);
+    color:var(--gold-bright);
+    border-radius:20px;
+    padding:4px 16px;
+    font-family:inherit;
+    font-size:15px;
+    cursor:pointer;
+    margin-top:10px;
+  }
+  .reveal-answer{
+    display:none;
+    margin-top:10px;
+    padding-top:10px;
+    border-top:1px dashed var(--border);
+    color:var(--gold-bright);
+    font-style:italic;
+  }
+  .reveal-answer.shown{display:block;}
+
+  /* ---------- DIALOGUE ---------- */
+  .dialogue{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:4px;
+    padding:20px 24px;
+  }
+  .line{margin-bottom:12px;}
+  .speaker{
+    color:var(--gold-bright);
+    font-weight:bold;
+    margin-right:6px;
+  }
+  .highlight{
+    color:var(--red-bright);
+    font-weight:bold;
+  }
+
+  /* ---------- SPEAKING CARDS ---------- */
+  .speak-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(270px,1fr));
+    gap:16px;
+  }
+  .speak-card{
+    background:linear-gradient(160deg, #241c17 0%, #1b1510 100%);
+    border:1px solid var(--gold);
+    border-radius:4px;
+    padding:18px 20px;
+    position:relative;
+  }
+  .speak-num{
+    position:absolute;
+    top:-12px;
+    left:16px;
+    background:var(--red);
+    color:var(--cream);
+    border:1px solid var(--gold);
+    border-radius:50%;
+    width:30px;
+    height:30px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:15px;
+  }
+  .speak-type{
+    display:inline-block;
+    background:var(--bg-alt);
+    border:1px solid var(--gold);
+    color:var(--gold-bright);
+    font-size:13px;
+    padding:2px 10px;
+    border-radius:10px;
+    margin-bottom:8px;
+  }
+
+  /* ---------- SCORE / BUTTONS ---------- */
+  .btn-row{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    margin:18px 0 6px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    background:var(--red);
+    color:var(--cream);
+    border:1px solid var(--gold);
+    padding:10px 28px;
+    border-radius:24px;
+    font-size:17px;
+    font-family:inherit;
+    cursor:pointer;
+    letter-spacing:1px;
+  }
+  .btn:hover{background:var(--red-bright);}
+  .score-box{
+    text-align:center;
+    font-size:18px;
+    color:var(--gold-bright);
+    margin-top:10px;
+    min-height:26px;
+  }
+
+  footer{
+    text-align:center;
+    margin-top:50px;
+    color:var(--cream-dim);
+    font-size:15px;
+    font-style:italic;
+    letter-spacing:1px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Conditionals: Movie Edition</h1>
+    <div class="subtitle">0 · 1 · 2 · 3 — грамматика через мир кино</div>
+    <div class="badge-row">
+      <span class="badge">Уровень B1</span>
+      <span class="badge">~60 минут</span>
+      <span class="badge">We Talk</span>
+    </div>
+  </header>
+
+  <!-- ================= VOCAB ================= -->
+  <div class="section">
+    <div class="section-title"><span class="reel">🎬</span><h2>Киноплощадка: словарь</h2></div>
+    <div class="note">Эти слова и фразы понадобятся во всех упражнениях ниже — используем их, когда говорим про сюжет, актёров и впечатления от фильма.</div>
+    <div class="vocab-grid" id="vocabGrid"></div>
+  </div>
+
+  <!-- ================= GRAMMAR ================= -->
+  <div class="section">
+    <div class="section-title"><span class="reel">🎞️</span><h2>Грамматика: Conditionals 0-1-2-3</h2></div>
+    <div id="grammarGrid"></div>
+  </div>
+
+  <!-- ================= EXERCISE 1 ================= -->
+  <div class="section">
+    <div class="section-title"><span class="reel">🍿</span><h2>Упражнение 1 — выбери правильную форму</h2></div>
+    <div class="note">В каждом предложении выбери из выпадающего списка правильную форму глагола.</div>
+    <div id="gapFillList"></div>
+    <div class="btn-row"><button class="btn" id="checkGaps">Проверить</button></div>
+    <div class="score-box" id="gapScore"></div>
+  </div>
+
+  <!-- ================= EXERCISE 2 ================= -->
+  <div class="section">
+    <div class="section-title"><span class="reel">🏆</span><h2>Упражнение 2 — определи тип Conditional</h2></div>
+    <div class="note">Прочитай предложение и нажми на кнопку с правильным типом условного предложения (0, 1, 2 или 3).</div>
+    <div id="typeList"></div>
+    <div class="score-box" id="typeScore"></div>
+  </div>
+
+  <!-- ================= EXERCISE 3 ================= -->
+  <div class="section">
+    <div class="section-title"><span class="reel">📝</span><h2>Упражнение 3 — переведи предложение</h2></div>
+    <div class="note">Переведи предложение на английский, используя указанный тип Conditional. Потом нажми «Показать ответ» и сравни со своим вариантом.</div>
+    <div id="translateList"></div>
+  </div>
+
+  <!-- ================= DIALOGUE ================= -->
+  <div class="section">
+    <div class="section-title"><span class="reel">🎥</span><h2>Диалог: после кинотеатра</h2></div>
+    <div class="note">Прочитайте диалог в парах. Выделенным — все использованные Conditionals. Обсудите, какой тип в каждой реплике.</div>
+    <div class="dialogue" id="dialogueBox"></div>
+  </div>
+
+  <!-- ================= SPEAKING CARDS ================= -->
+  <div class="section">
+    <div class="section-title"><span class="reel">🗣️</span><h2>Разговорные карточки</h2></div>
+    <div class="note">Работайте в парах. Отвечайте на вопрос партнёра полным предложением, используя указанный тип Conditional.</div>
+    <div class="speak-grid" id="speakGrid"></div>
+  </div>
+
+  <footer>We Talk · we-talk.ru</footer>
+</div>
+
+<script>
+/* ============ DATA ============ */
+
+const vocab = [
+  {term:"plot", ru:"сюжет", ex:"The plot was full of unexpected twists."},
+  {term:"a plot twist", ru:"неожиданный поворот сюжета", ex:"Nobody expected that plot twist at the end."},
+  {term:"cast", ru:"актёрский состав", ex:"The cast includes several famous actors."},
+  {term:"director", ru:"режиссёр", ex:"The director is known for his action films."},
+  {term:"special effects", ru:"спецэффекты", ex:"The special effects were absolutely stunning."},
+  {term:"soundtrack", ru:"саундтрек", ex:"The soundtrack perfectly matched the mood of the film."},
+  {term:"a box-office hit", ru:"кассовый хит", ex:"The film became a box-office hit in its first week."},
+  {term:"a low-budget film", ru:"малобюджетный фильм", ex:"It was a low-budget film, but it was very successful."},
+  {term:"critically acclaimed", ru:"высоко оценённый критиками", ex:"The movie was critically acclaimed for its originality."},
+  {term:"a tear-jerker", ru:"слёзовыжимательный фильм", ex:"Bring tissues — it's a real tear-jerker."},
+  {term:"nail-biting", ru:"держащий в напряжении", ex:"The ending was absolutely nail-biting."},
+  {term:"a predictable ending", ru:"предсказуемая концовка", ex:"Unfortunately, the ending was quite predictable."},
+  {term:"well-written dialogue", ru:"хорошо прописанные диалоги", ex:"The characters had well-written dialogue."},
+  {term:"an award-winning performance", ru:"отмеченная наградами игра", ex:"She gave an award-winning performance."},
+  {term:"a sequel", ru:"сиквел, продолжение", ex:"The studio has already announced a sequel."}
+];
+
+const grammar = [
+  {num:"0", name:"Zero Conditional", formula:"If + Present Simple, Present Simple", desc:"общие истины и факты о кино", examples:[
+    "If a film has a weak plot, it usually fails at the box office.",
+    "If critics love a movie, it often becomes popular."
+  ]},
+  {num:"1", name:"First Conditional", formula:"If + Present Simple, will + infinitive", desc:"реальная ситуация в будущем", examples:[
+    "If this film wins an award, the director will be thrilled.",
+    "If you watch the trailer, you'll want to see the whole film."
+  ]},
+  {num:"2", name:"Second Conditional", formula:"If + Past Simple, would + infinitive", desc:"нереальная/гипотетическая ситуация в настоящем", examples:[
+    "If I were a director, I would make more comedies.",
+    "If this film had a bigger budget, it would look even better."
+  ]},
+  {num:"3", name:"Third Conditional", formula:"If + Past Perfect, would have + V3", desc:"нереальная ситуация в прошлом (сожаление)", examples:[
+    "If the actors had rehearsed more, the scene would have been better.",
+    "If I had watched the trailer, I wouldn't have been so surprised by the ending."
+  ]}
+];
+
+const gapItems = [
+  {text:["If this film ", " the Oscar, the whole team will celebrate."], options:["win","wins","won","had won"], correct:"wins"},
+  {text:["If I ", " the director, I would cast different actors."], options:["am","was","were","be"], correct:"were"},
+  {text:["If the special effects ", " cheap, audiences usually criticise the film."], options:["look","looks","looked","will look"], correct:"look"},
+  {text:["If they ", " more, the final scene would have been much better."], options:["rehearse","rehearsed","had rehearsed","have rehearsed"], correct:"had rehearsed"},
+  {text:["If you ", " the trailer, you won't know what to expect."], options:["don't watch","didn't watch","haven't watched","not watch"], correct:"don't watch"},
+  {text:["If this movie ", " a bigger budget, it would look even more impressive."], options:["has","had","have","will have"], correct:"had"},
+  {text:["If a director ", " a talented cast, the performances are usually convincing."], options:["chooses","chose","had chosen","will choose"], correct:"chooses"},
+  {text:["If I ", " about the plot twist earlier, I wouldn't have been so shocked."], options:["know","knew","had known","have known"], correct:"had known"}
+];
+
+const typeItems = [
+  {sentence:"If the film is too long, people usually lose interest.", correct:"0"},
+  {sentence:"If she stars in the sequel, ticket sales will increase.", correct:"1"},
+  {sentence:"If I had more free time, I would watch more classic films.", correct:"2"},
+  {sentence:"If the director had chosen a different ending, fans would have reacted differently.", correct:"3"},
+  {sentence:"If a movie has stunning visuals, it often gets nominated for awards.", correct:"0"},
+  {sentence:"If you don't like the first half, you probably won't enjoy the rest.", correct:"1"},
+  {sentence:"If this were my film, I would cut the final scene.", correct:"2"},
+  {sentence:"If the studio had promoted the film better, it would have earned more money.", correct:"3"}
+];
+
+const translateItems = [
+  {type:"0", ru:"Если актёр играет плохо, зрителям это не нравится.", en:"If an actor acts badly, audiences don't like it."},
+  {type:"1", ru:"Если этот фильм станет хитом, студия снимет сиквел.", en:"If this film becomes a hit, the studio will make a sequel."},
+  {type:"2", ru:"Если бы у меня было больше денег, я бы снял свой собственный фильм.", en:"If I had more money, I would make my own film."},
+  {type:"3", ru:"Если бы режиссёр выбрал другого актёра, фильм получился бы лучше.", en:"If the director had chosen a different actor, the film would have been better."},
+  {type:"1", ru:"Если ты посмотришь этот фильм, ты будешь плакать.", en:"If you watch this film, you will cry."},
+  {type:"2", ru:"Если бы сюжет был более захватывающим, фильм был бы более популярным.", en:"If the plot were more gripping, the film would be more popular."}
+];
+
+const dialogue = [
+  {speaker:"A", text:"Have you seen the new thriller yet?"},
+  {speaker:"B", text:"Not yet, but <span class=\"highlight\">if the reviews are good, I'll</span> definitely watch it this weekend."},
+  {speaker:"A", text:"Honestly, the plot twist at the end is incredible. <span class=\"highlight\">If you don't see it coming, you'll</span> probably scream."},
+  {speaker:"B", text:"Really? <span class=\"highlight\">If I were you, I'd</span> avoid any spoilers before watching it."},
+  {speaker:"A", text:"Don't worry, I won't tell you anything. But <span class=\"highlight\">if the director hadn't cast</span> that actress, the film <span class=\"highlight\">wouldn't have been</span> half as good."},
+  {speaker:"B", text:"I heard the special effects are amazing too."},
+  {speaker:"A", text:"They are. <span class=\"highlight\">If a film has</span> effects like that, it usually becomes a box-office hit."},
+  {speaker:"B", text:"What about the soundtrack?"},
+  {speaker:"A", text:"It's brilliant. <span class=\"highlight\">If I had more free time, I would</span> listen to it every day."},
+  {speaker:"B", text:"Sounds like I need to clear my schedule. <span class=\"highlight\">If this film wins an award, I</span> definitely want to say I saw it in the cinema."},
+  {speaker:"A", text:"Exactly! And <span class=\"highlight\">if we go together, we can</span> discuss the plot twist afterwards."},
+  {speaker:"B", text:"Deal. <span class=\"highlight\">If the tickets aren't sold out, let's</span> go tomorrow."}
+];
+
+const speakCards = [
+  {type:"0", q:"What usually happens if a film has a predictable ending? Discuss using a Zero Conditional."},
+  {type:"1", q:"Think of a movie you want to watch. What will happen if you watch it this weekend?"},
+  {type:"2", q:"If you were a famous director, what kind of films would you make? Why?"},
+  {type:"3", q:"Think of a film you didn't enjoy. What would have made it better, in your opinion?"},
+  {type:"1", q:"If this film franchise makes a new sequel, will you watch it? Why / why not?"},
+  {type:"2", q:"If you could rewrite the ending of any movie, which film would you choose and what would you change?"},
+  {type:"0", q:"What usually happens if critics give a film bad reviews?"},
+  {type:"3", q:"Think about an award-winning film. What would have happened if a different actor had played the lead role?"}
+];
+
+/* ============ RENDER: VOCAB ============ */
+const vocabGrid = document.getElementById('vocabGrid');
+vocab.forEach(v => {
+  const card = document.createElement('div');
+  card.className = 'vocab-card';
+  card.innerHTML = '<span class="vocab-term">' + v.term + '</span>' +
+    '<span class="vocab-ru">' + v.ru + '</span>' +
+    '<span class="vocab-ex">' + v.ex + '</span>';
+  vocabGrid.appendChild(card);
+});
+
+/* ============ RENDER: GRAMMAR ============ */
+const grammarGrid = document.getElementById('grammarGrid');
+grammar.forEach(g => {
+  const card = document.createElement('div');
+  card.className = 'cond-card';
+  card.innerHTML =
+    '<div class="cond-head"><span>Type ' + g.num + ' — ' + g.name + '</span><span class="formula">' + g.formula + '</span></div>' +
+    '<div class="cond-body">' + g.desc +
+    g.examples.map(e => '<span class="ex">' + e + '</span>').join('') +
+    '</div>';
+  grammarGrid.appendChild(card);
+});
+
+/* ============ RENDER: GAP FILL ============ */
+const gapFillList = document.getElementById('gapFillList');
+gapItems.forEach((item, i) => {
+  const div = document.createElement('div');
+  div.className = 'ex-item';
+  const select = document.createElement('select');
+  select.className = 'gap-select';
+  select.id = 'gap-' + i;
+  const shuffled = [...item.options];
+  shuffled.forEach(opt => {
+    const o = document.createElement('option');
+    o.value = opt;
+    o.textContent = opt;
+    select.appendChild(o);
+  });
+  select.selectedIndex = -1;
+
+  div.innerHTML = '<span class="ex-num">' + (i+1) + '.</span>' + item.text[0];
+  div.appendChild(select);
+  const after = document.createElement('span');
+  after.textContent = item.text[1];
+  div.appendChild(after);
+  gapFillList.appendChild(div);
+});
+
+document.getElementById('checkGaps').addEventListener('click', () => {
+  let correctCount = 0;
+  gapItems.forEach((item, i) => {
+    const select = document.getElementById('gap-' + i);
+    if(select.value === item.correct){
+      select.classList.add('correct');
+      select.classList.remove('wrong');
+      correctCount++;
+    } else {
+      select.classList.add('wrong');
+      select.classList.remove('correct');
+    }
+  });
+  document.getElementById('gapScore').textContent = 'Результат: ' + correctCount + ' / ' + gapItems.length;
+});
+
+/* ============ RENDER: TYPE IDENTIFICATION ============ */
+const typeList = document.getElementById('typeList');
+let typeCorrectCount = 0;
+typeItems.forEach((item, i) => {
+  const div = document.createElement('div');
+  div.className = 'ex-item';
+  const btnsHtml = ['0','1','2','3'].map(t =>
+    '<button class="type-btn" data-type="' + t + '" data-index="' + i + '">Type ' + t + '</button>'
+  ).join('');
+  div.innerHTML = '<span class="ex-num">' + (i+1) + '.</span>' + item.sentence +
+    '<div class="type-btns">' + btnsHtml + '</div>';
+  typeList.appendChild(div);
+});
+
+typeList.addEventListener('click', (e) => {
+  if(!e.target.classList.contains('type-btn')) return;
+  const btn = e.target;
+  if(btn.disabled) return;
+  const index = parseInt(btn.dataset.index, 10);
+  const chosen = btn.dataset.type;
+  const correct = typeItems[index].correct;
+  const group = btn.parentElement.querySelectorAll('.type-btn');
+  group.forEach(b => b.disabled = true);
+  if(chosen === correct){
+    btn.classList.add('correct');
+    typeCorrectCount++;
+  } else {
+    btn.classList.add('wrong');
+    group.forEach(b => { if(b.dataset.type === correct) b.classList.add('correct'); });
+  }
+  document.getElementById('typeScore').textContent = 'Отвечено верно: ' + typeCorrectCount + ' / ' + typeItems.length;
+});
+
+/* ============ RENDER: TRANSLATE ============ */
+const translateList = document.getElementById('translateList');
+translateItems.forEach((item, i) => {
+  const div = document.createElement('div');
+  div.className = 'ex-item reveal-card';
+  div.innerHTML =
+    '<span class="ex-num">' + (i+1) + '.</span>' +
+    '<span class="ru-prompt">' + item.ru + '</span>' +
+    '<span class="req-type">Type ' + item.type + '</span>' +
+    '<br><button class="reveal-btn" data-index="' + i + '">Показать ответ</button>' +
+    '<div class="reveal-answer" id="answer-' + i + '">' + item.en + '</div>';
+  translateList.appendChild(div);
+});
+
+translateList.addEventListener('click', (e) => {
+  if(!e.target.classList.contains('reveal-btn')) return;
+  const index = e.target.dataset.index;
+  document.getElementById('answer-' + index).classList.toggle('shown');
+});
+
+/* ============ RENDER: DIALOGUE ============ */
+const dialogueBox = document.getElementById('dialogueBox');
+dialogue.forEach(d => {
+  const p = document.createElement('div');
+  p.className = 'line';
+  p.innerHTML = '<span class="speaker">' + d.speaker + ':</span>' + d.text;
+  dialogueBox.appendChild(p);
+});
+
+/* ============ RENDER: SPEAKING CARDS ============ */
+const speakGrid = document.getElementById('speakGrid');
+speakCards.forEach((c, i) => {
+  const card = document.createElement('div');
+  card.className = 'speak-card';
+  card.innerHTML =
+    '<span class="speak-num">' + (i+1) + '</span>' +
+    '<span class="speak-type">Type ' + c.type + '</span><br>' +
+    c.q;
+  speakGrid.appendChild(card);
+});
+</script>
+</body>
+</html>
