@@ -114,33 +114,92 @@
     font-size:16.5px;
   }
 
-  /* ---------- VOCAB CARDS ---------- */
+  /* ---------- VOCAB FLIP CARDS ---------- */
   .vocab-grid{
     display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
-    gap:14px;
+    grid-template-columns:repeat(auto-fit, minmax(230px,1fr));
+    gap:16px;
   }
-  .vocab-card{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:4px;
-    padding:14px 16px;
-    border-top:3px solid var(--gold);
+  .flip-card{
+    perspective:1200px;
+    height:190px;
   }
-  .vocab-term{
+  .flip-inner{
+    position:relative;
+    width:100%;
+    height:100%;
+    transition:transform 0.5s;
+    transform-style:preserve-3d;
+    cursor:pointer;
+  }
+  .flip-card.flipped .flip-inner{
+    transform:rotateY(180deg);
+  }
+  .flip-front, .flip-back{
+    position:absolute;
+    width:100%;
+    height:100%;
+    backface-visibility:hidden;
+    border-radius:6px;
+    border:1px solid var(--gold);
+    padding:16px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+  }
+  .flip-front{
+    background:linear-gradient(155deg, #2c2016 0%, #1c140e 100%);
+  }
+  .flip-card:nth-child(3n+2) .flip-front{
+    background:linear-gradient(155deg, #33201c 0%, #1c140e 100%);
+  }
+  .flip-card:nth-child(3n+3) .flip-front{
+    background:linear-gradient(155deg, #241f14 0%, #1c140e 100%);
+  }
+  .flip-term{
+    font-size:21px;
     font-weight:bold;
     color:var(--gold-bright);
-    font-size:19px;
+    margin-bottom:6px;
   }
-  .vocab-ru{
+  .speak-icon{
+    background:none;
+    border:1px solid var(--gold);
+    color:var(--gold-bright);
+    border-radius:50%;
+    width:36px;
+    height:36px;
+    font-size:17px;
+    cursor:pointer;
+    margin-top:8px;
+  }
+  .speak-icon:hover{background:rgba(201,162,39,0.15);}
+  .flip-hint{
+    position:absolute;
+    bottom:8px;
+    font-size:12px;
     color:var(--cream-dim);
-    font-size:15.5px;
-    display:block;
-    margin:3px 0 6px;
-  }
-  .vocab-ex{
     font-style:italic;
-    font-size:15.5px;
+  }
+  .flip-back{
+    background:var(--card);
+    transform:rotateY(180deg);
+  }
+  .flip-ipa{
+    color:var(--gold-bright);
+    font-size:16px;
+    margin-bottom:4px;
+  }
+  .flip-ru{
+    color:var(--cream-dim);
+    font-size:15px;
+    margin-bottom:8px;
+  }
+  .flip-ex{
+    font-style:italic;
+    font-size:14.5px;
     color:var(--cream);
   }
 
@@ -367,7 +426,7 @@
   <!-- ================= VOCAB ================= -->
   <div class="section">
     <div class="section-title"><span class="reel">🎬</span><h2>Киноплощадка: словарь</h2></div>
-    <div class="note">Эти слова и фразы понадобятся во всех упражнениях ниже — используем их, когда говорим про сюжет, актёров и впечатления от фильма.</div>
+    <div class="note">Нажми на карточку, чтобы увидеть перевод, транскрипцию и пример. Нажми на 🔊, чтобы услышать произношение. Эти слова понадобятся во всех упражнениях ниже.</div>
     <div class="vocab-grid" id="vocabGrid"></div>
   </div>
 
@@ -422,21 +481,21 @@
 /* ============ DATA ============ */
 
 const vocab = [
-  {term:"plot", ru:"сюжет", ex:"The plot was full of unexpected twists."},
-  {term:"a plot twist", ru:"неожиданный поворот сюжета", ex:"Nobody expected that plot twist at the end."},
-  {term:"cast", ru:"актёрский состав", ex:"The cast includes several famous actors."},
-  {term:"director", ru:"режиссёр", ex:"The director is known for his action films."},
-  {term:"special effects", ru:"спецэффекты", ex:"The special effects were absolutely stunning."},
-  {term:"soundtrack", ru:"саундтрек", ex:"The soundtrack perfectly matched the mood of the film."},
-  {term:"a box-office hit", ru:"кассовый хит", ex:"The film became a box-office hit in its first week."},
-  {term:"a low-budget film", ru:"малобюджетный фильм", ex:"It was a low-budget film, but it was very successful."},
-  {term:"critically acclaimed", ru:"высоко оценённый критиками", ex:"The movie was critically acclaimed for its originality."},
-  {term:"a tear-jerker", ru:"слёзовыжимательный фильм", ex:"Bring tissues — it's a real tear-jerker."},
-  {term:"nail-biting", ru:"держащий в напряжении", ex:"The ending was absolutely nail-biting."},
-  {term:"a predictable ending", ru:"предсказуемая концовка", ex:"Unfortunately, the ending was quite predictable."},
-  {term:"well-written dialogue", ru:"хорошо прописанные диалоги", ex:"The characters had well-written dialogue."},
-  {term:"an award-winning performance", ru:"отмеченная наградами игра", ex:"She gave an award-winning performance."},
-  {term:"a sequel", ru:"сиквел, продолжение", ex:"The studio has already announced a sequel."}
+  {term:"plot", ipa:"/plɒt/", ru:"сюжет", ex:"The plot was full of unexpected twists."},
+  {term:"a plot twist", ipa:"/ə plɒt twɪst/", ru:"неожиданный поворот сюжета", ex:"Nobody expected that plot twist at the end."},
+  {term:"cast", ipa:"/kɑːst/", ru:"актёрский состав", ex:"The cast includes several famous actors."},
+  {term:"director", ipa:"/dɪˈrektə/", ru:"режиссёр", ex:"The director is known for his action films."},
+  {term:"special effects", ipa:"/ˈspeʃl ɪˈfekts/", ru:"спецэффекты", ex:"The special effects were absolutely stunning."},
+  {term:"soundtrack", ipa:"/ˈsaʊndtræk/", ru:"саундтрек", ex:"The soundtrack perfectly matched the mood of the film."},
+  {term:"a box-office hit", ipa:"/ə bɒks ˈɒfɪs hɪt/", ru:"кассовый хит", ex:"The film became a box-office hit in its first week."},
+  {term:"a low-budget film", ipa:"/ə ləʊ ˈbʌdʒɪt fɪlm/", ru:"малобюджетный фильм", ex:"It was a low-budget film, but it was very successful."},
+  {term:"critically acclaimed", ipa:"/ˈkrɪtɪkli əˈkleɪmd/", ru:"высоко оценённый критиками", ex:"The movie was critically acclaimed for its originality."},
+  {term:"a tear-jerker", ipa:"/ə ˈtɪə ˌdʒɜːkə/", ru:"слёзовыжимательный фильм", ex:"Bring tissues — it's a real tear-jerker."},
+  {term:"nail-biting", ipa:"/ˈneɪl ˌbaɪtɪŋ/", ru:"держащий в напряжении", ex:"The ending was absolutely nail-biting."},
+  {term:"a predictable ending", ipa:"/ə prɪˈdɪktəbl ˈendɪŋ/", ru:"предсказуемая концовка", ex:"Unfortunately, the ending was quite predictable."},
+  {term:"well-written dialogue", ipa:"/ˌwel ˈrɪtn ˈdaɪəlɒg/", ru:"хорошо прописанные диалоги", ex:"The characters had well-written dialogue."},
+  {term:"an award-winning performance", ipa:"/ən əˈwɔːd ˌwɪnɪŋ pəˈfɔːməns/", ru:"отмеченная наградами игра", ex:"She gave an award-winning performance."},
+  {term:"a sequel", ipa:"/ə ˈsiːkwəl/", ru:"сиквел, продолжение", ex:"The studio has already announced a sequel."}
 ];
 
 const grammar = [
@@ -515,15 +574,54 @@ const speakCards = [
   {type:"3", q:"Think about an award-winning film. What would have happened if a different actor had played the lead role?"}
 ];
 
-/* ============ RENDER: VOCAB ============ */
+/* ============ RENDER: VOCAB FLIP CARDS ============ */
+function speak(text){
+  if(!('speechSynthesis' in window)) return;
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-GB';
+  utter.rate = 0.9;
+  const voices = window.speechSynthesis.getVoices();
+  const gbVoice = voices.find(v => v.lang === 'en-GB');
+  if(gbVoice) utter.voice = gbVoice;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(utter);
+}
+if('speechSynthesis' in window){
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
+
 const vocabGrid = document.getElementById('vocabGrid');
 vocab.forEach(v => {
   const card = document.createElement('div');
-  card.className = 'vocab-card';
-  card.innerHTML = '<span class="vocab-term">' + v.term + '</span>' +
-    '<span class="vocab-ru">' + v.ru + '</span>' +
-    '<span class="vocab-ex">' + v.ex + '</span>';
+  card.className = 'flip-card';
+
+  const inner = document.createElement('div');
+  inner.className = 'flip-inner';
+
+  const front = document.createElement('div');
+  front.className = 'flip-front';
+  front.innerHTML =
+    '<span class="flip-term">' + v.term + '</span>' +
+    '<button class="speak-icon">🔊</button>' +
+    '<span class="flip-hint">нажми, чтобы перевернуть</span>';
+
+  const back = document.createElement('div');
+  back.className = 'flip-back';
+  back.innerHTML =
+    '<span class="flip-ipa">' + v.ipa + '</span>' +
+    '<span class="flip-ru">' + v.ru + '</span>' +
+    '<span class="flip-ex">' + v.ex + '</span>';
+
+  inner.appendChild(front);
+  inner.appendChild(back);
+  card.appendChild(inner);
   vocabGrid.appendChild(card);
+
+  card.addEventListener('click', () => card.classList.toggle('flipped'));
+  front.querySelector('.speak-icon').addEventListener('click', (e) => {
+    e.stopPropagation();
+    speak(v.term);
+  });
 });
 
 /* ============ RENDER: GRAMMAR ============ */
