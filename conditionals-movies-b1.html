@@ -6,25 +6,24 @@
 <title>Conditionals 0-1-2-3: Movie Edition — We Talk</title>
 <style>
   :root{
-    --bg:#15110e;
-    --bg-alt:#1d1713;
-    --card:#241c17;
-    --gold:#c9a227;
-    --gold-bright:#e8c25a;
-    --red:#8f1d1d;
-    --red-bright:#b5312f;
-    --cream:#f1e8d8;
-    --cream-dim:#bdb09a;
-    --border:#3d3127;
-    --correct:#4f9d5c;
-    --wrong:#b5312f;
+    --butter:#f7ecc9;
+    --butter-soft:#fbf6e6;
+    --navy:#1f3a5c;
+    --navy-deep:#16293f;
+    --cream-text:#f6edd2;
+    --ink:#2b2318;
+    --ink-dim:#6b5d45;
+    --border:#d9c88f;
+    --correct:#3f8f52;
+    --wrong:#b5433f;
+    --mustard:#8a6a2f;
+    --terracotta:#a9552f;
   }
   *{box-sizing:border-box;}
   body{
     font-family:'TNR','Times New Roman',serif;
-    background:
-      radial-gradient(ellipse at top, #2a2018 0%, var(--bg) 55%);
-    color:var(--cream);
+    background:var(--butter);
+    color:var(--ink);
     margin:0;
     padding:30px 16px 70px;
     font-size:19px;
@@ -37,29 +36,28 @@
     text-align:center;
     margin-bottom:34px;
     padding:38px 20px 30px;
-    border:1px solid var(--gold);
-    border-radius:4px;
-    background:linear-gradient(180deg, #221a13 0%, #18120d 100%);
+    border-radius:8px;
+    background:linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
     position:relative;
   }
   header::before{
-    content:"— ★ —";
+    content:"— 🎬 —";
     display:block;
-    color:var(--gold);
+    color:var(--cream-text);
     letter-spacing:6px;
     font-size:14px;
     margin-bottom:14px;
+    opacity:0.8;
   }
   h1{
     margin:0 0 10px;
-    font-size:38px;
-    letter-spacing:2px;
-    text-transform:uppercase;
-    color:var(--gold-bright);
-    text-shadow:0 0 18px rgba(201,162,39,0.35);
+    font-size:36px;
+    letter-spacing:1px;
+    color:var(--cream-text);
   }
   .subtitle{
-    color:var(--cream-dim);
+    color:var(--cream-text);
+    opacity:0.85;
     font-style:italic;
     font-size:18px;
   }
@@ -71,14 +69,13 @@
     flex-wrap:wrap;
   }
   .badge{
-    background:var(--red);
-    color:var(--cream);
+    background:var(--butter);
+    color:var(--navy-deep);
     padding:5px 16px;
-    border-radius:2px;
+    border-radius:16px;
     font-size:14px;
-    letter-spacing:1px;
-    text-transform:uppercase;
-    border:1px solid var(--gold);
+    letter-spacing:0.5px;
+    font-weight:bold;
   }
 
   /* ---------- SECTION ---------- */
@@ -96,25 +93,25 @@
   }
   .section-title h2{
     margin:0;
-    font-size:26px;
-    color:var(--gold-bright);
-    letter-spacing:1px;
-    text-transform:uppercase;
-    border-bottom:2px solid var(--gold);
+    font-size:25px;
+    color:var(--navy);
+    letter-spacing:0.5px;
+    border-bottom:2px solid var(--navy);
     padding-bottom:6px;
     flex:1;
   }
   .note{
-    background:var(--bg-alt);
-    border-left:3px solid var(--gold);
+    background:var(--butter-soft);
+    border-left:3px solid var(--navy);
     padding:12px 18px;
     margin:14px 0 22px;
     font-style:italic;
-    color:var(--cream-dim);
+    color:var(--ink-dim);
     font-size:16.5px;
+    border-radius:0 4px 4px 0;
   }
 
-  /* ---------- VOCAB FLIP CARDS ---------- */
+  /* ---------- VOCAB FLIP CARDS (blue cards, beige text) ---------- */
   .vocab-grid{
     display:grid;
     grid-template-columns:repeat(auto-fit, minmax(230px,1fr));
@@ -140,34 +137,34 @@
     width:100%;
     height:100%;
     backface-visibility:hidden;
-    border-radius:6px;
-    border:1px solid var(--gold);
+    border-radius:8px;
     padding:16px;
     display:flex;
     flex-direction:column;
     justify-content:center;
     align-items:center;
     text-align:center;
+    box-shadow:0 3px 8px rgba(31,58,92,0.2);
   }
   .flip-front{
-    background:linear-gradient(155deg, #2c2016 0%, #1c140e 100%);
+    background:linear-gradient(155deg, var(--navy) 0%, var(--navy-deep) 100%);
   }
   .flip-card:nth-child(3n+2) .flip-front{
-    background:linear-gradient(155deg, #33201c 0%, #1c140e 100%);
+    background:linear-gradient(155deg, #26496f 0%, var(--navy-deep) 100%);
   }
   .flip-card:nth-child(3n+3) .flip-front{
-    background:linear-gradient(155deg, #241f14 0%, #1c140e 100%);
+    background:linear-gradient(155deg, #2c4f78 0%, var(--navy-deep) 100%);
   }
   .flip-term{
     font-size:21px;
     font-weight:bold;
-    color:var(--gold-bright);
+    color:var(--cream-text);
     margin-bottom:6px;
   }
   .speak-icon{
     background:none;
-    border:1px solid var(--gold);
-    color:var(--gold-bright);
+    border:1px solid var(--cream-text);
+    color:var(--cream-text);
     border-radius:50%;
     width:36px;
     height:36px;
@@ -175,54 +172,58 @@
     cursor:pointer;
     margin-top:8px;
   }
-  .speak-icon:hover{background:rgba(201,162,39,0.15);}
+  .speak-icon:hover{background:rgba(246,237,210,0.15);}
   .flip-hint{
     position:absolute;
     bottom:8px;
     font-size:12px;
-    color:var(--cream-dim);
+    color:var(--cream-text);
+    opacity:0.65;
     font-style:italic;
   }
   .flip-back{
-    background:var(--card);
-    transform:rotateY(180deg);
+    background:linear-gradient(155deg, var(--navy-deep) 0%, var(--navy) 100%);
   }
   .flip-ipa{
-    color:var(--gold-bright);
+    color:var(--cream-text);
     font-size:16px;
     margin-bottom:4px;
   }
   .flip-ru{
-    color:var(--cream-dim);
+    color:var(--cream-text);
+    opacity:0.8;
     font-size:15px;
     margin-bottom:8px;
   }
   .flip-ex{
     font-style:italic;
     font-size:14.5px;
-    color:var(--cream);
+    color:var(--cream-text);
   }
 
-  /* ---------- GRAMMAR TABLE ---------- */
+  /* ---------- GRAMMAR CARDS (blue) ---------- */
   .cond-card{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:4px;
+    background:var(--navy);
+    border-radius:8px;
     margin-bottom:14px;
     overflow:hidden;
+    color:var(--cream-text);
   }
   .cond-head{
-    background:var(--red);
+    background:var(--navy-deep);
     padding:10px 18px;
     font-size:19px;
-    letter-spacing:1px;
+    letter-spacing:0.5px;
     display:flex;
     justify-content:space-between;
     align-items:center;
+    flex-wrap:wrap;
+    gap:6px;
   }
   .cond-head .formula{
     font-size:15px;
-    color:var(--cream-dim);
+    color:var(--cream-text);
+    opacity:0.8;
     font-style:italic;
   }
   .cond-body{padding:14px 18px;}
@@ -230,30 +231,33 @@
     display:block;
     margin-top:6px;
     font-style:italic;
-    color:var(--cream-dim);
+    color:var(--cream-text);
+    opacity:0.85;
     font-size:16px;
   }
 
-  /* ---------- EXERCISE ITEMS ---------- */
+  /* ---------- EXERCISE ITEMS (beige bg, blue accents) ---------- */
   .ex-item{
-    background:var(--card);
+    background:var(--butter-soft);
     border:1px solid var(--border);
-    border-radius:4px;
+    border-radius:6px;
     padding:14px 18px;
     margin-bottom:12px;
+    color:var(--ink);
   }
   .ex-num{
-    color:var(--gold);
+    color:var(--navy);
     font-weight:bold;
     margin-right:6px;
   }
   select.gap-select{
     font-family:inherit;
     font-size:17px;
-    background:var(--bg-alt);
-    color:var(--cream);
-    border:1px solid var(--gold);
-    border-radius:3px;
+    background:#fff;
+    color:var(--navy);
+    font-weight:bold;
+    border:2px solid var(--navy);
+    border-radius:4px;
     padding:3px 8px;
     margin:0 4px;
   }
@@ -267,27 +271,28 @@
     flex-wrap:wrap;
   }
   .type-btn{
-    background:var(--bg-alt);
-    color:var(--cream);
-    border:1px solid var(--gold);
+    background:#fff;
+    color:var(--navy);
+    border:2px solid var(--navy);
     border-radius:20px;
     padding:6px 18px;
     font-family:inherit;
     font-size:16px;
     cursor:pointer;
+    font-weight:bold;
   }
-  .type-btn:hover{background:#2a2016;}
+  .type-btn:hover{background:var(--butter);}
   .type-btn.correct{background:var(--correct); border-color:var(--correct); color:#fff;}
   .type-btn.wrong{background:var(--wrong); border-color:var(--wrong); color:#fff;}
   .type-btn[disabled]{cursor:default;}
 
   .reveal-card .ru-prompt{
-    color:var(--cream);
+    color:var(--ink);
   }
   .reveal-card .req-type{
     display:inline-block;
-    background:var(--red);
-    color:var(--cream);
+    background:var(--navy);
+    color:var(--cream-text);
     font-size:13px;
     padding:2px 10px;
     border-radius:10px;
@@ -296,63 +301,65 @@
   }
   .reveal-btn{
     background:none;
-    border:1px solid var(--gold);
-    color:var(--gold-bright);
+    border:2px solid var(--navy);
+    color:var(--navy);
     border-radius:20px;
     padding:4px 16px;
     font-family:inherit;
     font-size:15px;
     cursor:pointer;
     margin-top:10px;
+    font-weight:bold;
   }
+  .reveal-btn:hover{background:var(--butter);}
   .reveal-answer{
     display:none;
     margin-top:10px;
     padding-top:10px;
     border-top:1px dashed var(--border);
-    color:var(--gold-bright);
+    color:var(--navy);
     font-style:italic;
+    font-weight:bold;
   }
   .reveal-answer.shown{display:block;}
 
   /* ---------- DIALOGUE ---------- */
   .dialogue{
-    background:var(--card);
+    background:var(--butter-soft);
     border:1px solid var(--border);
-    border-radius:4px;
+    border-radius:8px;
     padding:20px 24px;
   }
   .line{margin-bottom:12px;}
   .speaker{
-    color:var(--gold-bright);
+    color:var(--navy);
     font-weight:bold;
     margin-right:6px;
   }
   .highlight{
-    color:var(--red-bright);
+    color:var(--terracotta);
     font-weight:bold;
   }
 
-  /* ---------- SPEAKING CARDS ---------- */
+  /* ---------- SPEAKING CARDS (blue) ---------- */
   .speak-grid{
     display:grid;
     grid-template-columns:repeat(auto-fit, minmax(270px,1fr));
     gap:16px;
   }
   .speak-card{
-    background:linear-gradient(160deg, #241c17 0%, #1b1510 100%);
-    border:1px solid var(--gold);
-    border-radius:4px;
+    background:linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 100%);
+    border-radius:8px;
     padding:18px 20px;
     position:relative;
+    color:var(--cream-text);
   }
   .speak-num{
     position:absolute;
     top:-12px;
     left:16px;
-    background:var(--red);
-    color:var(--cream);
-    border:1px solid var(--gold);
+    background:var(--butter);
+    color:var(--navy-deep);
     border-radius:50%;
     width:30px;
     height:30px;
@@ -360,17 +367,43 @@
     align-items:center;
     justify-content:center;
     font-size:15px;
+    font-weight:bold;
   }
   .speak-type{
     display:inline-block;
-    background:var(--bg-alt);
-    border:1px solid var(--gold);
-    color:var(--gold-bright);
+    background:var(--butter);
+    color:var(--navy-deep);
     font-size:13px;
     padding:2px 10px;
     border-radius:10px;
     margin-bottom:8px;
+    font-weight:bold;
   }
+
+  /* ---------- STICKER WORD BANK ---------- */
+  .sticker-board{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    justify-content:center;
+    margin:20px 0 6px;
+    padding:18px;
+    background:var(--butter-soft);
+    border:1px dashed var(--border);
+    border-radius:10px;
+  }
+  .sticker{
+    padding:7px 16px;
+    border-radius:6px;
+    font-size:15px;
+    color:#fff;
+    box-shadow:1px 3px 6px rgba(43,35,24,0.2);
+    display:inline-block;
+  }
+  .sticker:nth-child(4n+1){background:var(--navy); transform:rotate(-2deg);}
+  .sticker:nth-child(4n+2){background:var(--mustard); transform:rotate(1.5deg);}
+  .sticker:nth-child(4n+3){background:var(--terracotta); transform:rotate(-1deg);}
+  .sticker:nth-child(4n+4){background:var(--navy-deep); transform:rotate(2deg);}
 
   /* ---------- SCORE / BUTTONS ---------- */
   .btn-row{
@@ -381,21 +414,22 @@
     flex-wrap:wrap;
   }
   .btn{
-    background:var(--red);
-    color:var(--cream);
-    border:1px solid var(--gold);
+    background:var(--navy);
+    color:var(--cream-text);
+    border:none;
     padding:10px 28px;
     border-radius:24px;
     font-size:17px;
     font-family:inherit;
     cursor:pointer;
-    letter-spacing:1px;
+    letter-spacing:0.5px;
   }
-  .btn:hover{background:var(--red-bright);}
+  .btn:hover{background:var(--navy-deep);}
   .score-box{
     text-align:center;
     font-size:18px;
-    color:var(--gold-bright);
+    color:var(--navy);
+    font-weight:bold;
     margin-top:10px;
     min-height:26px;
   }
@@ -403,10 +437,10 @@
   footer{
     text-align:center;
     margin-top:50px;
-    color:var(--cream-dim);
+    color:var(--ink-dim);
     font-size:15px;
     font-style:italic;
-    letter-spacing:1px;
+    letter-spacing:0.5px;
   }
 </style>
 </head>
@@ -472,6 +506,14 @@
     <div class="section-title"><span class="reel">🗣️</span><h2>Разговорные карточки</h2></div>
     <div class="note">Работайте в парах. Отвечайте на вопрос партнёра полным предложением, используя указанный тип Conditional.</div>
     <div class="speak-grid" id="speakGrid"></div>
+  </div>
+
+  <!-- ================= BONUS: FAVOURITE FILM ================= -->
+  <div class="section">
+    <div class="section-title"><span class="reel">🎟️</span><h2>Бонус: расскажи о своём фильме</h2></div>
+    <div class="note">Эти карточки — для свободного разговора, без привязки к конкретному Conditional. Слова-стикеры ниже помогут ответить красиво — необязательно использовать все.</div>
+    <div class="speak-grid" id="bonusGrid"></div>
+    <div class="sticker-board" id="stickerBoard"></div>
   </div>
 
   <footer>We Talk · we-talk.ru</footer>
@@ -574,22 +616,51 @@ const speakCards = [
   {type:"3", q:"Think about an award-winning film. What would have happened if a different actor had played the lead role?"}
 ];
 
-/* ============ RENDER: VOCAB FLIP CARDS ============ */
-function speak(text){
-  if(!('speechSynthesis' in window)) return;
-  const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = 'en-GB';
-  utter.rate = 0.9;
-  const voices = window.speechSynthesis.getVoices();
-  const gbVoice = voices.find(v => v.lang === 'en-GB');
-  if(gbVoice) utter.voice = gbVoice;
-  window.speechSynthesis.cancel();
-  window.speechSynthesis.speak(utter);
+const bonusCards = [
+  {q:"What's your favourite film? Why do you like it so much?"},
+  {q:"What's the last film you watched? How would you describe it?"}
+];
+
+const stickerWords = [
+  "hilarious", "heartwarming", "thought-provoking", "action-packed",
+  "visually stunning", "a true masterpiece", "overrated", "underrated",
+  "disappointing", "well-paced", "binge-worthy", "mind-blowing",
+  "emotional", "inspiring"
+];
+
+/* ============ SPEECH ============ */
+let cachedVoices = [];
+function loadVoices(){
+  if('speechSynthesis' in window){
+    cachedVoices = window.speechSynthesis.getVoices();
+  }
 }
 if('speechSynthesis' in window){
-  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
 }
 
+function speak(text){
+  if(!('speechSynthesis' in window)) return;
+  const synth = window.speechSynthesis;
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-GB';
+  utter.rate = 0.95;
+  utter.pitch = 1;
+  const voices = cachedVoices.length ? cachedVoices : synth.getVoices();
+  const gbVoice = voices.find(v => /en[-_]gb/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
+  if(gbVoice) utter.voice = gbVoice;
+
+  const doSpeak = () => synth.speak(utter);
+  if(synth.speaking || synth.pending){
+    synth.cancel();
+    setTimeout(doSpeak, 80);
+  } else {
+    doSpeak();
+  }
+}
+
+/* ============ RENDER: VOCAB FLIP CARDS ============ */
 const vocabGrid = document.getElementById('vocabGrid');
 vocab.forEach(v => {
   const card = document.createElement('div');
@@ -602,7 +673,7 @@ vocab.forEach(v => {
   front.className = 'flip-front';
   front.innerHTML =
     '<span class="flip-term">' + v.term + '</span>' +
-    '<button class="speak-icon">🔊</button>' +
+    '<button type="button" class="speak-icon">🔊</button>' +
     '<span class="flip-hint">нажми, чтобы перевернуть</span>';
 
   const back = document.createElement('div');
@@ -645,8 +716,7 @@ gapItems.forEach((item, i) => {
   const select = document.createElement('select');
   select.className = 'gap-select';
   select.id = 'gap-' + i;
-  const shuffled = [...item.options];
-  shuffled.forEach(opt => {
+  item.options.forEach(opt => {
     const o = document.createElement('option');
     o.value = opt;
     o.textContent = opt;
@@ -685,7 +755,7 @@ typeItems.forEach((item, i) => {
   const div = document.createElement('div');
   div.className = 'ex-item';
   const btnsHtml = ['0','1','2','3'].map(t =>
-    '<button class="type-btn" data-type="' + t + '" data-index="' + i + '">Type ' + t + '</button>'
+    '<button type="button" class="type-btn" data-type="' + t + '" data-index="' + i + '">Type ' + t + '</button>'
   ).join('');
   div.innerHTML = '<span class="ex-num">' + (i+1) + '.</span>' + item.sentence +
     '<div class="type-btns">' + btnsHtml + '</div>';
@@ -720,7 +790,7 @@ translateItems.forEach((item, i) => {
     '<span class="ex-num">' + (i+1) + '.</span>' +
     '<span class="ru-prompt">' + item.ru + '</span>' +
     '<span class="req-type">Type ' + item.type + '</span>' +
-    '<br><button class="reveal-btn" data-index="' + i + '">Показать ответ</button>' +
+    '<br><button type="button" class="reveal-btn" data-index="' + i + '">Показать ответ</button>' +
     '<div class="reveal-answer" id="answer-' + i + '">' + item.en + '</div>';
   translateList.appendChild(div);
 });
@@ -750,6 +820,26 @@ speakCards.forEach((c, i) => {
     '<span class="speak-type">Type ' + c.type + '</span><br>' +
     c.q;
   speakGrid.appendChild(card);
+});
+
+/* ============ RENDER: BONUS CARDS + STICKERS ============ */
+const bonusGrid = document.getElementById('bonusGrid');
+bonusCards.forEach((c, i) => {
+  const card = document.createElement('div');
+  card.className = 'speak-card';
+  card.innerHTML =
+    '<span class="speak-num">' + (i+1) + '</span>' +
+    '<span class="speak-type">Свободный разговор</span><br>' +
+    c.q;
+  bonusGrid.appendChild(card);
+});
+
+const stickerBoard = document.getElementById('stickerBoard');
+stickerWords.forEach(w => {
+  const s = document.createElement('span');
+  s.className = 'sticker';
+  s.textContent = w;
+  stickerBoard.appendChild(s);
 });
 </script>
 </body>
