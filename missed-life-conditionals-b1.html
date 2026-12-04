@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Missed Life — Conditionals B1</title>
+<style>
+  :root{
+    --dusk-deep:#262a46;
+    --dusk:#363a62;
+    --dusk-soft:#4b4f7c;
+    --paper:#f6f1e6;
+    --card:#fffdf8;
+    --amber:#cf9d53;
+    --amber-deep:#b07f31;
+    --ink:#2b2a3d;
+    --ink-dim:#6c6a84;
+    --border:#ded2bd;
+    --correct:#6f9b6f;
+    --wrong:#c15a5a;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'TNR','Times New Roman',serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.55;
+  }
+  header{
+    background:linear-gradient(160deg, var(--dusk-deep), var(--dusk-soft));
+    color:#f3ead9;
+    padding:46px 20px 36px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  header::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(circle at 20% 110%, rgba(207,157,83,0.25), transparent 55%),
+      radial-gradient(circle at 85% -10%, rgba(207,157,83,0.18), transparent 50%);
+  }
+  header > *{position:relative;}
+  .win-svg{width:70px; height:70px; margin-bottom:8px;}
+  h1{font-size:30px; margin:4px 0 2px; font-weight:normal; letter-spacing:0.5px;}
+  .sub-en{font-size:15px; opacity:0.85; margin:2px 0; font-style:italic;}
+  .sub-ru{font-size:14px; opacity:0.8; margin:2px 0;}
+  .level-badge{
+    display:inline-block;
+    margin-top:10px;
+    border:1px solid rgba(243,234,217,0.5);
+    border-radius:20px;
+    padding:4px 16px;
+    font-size:12.5px;
+    letter-spacing:1px;
+  }
+  .wrap{max-width:860px; margin:0 auto; padding:30px 20px 60px;}
+  .flourish{text-align:center; color:var(--amber-deep); opacity:0.6; margin:28px 0; letter-spacing:10px;}
+  h2{
+    font-size:21px;
+    color:var(--dusk-deep);
+    border-bottom:2px solid var(--amber);
+    padding-bottom:8px;
+    margin:38px 0 16px;
+    font-weight:normal;
+  }
+  .en-tag{font-size:13px; color:var(--ink-dim); font-weight:normal; font-style:italic;}
+  .note{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-left:4px solid var(--amber);
+    border-radius:6px;
+    padding:16px 20px;
+    font-size:15px;
+  }
+  .note b{color:var(--dusk-deep);}
+  .lang-tag{
+    display:inline-block;
+    font-size:10.5px;
+    letter-spacing:1px;
+    color:#fff;
+    background:var(--dusk-soft);
+    border-radius:4px;
+    padding:1px 6px;
+    margin-right:6px;
+    vertical-align:middle;
+  }
+
+  /* ---------- VOCAB FLIP CARDS ---------- */
+  .vocab-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(190px,1fr));
+    gap:14px;
+  }
+  .vcard{perspective:1000px; height:168px; cursor:pointer; outline:none;}
+  .vcard .inner{
+    position:relative; width:100%; height:100%;
+    transition:transform 0.5s;
+    transform-style:preserve-3d;
+  }
+  .vcard.flip .inner{transform:rotateY(180deg);}
+  .vface{
+    position:absolute; inset:0;
+    backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    border-radius:12px; border:1px solid var(--border);
+    background:var(--card);
+    padding:12px 14px;
+    display:flex; flex-direction:column;
+    overflow:hidden;
+  }
+  .vfront{align-items:center; justify-content:center; text-align:center;}
+  .vback{transform:rotateY(180deg); background:#fbf6ec; font-size:12.5px;}
+  .v-en{font-size:16px; color:var(--dusk-deep); font-weight:bold;}
+  .v-ipa{font-size:13px; color:var(--amber-deep); margin-top:4px; font-family:"Segoe UI","Noto Sans",system-ui,sans-serif;}
+  .v-hint{font-size:10.5px; color:var(--ink-dim); margin-top:10px; font-style:italic;}
+  .v-ru{font-weight:bold; color:var(--dusk-deep); margin-bottom:4px;}
+  .v-ex{margin-top:6px; font-style:italic;}
+  .v-ex-ru{color:var(--ink-dim); font-style:italic;}
+  .v-speak{
+    position:absolute; top:8px; right:8px;
+    width:26px; height:26px; border-radius:50%;
+    border:1px solid var(--amber); background:#fff;
+    font-size:12px; cursor:pointer; z-index:2;
+  }
+
+  /* ---------- PODCAST ---------- */
+  .ep-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:18px 20px;
+    margin-bottom:18px;
+  }
+  .ep-head{font-size:16px; color:var(--dusk-deep); margin-bottom:4px;}
+  .ep-sub{font-size:12.5px; color:var(--ink-dim); margin-bottom:10px; font-style:italic;}
+  audio{width:100%; margin-bottom:10px;}
+  .script-toggle{
+    background:none; border:1px solid var(--amber); color:var(--amber-deep);
+    border-radius:16px; padding:5px 14px; font-size:12.5px; cursor:pointer;
+    font-family:inherit;
+  }
+  .script-box{
+    max-height:0; overflow:hidden;
+    transition:max-height 0.4s ease;
+    font-size:14px; margin-top:10px;
+    border-top:1px dashed var(--border);
+  }
+  .script-box.open{max-height:900px; padding-top:10px;}
+  .script-box p{margin:0 0 10px;}
+
+  /* ---------- COMPREHENSION / GRAMMAR QUIZ (shared) ---------- */
+  .quiz-item{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:14px 18px;
+    margin-bottom:12px;
+  }
+  .quiz-phrase{font-size:15.5px; font-weight:bold; color:var(--ink); margin-bottom:8px;}
+  .quiz-opts{display:flex; flex-wrap:wrap; gap:8px;}
+  .quiz-btn{
+    background:#fff; border:2px solid var(--amber); color:var(--amber-deep);
+    border-radius:16px; padding:5px 14px; font-family:inherit; font-size:13.5px;
+    cursor:pointer; font-weight:bold;
+  }
+  .quiz-btn:hover{background:#fbf1de;}
+  .quiz-btn.correct{background:var(--correct); border-color:var(--correct); color:#fff;}
+  .quiz-btn.wrong{background:var(--wrong); border-color:var(--wrong); color:#fff;}
+  .quiz-btn[disabled]{cursor:default;}
+  .quiz-feedback{display:none; margin-top:8px; font-size:13px; color:var(--ink-dim);}
+  .quiz-feedback.shown{display:block;}
+  .score-box{
+    text-align:center; font-size:15px; padding:14px; margin-top:6px;
+    background:var(--dusk-deep); color:#f3ead9; border-radius:8px; display:none;
+  }
+  .score-box.shown{display:block;}
+
+  /* ---------- GRAMMAR TABLE ---------- */
+  table.gram{width:100%; border-collapse:collapse; font-size:13.5px; background:var(--card);}
+  table.gram th{background:var(--dusk-deep); color:#f3ead9; padding:8px 10px; font-weight:normal; text-align:left;}
+  table.gram td{border:1px solid var(--border); padding:9px 10px; vertical-align:top;}
+  table.gram tr:nth-child(even) td{background:#fbf7ee;}
+  .gram-type{font-weight:bold; color:var(--amber-deep); white-space:nowrap;}
+
+  /* ---------- PRODUCTION TASK ---------- */
+  .task-box{
+    background:var(--dusk-deep); color:#f3ead9;
+    border-radius:10px; padding:20px 22px; font-size:14.5px;
+  }
+  .task-box b{color:var(--amber);}
+  .task-box ol{margin:8px 0 0; padding-left:20px;}
+
+  footer{text-align:center; color:var(--ink-dim); font-size:12.5px; padding:30px 20px; font-style:italic;}
+
+  /* ---------- LIVE ACTIVITY PANEL ---------- */
+  .live-panel{
+    position:fixed; right:14px; bottom:14px; width:300px; max-height:60vh;
+    background:#fff; border:2px solid var(--amber); border-radius:14px;
+    box-shadow:0 6px 24px rgba(0,0,0,0.2);
+    font-family:"Segoe UI","Noto Sans",system-ui,sans-serif;
+    z-index:999; display:flex; flex-direction:column; overflow:hidden;
+  }
+  .live-panel-head{
+    background:var(--dusk-deep); color:#f3ead9; padding:9px 12px; font-size:13px; font-weight:bold;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .live-panel-status{font-weight:normal; font-size:11px; opacity:0.9;}
+  .live-panel-body{overflow-y:auto; padding:8px 10px; font-size:12.5px; color:var(--ink);}
+  .live-panel-row{padding:5px 0; border-bottom:1px dashed var(--border);}
+  .live-panel-row:last-child{border-bottom:none;}
+  .live-panel-time{color:var(--ink-dim); font-size:10.5px; margin-right:6px;}
+  .live-panel-empty{color:var(--ink-dim); font-style:italic; padding:6px 0;}
+</style>
+</head>
+<body>
+
+<header>
+  <svg class="win-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <rect x="18" y="14" width="64" height="74" rx="3" fill="none" stroke="#f3ead9" stroke-width="3"/>
+    <line x1="50" y1="14" x2="50" y2="88" stroke="#f3ead9" stroke-width="2"/>
+    <line x1="18" y1="51" x2="82" y2="51" stroke="#f3ead9" stroke-width="2"/>
+    <circle cx="50" cy="30" r="7" fill="#cf9d53" opacity="0.8"/>
+  </svg>
+  <h1>A Missed Life <span style="opacity:0.7;">·</span> Упущенная жизнь</h1>
+  <p class="sub-en">Conditionals 0–1–2–3 · a podcast lesson</p>
+  <p class="sub-ru">Все 4 типа условных предложений через историю одной женщины</p>
+  <span class="level-badge">CEFR B1 · 90 min</span>
+</header>
+
+<div class="wrap">
+
+  <div class="note">
+    <b>О чём урок.</b> Сегодня мы слушаем историю женщины, которая оглядывается на свою жизнь — на решения, которые она приняла, и на те, которые не приняла. На этом материале мы разберём все четыре типа условных предложений (conditionals): нулевой, первый, второй и третий — как и зачем их использовать, когда говоришь о жизни, выборе и несбывшемся.<br><br>
+    <b>What this lesson is about.</b> Today we listen to one woman's story as she looks back on her life — the choices she made, and the ones she didn't. Through her story, we'll cover all four conditional types: zero, first, second and third — how and why we use each one when talking about life, choices, and what might have been.
+  </div>
+
+  <div class="flourish">· · ·</div>
+
+  <h2>💬 Разговор для начала <span class="en-tag">Warm-up (speaking, 5 min)</span></h2>
+  <div class="note">
+    <span class="lang-tag">RU</span>Перед прослушиванием — пара вопросов вслух, без карточек: Что ты обычно делаешь, когда перед тобой трудный выбор? Есть ли в твоей жизни момент, который ты до сих пор иногда вспоминаешь?<br><br>
+    <span class="lang-tag">EN</span>Before listening — a couple of questions to ask out loud, no cards needed: What do you usually do when you're facing a difficult choice? Is there a moment in your life you still think about sometimes?
+  </div>
+
+  <div class="flourish">· · ·</div>
+
+  <h2>🗝️ Лексика <span class="en-tag">Vocabulary (20 items) — tap to flip, 🔊 to listen</span></h2>
+  <div class="vocab-grid" id="vocabGrid"></div>
+
+  <div class="flourish">· · ·</div>
+
+  <h2>🎧 Подкаст: «Упущенная жизнь» <span class="en-tag">4 parts</span></h2>
+  <div class="note">
+    <span class="lang-tag">RU</span>Слушай по частям. После каждой части — пара вопросов на понимание. Стрелочкой можно открыть и закрыть текст подкаста (скрипт).<br>
+    <span class="lang-tag">EN</span>Listen part by part. After each part, answer a couple of comprehension questions. Use the arrow button to open and close the script.
+  </div>
+  <div id="podcastList"></div>
+
+  <div class="flourish">· · ·</div>
+
+  <h2>📐 Грамматика: Conditionals 0–1–2–3 <span class="en-tag">Grammar table</span></h2>
+  <div style="overflow-x:auto;">
+  <table class="gram">
+    <tr><th>Type</th><th>Structure</th><th>Use / Употребление</th><th>Example</th></tr>
+    <tr>
+      <td class="gram-type">Zero<br>Нулевой</td>
+      <td>If + Present Simple, ... Present Simple.</td>
+      <td>Общая истина, факт, то, что происходит всегда.<br><i>A general truth or fact — always true.</i></td>
+      <td>If you don't take risks, nothing changes.<br><span style="color:var(--ink-dim)">Если не рисковать, ничего не меняется.</span></td>
+    </tr>
+    <tr>
+      <td class="gram-type">First<br>Первый</td>
+      <td>If + Present Simple, ... will + verb.</td>
+      <td>Реальная, возможная ситуация в будущем.<br><i>A real, possible situation in the future.</i></td>
+      <td>If I sign up this week, I'll start classes next month.<br><span style="color:var(--ink-dim)">Если я запишусь на этой неделе, я начну занятия в следующем месяце.</span></td>
+    </tr>
+    <tr>
+      <td class="gram-type">Second<br>Второй</td>
+      <td>If + Past Simple, ... would + verb.<br><i>(If I were — для всех лиц)</i></td>
+      <td>Воображаемая, маловероятная ситуация сейчас/в будущем.<br><i>An imagined, unlikely or untrue situation now or in the future.</i></td>
+      <td>If I were braver, I would travel more.<br><span style="color:var(--ink-dim)">Если бы я была смелее, я бы больше путешествовала.</span></td>
+    </tr>
+    <tr>
+      <td class="gram-type">Third<br>Третий</td>
+      <td>If + Past Perfect, ... would have + past participle.</td>
+      <td>Нереальная ситуация в прошлом — то, чего не случилось, и воображаемый результат.<br><i>An unreal past situation — something that didn't happen, and its imagined result.</i></td>
+      <td>If I had accepted that job, I would have moved to Spain.<br><span style="color:var(--ink-dim)">Если бы я приняла то предложение, я бы переехала в Испанию.</span></td>
+    </tr>
+  </table>
+  </div>
+
+  <div class="flourish">· · ·</div>
+
+  <h2>✒️ Проверь себя: какой это conditional? <span class="en-tag">Grammar practice</span></h2>
+  <div class="note">Прочитай предложение (из истории героини) и выбери, какой это тип conditional.<br>Read the sentence (from her story) and choose which conditional type it is.</div>
+  <div id="gramQuizList"></div>
+  <div class="score-box" id="gramScoreBox"></div>
+
+  <div class="flourish">· · ·</div>
+
+  <h2>🖋️ Говорим о себе <span class="en-tag">Production task (speaking/writing)</span></h2>
+  <div class="task-box">
+    <span class="lang-tag">RU</span>Расскажи (устно или письменно) о своей жизни — по одному предложению на каждый тип:
+    <ol>
+      <li><b>Zero</b> — общая истина о жизни или о себе</li>
+      <li><b>First</b> — реальный план на будущее</li>
+      <li><b>Second</b> — воображаемая ситуация сейчас (если бы...)</li>
+      <li><b>Third</b> — сожаление или догадка о прошлом</li>
+    </ol>
+    <br>
+    <span class="lang-tag">EN</span>Talk or write about your own life — one sentence for each type:
+    <ol>
+      <li><b>Zero</b> — a general truth about life or yourself</li>
+      <li><b>First</b> — a real plan for the future</li>
+      <li><b>Second</b> — an imagined situation now (if you were...)</li>
+      <li><b>Third</b> — a regret or a guess about the past</li>
+    </ol>
+  </div>
+
+</div>
+
+<footer>We Talk · we-talk.ru</footer>
+
+<script>
+/* ============ DATA: VOCABULARY ============ */
+const vocab = [
+  {en:"to take a risk", ru:"рисковать", ipa:"/tə ˈteɪk ə ˈrɪsk/", ex:"If you don't take a risk sometimes, you never really grow.", exRu:"Если иногда не рисковать, по-настоящему не вырастешь.", audio:"audio/missed-life/v01-take-a-risk.mp3"},
+  {en:"an opportunity", ru:"возможность", ipa:"/ən ˌɒpəˈtjuːnəti/", ex:"She didn't recognise the opportunity until it was gone.", exRu:"Она не узнала эту возможность, пока та не исчезла.", audio:"audio/missed-life/v02-opportunity.mp3"},
+  {en:"to miss a chance", ru:"упустить шанс", ipa:"/tə ˈmɪs ə ˈtʃɑːns/", ex:"I missed my chance to study abroad when I was young.", exRu:"Я упустила свой шанс поучиться за границей в молодости.", audio:"audio/missed-life/v03-miss-a-chance.mp3"},
+  {en:"to regret something", ru:"сожалеть о чём-то", ipa:"/tə rɪˈɡret ˈsʌmθɪŋ/", ex:"He regrets not calling her back that night.", exRu:"Он сожалеет, что не перезвонил ей в тот вечер.", audio:"audio/missed-life/v04-regret.mp3"},
+  {en:"a turning point", ru:"поворотный момент", ipa:"/ə ˈtɜːnɪŋ pɔɪnt/", ex:"That letter was a real turning point in my life.", exRu:"То письмо стало настоящим поворотным моментом в моей жизни.", audio:"audio/missed-life/v05-turning-point.mp3"},
+  {en:"to look back on something", ru:"оглядываться на что-то", ipa:"/tə ˈlʊk ˈbæk ɒn ˈsʌmθɪŋ/", ex:"Now I look back on that decision with sadness.", exRu:"Теперь я оглядываюсь на то решение с грустью.", audio:"audio/missed-life/v06-look-back-on.mp3"},
+  {en:"a comfort zone", ru:"зона комфорта", ipa:"/ə ˈkʌmfət zəʊn/", ex:"Leaving your comfort zone can feel frightening at first.", exRu:"Выйти из зоны комфорта поначалу может быть страшно.", audio:"audio/missed-life/v07-comfort-zone.mp3"},
+  {en:"to make a decision", ru:"принять решение", ipa:"/tə ˈmeɪk ə dɪˈsɪʒn/", ex:"I had to make a decision very quickly.", exRu:"Мне пришлось очень быстро принять решение.", audio:"audio/missed-life/v08-make-a-decision.mp3"},
+  {en:"it's never too late", ru:"никогда не поздно", ipa:"/ɪts ˈnevə tuː ˈleɪt/", ex:"It's never too late to start something new.", exRu:"Никогда не поздно начать что-то новое.", audio:"audio/missed-life/v09-never-too-late.mp3"},
+  {en:"a second chance", ru:"второй шанс", ipa:"/ə ˈsekənd ˈtʃɑːns/", ex:"Life doesn't always give you a second chance.", exRu:"Жизнь не всегда даёт второй шанс.", audio:"audio/missed-life/v10-second-chance.mp3"},
+  {en:"to follow your heart", ru:"следовать зову сердца", ipa:"/tə ˈfɒləʊ jɔː ˈhɑːt/", ex:"My mother always told me to follow my heart.", exRu:"Мама всегда говорила мне следовать зову сердца.", audio:"audio/missed-life/v11-follow-your-heart.mp3"},
+  {en:"to settle down", ru:"осесть, остепениться", ipa:"/tə ˈsetl ˈdaʊn/", ex:"After years of travelling, he finally settled down.", exRu:"После многих лет путешествий он наконец осел.", audio:"audio/missed-life/v12-settle-down.mp3"},
+  {en:"a fresh start", ru:"новое начало", ipa:"/ə ˈfreʃ ˈstɑːt/", ex:"Moving to a new city gave her a fresh start.", exRu:"Переезд в новый город дал ей новое начало.", audio:"audio/missed-life/v13-fresh-start.mp3"},
+  {en:"to give up on something", ru:"отказаться от чего-то", ipa:"/tə ˈɡɪv ˈʌp ɒn ˈsʌmθɪŋ/", ex:"Please don't give up on your dream so easily.", exRu:"Пожалуйста, не отказывайся от своей мечты так легко.", audio:"audio/missed-life/v14-give-up-on.mp3"},
+  {en:"a crossroads", ru:"распутье", ipa:"/ə ˈkrɒsrəʊdz/", ex:"At twenty-five, I stood at a real crossroads.", exRu:"В двадцать пять я оказалась на настоящем распутье.", audio:"audio/missed-life/v15-crossroads.mp3"},
+  {en:"to take the plunge", ru:"решиться на смелый шаг", ipa:"/tə ˈteɪk ðə ˈplʌndʒ/", ex:"One day, she finally took the plunge and quit her job.", exRu:"Однажды она наконец решилась и уволилась с работы.", audio:"audio/missed-life/v16-take-the-plunge.mp3"},
+  {en:"what if...?", ru:"что если...?", ipa:"/ˈwɒt ɪf/", ex:"What if I had said yes instead of no?", exRu:"Что если бы я сказала да вместо нет?", audio:"audio/missed-life/v17-what-if.mp3"},
+  {en:"to come to terms with something", ru:"смириться с чем-то", ipa:"/tə ˈkʌm tə ˈtɜːmz wɪð ˈsʌmθɪŋ/", ex:"It took years to come to terms with that choice.", exRu:"Потребовались годы, чтобы смириться с тем выбором.", audio:"audio/missed-life/v18-come-to-terms-with.mp3"},
+  {en:"a clean slate", ru:"чистый лист", ipa:"/ə ˈkliːn ˈsleɪt/", ex:"A new year always feels like a clean slate.", exRu:"Новый год всегда ощущается как чистый лист.", audio:"audio/missed-life/v19-clean-slate.mp3"},
+  {en:"to hold onto something/someone", ru:"держаться за что-то/кого-то", ipa:"/tə ˈhəʊld ˈɒntuː ˈsʌmθɪŋ/", ex:"Sometimes it's hard to know what to hold onto.", exRu:"Иногда трудно понять, за что держаться.", audio:"audio/missed-life/v20-hold-onto.mp3"}
+];
+
+/* ============ DATA: PODCAST ============ */
+const podcast = [
+  {
+    title:"Часть 1 — Introduction",
+    audio:"audio/missed-life/podcast-part1.mp3",
+    script:[
+      "My name doesn't really matter. I'm just an ordinary woman — sixty-two years old — sitting by the window with a cup of tea, thinking about my life.",
+      "People sometimes ask me, \"Are you happy?\" And I never know how to answer that simply. Life isn't simple. It's full of small doors. Some we open. Some we close without even noticing.",
+      "If you ask most people about their biggest regrets, they don't usually talk about the things they did. They talk about the things they didn't do. That's strange, isn't it? If you make a mistake, you can usually learn from it and move on. But if you never try something at all, the door just quietly closes. You don't always hear it close.",
+      "When people get older, they often become more careful. If you feel safe, you don't take risks. If you don't take risks, nothing really changes. And if nothing changes, the years pass very quickly — much faster than you expect.",
+      "Most of us live inside a comfort zone. It feels warm there, and familiar. If you never step outside it, you never fail — but you never really live, either. I understand that now. I didn't understand it at twenty-five.",
+      "I think about my younger self a lot these days. She stood at so many crossroads, and she didn't always know it at the time. If a young person asks me for advice now, I always say the same thing: if you wait for the \"perfect moment\", you'll wait forever, because the perfect moment doesn't exist. If it rains, you don't wait for the sun — you take an umbrella, and you go outside anyway.",
+      "But I didn't always follow my own advice. There were... moments. Doors. I want to tell you about three of them today. Not because I want your pity — I don't need it — but because if you hear my story, maybe you'll make a different decision than I did. If my mistakes help even one person, then they weren't completely wasted, were they?",
+      "So let's start at the beginning — with a letter I received when I was twenty-five years old."
+    ],
+    questions:[
+      {q:"How old is the woman in the podcast?", options:["52","62","72","45"], answer:"62"},
+      {q:"According to her, what do most people regret?", options:["Mistakes they made","Things they never tried","Money they lost","People they married"], answer:"Things they never tried"}
+    ]
+  },
+  {
+    title:"Часть 2 — The Letter",
+    audio:"audio/missed-life/podcast-part2.mp3",
+    script:[
+      "I was twenty-five. I was working in a small office in London, and I hated it — not the people, just... the routine. Every day felt exactly like the day before.",
+      "One morning, a letter arrived. A university in Madrid was offering me a research position — a whole year abroad, studying something I actually loved. I remember holding that letter in my hands, and my heart was beating so fast.",
+      "I had a boyfriend at the time. A kind man, but not an adventurous one. When I told him about the letter, he said, \"Why would you want to leave? We have a good life here.\" And somehow, in that moment, his voice was louder than my own.",
+      "If I had accepted that position, I would have spent a year in Spain, learning a new language, meeting new people, becoming — I think — a slightly braver version of myself. If I had gone, I probably wouldn't have married him. My whole life would have looked completely different.",
+      "But I said no. I stayed. I told myself it was the \"sensible\" choice, the \"safe\" choice. And for a long time, I believed that.",
+      "Looking back now, I know I made that decision out of fear, not love. If I had been honest with myself back then, I would have admitted that I was terrified — not of Madrid, but of disappointing him, of being alone, of choosing myself over someone else for the very first time.",
+      "I often wonder what would have happened if I had taken the plunge. Would I have been happier? I don't know. Nobody can really answer a question like that. But I know this: if I hadn't been so afraid of disappointing other people, I would have at least tried. And trying — even if it had gone wrong — would have taught me something that staying never did.",
+      "That boyfriend and I separated three years later anyway. So in the end, I gave up that opportunity for a relationship that didn't even last. If I could speak to my twenty-five-year-old self today, I would tell her: take the letter. Take the risk. The safe choice isn't always the right one."
+    ],
+    questions:[
+      {q:"What was in the letter she received?", options:["A job offer in Madrid","A wedding invitation","A university rejection","A letter from her mother"], answer:"A job offer in Madrid"},
+      {q:"Why did she say no to the opportunity?", options:["She didn't like Spain","Her boyfriend didn't want her to go","She had no money","Her parents refused"], answer:"Her boyfriend didn't want her to go"}
+    ]
+  },
+  {
+    title:"Часть 3 — What If",
+    audio:"audio/missed-life/podcast-part3.mp3",
+    script:[
+      "Sometimes, late at night, I play a little game with myself. I imagine a different version of my life — the one I didn't choose.",
+      "If I had taken that job in Madrid, where would I be now? I imagine myself speaking Spanish fluently, maybe teaching at a university, maybe living in a small apartment with a view of the mountains. If I were that woman, would I still drink tea by the window at sixty-two? Probably. Some things about me would stay the same, I think.",
+      "If I were braver today, I would do things differently, even now. If I weren't so used to my routine, I would sell this house and travel for a year. If I had more courage, I would learn to paint, like I always wanted to. If people didn't worry so much about what others think, the world would be full of much happier sixty-year-olds — believe me.",
+      "There's a woman I used to know — my best friend from university. We lost touch, slowly, the way people do. If I called her tomorrow, I don't even know what I would say after thirty years of silence. If I weren't so afraid of that awkward silence on the phone, I would pick it up right now.",
+      "My daughter asks me sometimes, \"Mum, if you could change one thing, what would it be?\" And I always hesitate, because the honest answer isn't simple. If I hadn't stayed with that boyfriend all those years, I wouldn't have the life I have now — including her. So even my biggest regret is tangled up with the thing I love most in the world. Life is complicated like that.",
+      "If I imagined a perfect life, it wouldn't actually be a human life at all — it would just be a photograph. Real life has doors that close. What matters, I think, is not pretending you have no regrets. It's learning to carry them gently, instead of letting them carry you."
+    ],
+    questions:[
+      {q:"What does she imagine about her life in Madrid?", options:["Being unhappy","Speaking Spanish and maybe teaching","Becoming rich","She never imagines it"], answer:"Speaking Spanish and maybe teaching"},
+      {q:"Who does she think about calling again?", options:["Her ex-boyfriend","Her university best friend","Her boss","Her daughter"], answer:"Her university best friend"}
+    ]
+  },
+  {
+    title:"Часть 4 — A Fresh Start",
+    audio:"audio/missed-life/podcast-part4.mp3",
+    script:[
+      "But this isn't only a story about regret. I want to be honest about that, because regret on its own is a heavy, useless thing to carry alone.",
+      "Last month, I saw a notice for an evening painting course, starting in September, here in town. If I sign up this week, I'll start classes next month. If I'm honest, I'm a little frightened — but less frightened than I used to be.",
+      "My daughter said, \"If you take the course, I'll come to your first exhibition, Mum.\" I laughed, but I wrote the number down anyway.",
+      "I've also found my old friend's number — the one from university. If I call her this weekend, she might not even remember me properly. But if I don't call, I'll definitely never know. And at sixty-two, \"I'll definitely never know\" is a sentence I'm tired of saying.",
+      "If you're listening to this and you're younger than me, please hear this one thing: if you take a small risk today, your life probably won't change overnight. But if you take small risks often enough, one day you'll look back and realise you became someone braver than you expected.",
+      "It's never too late for a fresh start. That's not just something people say to feel better — I actually believe it now, more than I did at twenty-five, strangely enough. If I get out of my comfort zone this year — even just a little — I think I'll finally feel like I'm living my life, instead of just remembering it.",
+      "So. If you ask me again, \"Are you happy?\" — I still won't have a simple answer. But if you ask me, \"Are you trying?\" — for the first time in a long time, I can say yes.",
+      "My name really doesn't matter. But if my story makes you pick up that phone, or send that application, or say yes to that letter on your table right now — then it was worth telling. Thank you for listening."
+    ],
+    questions:[
+      {q:"What course is she planning to join?", options:["A cooking course","A painting course","A language course","A dance course"], answer:"A painting course"},
+      {q:"What does her daughter promise to do?", options:["Pay for the course","Come to her first exhibition","Move back home","Write a book about her"], answer:"Come to her first exhibition"}
+    ]
+  }
+];
+
+/* ============ DATA: GRAMMAR QUIZ ============ */
+const gramQuiz = [
+  {phrase:"If you don't take risks, nothing really changes.", answer:"Zero", options:["Zero","First","Second","Third"]},
+  {phrase:"If I accept that position, I will spend a year in Spain.", answer:"First", options:["Zero","First","Second","Third"]},
+  {phrase:"If I had accepted that job, I would have moved to Spain.", answer:"Third", options:["First","Second","Third","Zero"]},
+  {phrase:"If I were braver, I would travel more now.", answer:"Second", options:["Zero","Second","Third","First"]},
+  {phrase:"If it rains, you don't wait for the sun — you take an umbrella.", answer:"Zero", options:["Zero","First","Second","Third"]},
+  {phrase:"If I sign up this week, I'll start classes next month.", answer:"First", options:["First","Second","Third","Zero"]},
+  {phrase:"If I hadn't stayed with him, I wouldn't have my daughter now.", answer:"Third", options:["Zero","First","Third","Second"]},
+  {phrase:"If I called her tomorrow, I wouldn't know what to say.", answer:"Second", options:["First","Second","Zero","Third"]},
+  {phrase:"If you heat ice, it melts.", answer:"Zero", options:["Zero","First","Second","Third"]},
+  {phrase:"If she finds the number, she will call her old friend.", answer:"First", options:["Zero","First","Second","Third"]}
+];
+
+/* ============ LIVE ACTIVITY (teacher-view monitoring) ============ */
+const LIVE_TOPIC = 'wetalk-missed-life-b1-live-7m3x9p2k';
+const liveParams = new URLSearchParams(location.search);
+const isTeacherView = liveParams.get('teacher') === '1';
+const VIEWER_NAME = liveParams.get('name') || (isTeacherView ? 'Дина' : 'Амина');
+
+function reportActivity(type, data){
+  try{
+    fetch('https://ntfy.sh/' + LIVE_TOPIC, {
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify(Object.assign({type:type, name:VIEWER_NAME, t:Date.now()}, data))
+    }).catch(()=>{});
+  }catch(e){}
+}
+
+function formatActivity(ev){
+  const time = new Date(ev.t).toLocaleTimeString('ru-RU');
+  let text = '';
+  if(ev.type === 'card_open'){ text = 'сейчас смотрит карточку «' + ev.en + '»'; }
+  else if(ev.type === 'card_close'){ text = ''; }
+  else if(ev.type === 'play'){ text = '🔊 слушает: "' + ev.label + '"'; }
+  else if(ev.type === 'script_open'){ text = 'открыл(а) текст подкаста: ' + ev.label; }
+  else if(ev.type === 'script_close'){ text = ''; }
+  else if(ev.type === 'quiz'){
+    text = ev.correct
+      ? ev.kind + ' «' + ev.phrase + '»: ответил(а) ' + ev.chosen + ' ✅ верно'
+      : ev.kind + ' «' + ev.phrase + '»: ответил(а) ' + ev.chosen + ' ❌ (правильно: ' + ev.answer + ')';
+  } else { text = JSON.stringify(ev); }
+  return '<span class="live-panel-time">' + time + '</span><b>' + ev.name + ':</b> ' + text;
+}
+
+if(isTeacherView){
+  const panel = document.createElement('div');
+  panel.className = 'live-panel';
+  panel.innerHTML =
+    '<div class="live-panel-head"><span>👀 Живая активность</span><span class="live-panel-status" id="liveStatus">подключаюсь…</span></div>' +
+    '<div class="live-panel-body" id="liveBody"><div class="live-panel-empty">жду действий…</div></div>';
+  document.body.appendChild(panel);
+
+  const liveBody = panel.querySelector('#liveBody');
+  const liveStatus = panel.querySelector('#liveStatus');
+  let liveStarted = false;
+  const liveStatusRows = {};
+
+  function clearEmptyPlaceholder(){ if(!liveStarted){ liveBody.innerHTML = ''; liveStarted = true; } }
+  function upsertStatusRow(key, html){
+    clearEmptyPlaceholder();
+    if(liveStatusRows[key]){ liveStatusRows[key].innerHTML = html; }
+    else {
+      const row = document.createElement('div');
+      row.className = 'live-panel-row';
+      row.innerHTML = html;
+      liveBody.insertBefore(row, liveBody.firstChild);
+      liveStatusRows[key] = row;
+    }
+  }
+  function removeStatusRow(key){
+    if(liveStatusRows[key]){ liveStatusRows[key].remove(); delete liveStatusRows[key]; }
+  }
+  function appendLogRow(html){
+    clearEmptyPlaceholder();
+    const row = document.createElement('div');
+    row.className = 'live-panel-row';
+    row.innerHTML = html;
+    liveBody.insertBefore(row, liveBody.firstChild);
+  }
+
+  try{
+    const es = new EventSource('https://ntfy.sh/' + LIVE_TOPIC + '/sse');
+    es.onopen = () => { liveStatus.textContent = 'в эфире'; };
+    es.onerror = () => { liveStatus.textContent = 'переподключение…'; };
+    es.onmessage = (e) => {
+      let envelope;
+      try{ envelope = JSON.parse(e.data); }catch(err){ return; }
+      if(envelope.event !== 'message' || !envelope.message) return;
+      let ev;
+      try{ ev = JSON.parse(envelope.message); }catch(err){ return; }
+      if(ev.type === 'card_open'){ upsertStatusRow('card:'+ev.name, formatActivity(ev)); }
+      else if(ev.type === 'card_close'){ removeStatusRow('card:'+ev.name); if(!liveStarted) clearEmptyPlaceholder(); }
+      else if(ev.type === 'play'){ upsertStatusRow('audio:'+ev.name, formatActivity(ev)); }
+      else if(ev.type === 'script_open'){ upsertStatusRow('script:'+ev.name, formatActivity(ev)); }
+      else if(ev.type === 'script_close'){ removeStatusRow('script:'+ev.name); if(!liveStarted) clearEmptyPlaceholder(); }
+      else if(ev.type === 'quiz'){ appendLogRow(formatActivity(ev)); }
+    };
+  }catch(e){ liveStatus.textContent = 'не удалось подключиться'; }
+}
+
+/* ============ SPEECH (fallback TTS) ============ */
+let cachedVoices = [];
+function loadVoices(){ if('speechSynthesis' in window){ cachedVoices = window.speechSynthesis.getVoices(); } }
+if('speechSynthesis' in window){ loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
+window.__ttsQueue = window.__ttsQueue || [];
+const NATURAL_VOICE_NAMES = ['sonia','libby','olivia','hazel','kate','serena','stephanie','google uk english female','amy','emma'];
+const MALE_VOICE_NAMES = ['daniel','arthur','george','ryan','oliver'];
+function isLikelyMale(name){
+  const n = name.toLowerCase();
+  if(n.includes('female')) return false;
+  if(n.includes('male')) return true;
+  return MALE_VOICE_NAMES.some(m => n.includes(m));
+}
+function pickVoice(voices){
+  const gb = voices.filter(v => /en[-_]gb/i.test(v.lang));
+  for(const name of NATURAL_VOICE_NAMES){
+    const found = gb.find(v => v.name.toLowerCase().includes(name));
+    if(found) return found;
+  }
+  const gbOk = gb.filter(v => !isLikelyMale(v.name));
+  if(gbOk.length) return gbOk[0];
+  const anyOk = voices.filter(v => /^en/i.test(v.lang) && !isLikelyMale(v.name));
+  if(anyOk.length) return anyOk[0];
+  if(gb.length) return gb[0];
+  return voices.find(v => /^en/i.test(v.lang));
+}
+function speak(text){
+  if(!('speechSynthesis' in window)) return;
+  const synth = window.speechSynthesis;
+  if(synth.speaking || synth.pending){ synth.cancel(); }
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-GB'; utter.rate = 0.9; utter.pitch = 1;
+  const voices = cachedVoices.length ? cachedVoices : synth.getVoices();
+  const chosen = pickVoice(voices);
+  if(chosen) utter.voice = chosen;
+  window.__ttsQueue.push(utter);
+  if(window.__ttsQueue.length > 5) window.__ttsQueue.shift();
+  synth.speak(utter);
+}
+let currentVocabAudio = null;
+function playVocab(v){
+  if(!v.audio){ speak(v.ex); return; }
+  if(currentVocabAudio){ currentVocabAudio.pause(); currentVocabAudio.currentTime = 0; }
+  const audio = new Audio(v.audio);
+  currentVocabAudio = audio;
+  audio.play().catch(() => { speak(v.ex); });
+  audio.addEventListener('error', () => { speak(v.ex); });
+}
+
+/* ============ RENDER: VOCAB ============ */
+const vocabGrid = document.getElementById('vocabGrid');
+vocab.forEach((v) => {
+  const card = document.createElement('div');
+  card.className = 'vcard';
+  card.tabIndex = 0;
+  card.innerHTML =
+    '<div class="inner">' +
+      '<div class="vface vfront">' +
+        '<button type="button" class="v-speak">🔊</button>' +
+        '<div class="v-en">' + v.en + '</div>' +
+        '<div class="v-ipa">' + v.ipa + '</div>' +
+        '<div class="v-hint">нажми, чтобы перевернуть</div>' +
+      '</div>' +
+      '<div class="vface vback">' +
+        '<div class="v-ru">' + v.ru + '</div>' +
+        '<div class="v-ex">' + v.ex + '</div>' +
+        '<div class="v-ex-ru">' + v.exRu + '</div>' +
+      '</div>' +
+    '</div>';
+  vocabGrid.appendChild(card);
+  card.addEventListener('click', () => {
+    card.classList.toggle('flip');
+    reportActivity(card.classList.contains('flip') ? 'card_open' : 'card_close', {en:v.en});
+  });
+  card.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); card.click(); }
+  });
+  card.querySelector('.v-speak').addEventListener('click', (e) => {
+    e.stopPropagation();
+    playVocab(v);
+    reportActivity('play', {label:v.en});
+  });
+});
+
+/* ============ RENDER: PODCAST ============ */
+const podcastList = document.getElementById('podcastList');
+podcast.forEach((p, pi) => {
+  const card = document.createElement('div');
+  card.className = 'ep-card';
+  const scriptHtml = p.script.map(line => '<p>' + line + '</p>').join('');
+  card.innerHTML =
+    '<div class="ep-head">' + p.title + '</div>' +
+    '<div class="ep-sub">часть ' + (pi+1) + ' из ' + podcast.length + '</div>' +
+    '<audio controls preload="metadata" src="' + p.audio + '"></audio>' +
+    '<button type="button" class="script-toggle">▼ Показать текст / Show script</button>' +
+    '<div class="script-box">' + scriptHtml + '</div>' +
+    '<div class="ep-questions"></div>';
+  podcastList.appendChild(card);
+
+  const audioEl = card.querySelector('audio');
+  audioEl.addEventListener('play', () => reportActivity('play', {label:p.title}));
+
+  const toggleBtn = card.querySelector('.script-toggle');
+  const scriptBox = card.querySelector('.script-box');
+  toggleBtn.addEventListener('click', () => {
+    const willOpen = !scriptBox.classList.contains('open');
+    scriptBox.classList.toggle('open');
+    toggleBtn.textContent = willOpen ? '▲ Скрыть текст / Hide script' : '▼ Показать текст / Show script';
+    reportActivity(willOpen ? 'script_open' : 'script_close', {label:p.title});
+  });
+
+  const qWrap = card.querySelector('.ep-questions');
+  p.questions.forEach((q, qi) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-item';
+    const optsHtml = q.options.map(opt =>
+      '<button type="button" class="quiz-btn" data-opt="' + opt.replace(/"/g,'&quot;') + '">' + opt + '</button>'
+    ).join('');
+    div.innerHTML =
+      '<div class="quiz-phrase">' + (qi+1) + '. ' + q.q + '</div>' +
+      '<div class="quiz-opts">' + optsHtml + '</div>' +
+      '<div class="quiz-feedback"></div>';
+    qWrap.appendChild(div);
+    const buttons = div.querySelectorAll('.quiz-btn');
+    const feedback = div.querySelector('.quiz-feedback');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if(btn.disabled) return;
+        buttons.forEach(b => b.disabled = true);
+        const chosen = btn.getAttribute('data-opt');
+        const isCorrect = chosen === q.answer;
+        if(isCorrect){ btn.classList.add('correct'); feedback.textContent = 'Верно!'; }
+        else {
+          btn.classList.add('wrong');
+          buttons.forEach(b => { if(b.getAttribute('data-opt') === q.answer) b.classList.add('correct'); });
+          feedback.textContent = 'Неверно. Правильный ответ: ' + q.answer + '.';
+        }
+        feedback.classList.add('shown');
+        reportActivity('quiz', {kind:'понимание', phrase:q.q, chosen:chosen, answer:q.answer, correct:isCorrect});
+      });
+    });
+  });
+});
+
+/* ============ RENDER: GRAMMAR QUIZ ============ */
+const gramQuizList = document.getElementById('gramQuizList');
+const gramScoreBox = document.getElementById('gramScoreBox');
+let gAnswered = 0, gCorrect = 0;
+gramQuiz.forEach((q, i) => {
+  const div = document.createElement('div');
+  div.className = 'quiz-item';
+  const optsHtml = q.options.map(opt =>
+    '<button type="button" class="quiz-btn" data-opt="' + opt + '">' + opt + '</button>'
+  ).join('');
+  div.innerHTML =
+    '<div class="quiz-phrase">' + (i+1) + '. ' + q.phrase + '</div>' +
+    '<div class="quiz-opts">' + optsHtml + '</div>' +
+    '<div class="quiz-feedback"></div>';
+  gramQuizList.appendChild(div);
+  const buttons = div.querySelectorAll('.quiz-btn');
+  const feedback = div.querySelector('.quiz-feedback');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      if(btn.disabled) return;
+      buttons.forEach(b => b.disabled = true);
+      const chosen = btn.getAttribute('data-opt');
+      gAnswered++;
+      const isCorrect = chosen === q.answer;
+      if(isCorrect){ btn.classList.add('correct'); feedback.textContent = 'Верно! Это ' + q.answer + ' conditional.'; gCorrect++; }
+      else {
+        btn.classList.add('wrong');
+        buttons.forEach(b => { if(b.getAttribute('data-opt') === q.answer) b.classList.add('correct'); });
+        feedback.textContent = 'Неверно. Это ' + q.answer + ' conditional.';
+      }
+      feedback.classList.add('shown');
+      reportActivity('quiz', {kind:'грамматика', phrase:q.phrase, chosen:chosen, answer:q.answer, correct:isCorrect});
+      if(gAnswered === gramQuiz.length){
+        gramScoreBox.textContent = 'Результат: ' + gCorrect + ' из ' + gramQuiz.length +
+          (gCorrect === gramQuiz.length ? ' — отлично, все типы усвоены! 🎀' : ' — загляни в таблицу выше по тем, что не угадала.');
+        gramScoreBox.classList.add('shown');
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
