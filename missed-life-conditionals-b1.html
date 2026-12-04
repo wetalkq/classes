@@ -352,6 +352,7 @@
 
 <footer>We Talk · we-talk.ru</footer>
 
+<script src="shared/results-logger.js"></script>
 <script>
 /* ============ DATA: VOCABULARY ============ */
 const vocab = [
@@ -506,13 +507,16 @@ const isTeacherView = liveParams.get('teacher') === '1';
 const VIEWER_NAME = liveParams.get('name') || (isTeacherView ? 'Дина' : 'Амина');
 
 function reportActivity(type, data){
+  const payload = Object.assign({type:type, name:VIEWER_NAME, t:Date.now()}, data);
   try{
     fetch('https://ntfy.sh/' + LIVE_TOPIC, {
       method:'POST',
       headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body: JSON.stringify(Object.assign({type:type, name:VIEWER_NAME, t:Date.now()}, data))
+      body: JSON.stringify(payload)
     }).catch(()=>{});
   }catch(e){}
+  // Persistent log + email to the teacher for every quiz answer (see shared/results-logger.js)
+  if(type === 'quiz' && window.logStudentResult){ window.logStudentResult(payload); }
 }
 
 function formatActivity(ev){
