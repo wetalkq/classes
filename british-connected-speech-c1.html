@@ -236,15 +236,43 @@
     font-weight:bold;
   }
   .sw-stress{
+    position:relative;
     font-weight:bold;
     text-decoration:underline;
     text-decoration-color:var(--gold);
     text-decoration-thickness:2px;
     text-underline-offset:4px;
+    padding-top:12px;
+  }
+  .sw-stress::before{
+    content:'●';
+    position:absolute;
+    top:-3px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:9px;
+    color:var(--gold);
   }
   .sw-weak{
-    opacity:0.5;
+    position:relative;
+    opacity:0.55;
     font-size:0.82em;
+    padding-bottom:11px;
+  }
+  .sw-weak svg{
+    position:absolute;
+    left:2px;
+    right:2px;
+    bottom:-2px;
+    width:calc(100% - 4px);
+    height:10px;
+    overflow:visible;
+  }
+  .sw-weak svg path{
+    stroke:var(--gold);
+    stroke-width:1.5;
+    fill:none;
+    opacity:0.65;
   }
   .sw-insert{
     color:var(--gold);
@@ -354,8 +382,8 @@
     <line x1="10" y1="70" x2="90" y2="70" stroke="#fff6f8" stroke-width="5" stroke-linecap="round"/>
   </svg>
   <h1>British Connected Speech</h1>
-  <p class="sub-en">10 features of natural spoken British English</p>
-  <p class="sub-ru">10 особенностей связной британской речи — слушай, нажимай, тренируйся</p>
+  <p class="sub-en">9 features of natural spoken British English</p>
+  <p class="sub-ru">9 особенностей связной британской речи — слушай, нажимай, тренируйся</p>
   <span class="level-badge">CEFR C1</span>
 </header>
 
@@ -364,17 +392,17 @@
   <div class="flourish">❧ ❧ ❧</div>
 
   <div class="note">
-    <b>Что это и зачем.</b> Беглая, естественная речь носителей британского английского устроена иначе, чем слова «по отдельности» в словаре: соседние звуки меняются, сливаются или пропадают. Это называется <b>connected speech</b> — связная речь. Ниже — 10 общепринятых, описанных в фонетике явлений (по стандартам Cambridge English Pronunciation / IPA), на которых держится настоящее британское произношение. Нажимай на каждую карточку, чтобы раскрыть объяснение, и на 🔊, чтобы услышать пример.<br><br>
-    <b>What this is.</b> Natural spoken British English works differently from words said "in isolation": neighbouring sounds change, merge or disappear. This is called <b>connected speech</b>. Below are 10 well-established phonetic features (per Cambridge English Pronunciation / IPA standards) that make up authentic British pronunciation. Tap each card to expand, and 🔊 to hear the example.<br><br>
-    <i>🔊 в 10 карточках ниже — настоящая запись живого голоса, а не синтезатор браузера.</i>
+    <b>Что это и зачем.</b> Беглая, естественная речь носителей британского английского устроена иначе, чем слова «по отдельности» в словаре: соседние звуки меняются, сливаются или пропадают. Это называется <b>connected speech</b> — связная речь. Ниже — 9 общепринятых, описанных в фонетике явлений (по стандартам Cambridge English Pronunciation / IPA), на которых держится настоящее британское произношение. Нажимай на каждую карточку, чтобы раскрыть объяснение, и на 🔊, чтобы услышать пример.<br><br>
+    <b>What this is.</b> Natural spoken British English works differently from words said "in isolation": neighbouring sounds change, merge or disappear. This is called <b>connected speech</b>. Below are 9 well-established phonetic features (per Cambridge English Pronunciation / IPA standards) that make up authentic British pronunciation. Tap each card to expand, and 🔊 to hear the example.<br><br>
+    <i>🔊 в 9 карточках ниже — настоящая запись живого голоса, а не синтезатор браузера.</i>
   </div>
 
-  <h2>🎀 10 Features <span class="en-tag">10 явлений связной речи</span></h2>
+  <h2>🎀 9 Features <span class="en-tag">9 явлений связной речи</span></h2>
   <div class="map-legend">
     <span><span class="sw-strike">буква</span> — не произносится</span>
     <span><span class="sw-strike">d</span><span class="sw-arrow">→</span><span class="sw-new">b</span> — превращается в другой звук</span>
-    <span><span class="sw-stress">STRESS</span> — ударный слог</span>
-    <span><span class="sw-weak">weak</span> — слабый/безударный</span>
+    <span><span class="sw-stress">STRESS</span> — ударный слог (● сверху — ритмический удар)</span>
+    <span><span class="sw-weak">weak</span> — слабый/безударный (дуга снизу — слова "сжимаются" в один быстрый отрезок)</span>
     <span><span class="sw-insert">r</span> — звук появляется "из ниоткуда"</span>
   </div>
   <div id="featureList"></div>
@@ -402,7 +430,7 @@ function strike(t){ return '<span class="sw-strike">'+t+'</span>'; }
 function arrow(){ return '<span class="sw-arrow">→</span>'; }
 function ns(t){ return '<span class="sw-new">'+t+'</span>'; }
 function stress(t){ return '<span class="sw-stress">'+t+'</span>'; }
-function weak(t){ return '<span class="sw-weak">'+t+'</span>'; }
+function weak(t){ return '<span class="sw-weak">'+t+'<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2,2 Q50,13 98,2"/></svg></span>'; }
 function insert(t){ return '<span class="sw-insert">'+t+'</span>'; }
 function link(t){ return '<span class="sw-link">'+(t||'&nbsp;')+'<svg viewBox="0 0 30 12"><path d="M1,10 Q15,-4 29,10"/></svg></span>'; }
 
@@ -431,22 +459,12 @@ const features = [
   {
     en:"Linking /r/",
     ru:"Соединительный /r/",
-    descEn:"In non-rhotic British English, a word-final 'r' in spelling is pronounced only when the next word begins with a vowel sound — this 'links' the two words smoothly.",
-    descRu:"В безроторном британском варианте буква r в конце слова произносится, только если следующее слово начинается с гласного звука — это плавно связывает оба слова.",
+    descEn:"In Southern British English (RP), the letter 'r' at the end of a word is normally silent — but it IS pronounced when the next word starts with a vowel sound, so the two words link smoothly together.",
+    descRu:"В южнобританском произношении (RP) буква r в конце слова обычно не произносится вообще. Но если следующее слово начинается с гласного звука, этот r «включается» — и слова плавно соединяются друг с другом.",
     phrase:"far away, better off",
     ipa:"/fɑːr əˈweɪ/, /ˈbetər ɒf/",
     map:"fa"+ns('r')+link()+"away &nbsp; better"+ns('r')+link()+"off",
     audio:"audio/connected-speech/03-linking-r.mp3"
-  },
-  {
-    en:"Intrusive /r/",
-    ru:"Вставной /r/",
-    descEn:"An /r/ sound is inserted between two vowel sounds across a word boundary, even though there is no letter 'r' in the spelling — typically after words ending in /ə/, /ɑː/ or /ɔː/.",
-    descRu:"Звук /r/ «вставляется» между двумя гласными на стыке слов, хотя буквы r в написании нет — обычно после слов, оканчивающихся на /ə/, /ɑː/ или /ɔː/.",
-    phrase:"law and order, China and Japan",
-    ipa:"/lɔːr ənd ˈɔːdə/, /ˈtʃaɪnər ənd dʒəˈpæn/",
-    map:"law"+insert('ʳ')+link()+"and order &nbsp; China"+insert('ʳ')+link()+"and Japan",
-    audio:"audio/connected-speech/04-intrusive-r.mp3"
   },
   {
     en:"Elision",
@@ -501,8 +519,8 @@ const features = [
   {
     en:"Stress-Timed Rhythm",
     ru:"Ударный ритм (stress-timing)",
-    descEn:"English is a stress-timed language: stressed syllables tend to occur at roughly equal intervals of time, while unstressed syllables and function words are compressed to fit that rhythm — however many of them there are.",
-    descRu:"Английский — язык с ударным ритмом: ударные слоги идут через примерно равные промежутки времени, а безударные слоги и служебные слова «сжимаются», чтобы уложиться в этот ритм — сколько бы их ни было.",
+    descEn:"English rhythm works like a drumbeat. WHAT gets stressed: content words — nouns, main verbs, adjectives, adverbs (the words that carry meaning). WHAT stays weak: function words — articles, prepositions, auxiliary verbs, pronouns (the small grammar words). HOW: stressed syllables land at roughly equal time intervals, however many unstressed syllables sit between them — so those in-between words get rushed, shortened and reduced to a schwa to fit the beat. WHY: this even rhythm is what makes English sound 'English' — it's a cue native listeners use to parse sentences, and speaking without it is what makes learners sound choppy or over-careful.",
+    descRu:"Английский ритм работает как удары барабана. ЧТО ударяем: смысловые слова — существительные, основные глаголы, прилагательные, наречия (то, что несёт смысл). ЧТО остаётся безударным: служебные слова — артикли, предлоги, вспомогательные глаголы, местоимения (грамматическая «мелочь»). КАК: ударные слоги идут через примерно равные промежутки времени, сколько бы безударных слогов между ними ни было — поэтому все промежуточные слова ускоряются, сокращаются и превращаются в звук-шва, лишь бы уложиться в этот ритм. ЗАЧЕМ: именно этот ровный ритм делает английскую речь похожей на английскую — по нему носители «считывают» фразу на слух, а без него речь звучит рубленой и слишком «по буквам».",
     phrase:"I'll be WALKing to the STORE in a MINute",
     ipa:"/aɪl bi ˈwɔːkɪŋ tə ðə ˈstɔːr ɪn ə ˈmɪnɪt/",
     map:"I'll be "+stress('WALK')+weak('ing to the')+" "+stress('STORE')+weak(' in a')+" "+stress('MIN')+weak('ute'),
@@ -511,13 +529,12 @@ const features = [
 ];
 
 const quiz = [
-  {phrase:"good girl", ipa:"/ɡʊɡ ɡɜːl/", answer:"Assimilation", options:["Assimilation","Elision","Intrusive /r/","Yod Coalescence"]},
-  {phrase:"media and art", ipa:"/ˈmiːdiər ənd ɑːt/", answer:"Intrusive /r/", options:["Linking /r/","Intrusive /r/","Elision","Schwa /ə/"]},
-  {phrase:"far enough", ipa:"/fɑːr ɪˈnʌf/", answer:"Linking /r/", options:["Intrusive /r/","Linking /r/","T-Glottalization","Catenation (Linking)"]},
+  {phrase:"good girl", ipa:"/ɡʊɡ ɡɜːl/", answer:"Assimilation", options:["Assimilation","Elision","Catenation (Linking)","Yod Coalescence"]},
+  {phrase:"far enough", ipa:"/fɑːr ɪˈnʌf/", answer:"Linking /r/", options:["Weak Forms","Linking /r/","T-Glottalization","Catenation (Linking)"]},
   {phrase:"handbag", ipa:"/ˈhæmbæɡ/", answer:"Assimilation", options:["Elision","Assimilation","Weak Forms","Yod Coalescence"]},
   {phrase:"most common", ipa:"/ˈməʊs ˈkɒmən/", answer:"Elision", options:["Elision","T-Glottalization","Assimilation","Schwa /ə/"]},
   {phrase:"Not now.", ipa:"/ˈnɒʔ naʊ/", answer:"T-Glottalization", options:["Yod Coalescence","T-Glottalization","Elision","Linking /r/"]},
-  {phrase:"did you see it?", ipa:"/ˈdɪdʒə ˈsiː ɪt/", answer:"Yod Coalescence", options:["Assimilation","T-Glottalization","Yod Coalescence","Intrusive /r/"]},
+  {phrase:"did you see it?", ipa:"/ˈdɪdʒə ˈsiː ɪt/", answer:"Yod Coalescence", options:["Assimilation","T-Glottalization","Yod Coalescence","Schwa /ə/"]},
   {phrase:"pick it up", ipa:"/ˈpɪk ɪt ˈʌp/", answer:"Catenation (Linking)", options:["Catenation (Linking)","Elision","Weak Forms","Assimilation"]}
 ];
 
@@ -582,7 +599,7 @@ function speak(text){
 }
 
 /* A real human-voice recording (natural British female, studio TTS) for each
-   of the 10 feature examples, instead of the live browser voice above. */
+   of the 9 feature examples, instead of the live browser voice above. */
 let currentAudio = null;
 function playExample(f){
   if(!f.audio){ speak(f.phrase); return; }
@@ -674,7 +691,7 @@ quiz.forEach((q, i) => {
       feedback.classList.add('shown');
       if(answered === quiz.length){
         scoreBox.textContent = 'Результат: ' + correctCount + ' из ' + quiz.length + ' — ' +
-          (correctCount === quiz.length ? 'отлично, все десять явлений усвоены! 🎀' : 'загляни ещё раз в карточки выше по тем, что не угадала.');
+          (correctCount === quiz.length ? 'отлично, всё усвоено! 🎀' : 'загляни ещё раз в карточки выше по тем, что не угадала.');
         scoreBox.classList.add('shown');
       }
     });
