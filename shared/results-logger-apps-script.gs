@@ -90,29 +90,40 @@ function getOrCreateFolder_() {
 }
 
 function getOrCreateSheet_(studentName) {
-  var props = PropertiesService.getScriptProperties();
-  var key = 'SHEET_ID__' + studentName;
-  var ssId = props.getProperty(key);
-  var ss = null;
+  // Several quiz answers can arrive within the same second (a student
+  // clicking through questions quickly). Without a lock, two concurrent
+  // executions can both see "no sheet yet" and each create their own —
+  // leaving empty duplicate spreadsheets. The lock forces one execution
+  // at a time through the create-or-reuse check below.
+  var lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    var props = PropertiesService.getScriptProperties();
+    var key = 'SHEET_ID__' + studentName;
+    var ssId = props.getProperty(key);
+    var ss = null;
 
-  if (ssId) {
-    try { ss = SpreadsheetApp.openById(ssId); } catch (e) { ss = null; }
+    if (ssId) {
+      try { ss = SpreadsheetApp.openById(ssId); } catch (e) { ss = null; }
+    }
+
+    if (!ss) {
+      ss = SpreadsheetApp.create('We Talk — ' + studentName);
+      var file = DriveApp.getFileById(ss.getId());
+      var folder = getOrCreateFolder_();
+      folder.addFile(file);
+      DriveApp.getRootFolder().removeFile(file);
+      props.setProperty(key, ss.getId());
+
+      var first = ss.getSheets()[0];
+      first.setName('Ответы');
+      first.appendRow(['Время', 'Урок', 'Студент', 'Упражнение', 'Вопрос', 'Ответ студента', 'Правильный ответ', 'Результат', 'Страница']);
+      first.setFrozenRows(1);
+      first.autoResizeColumns(1, 9);
+    }
+
+    return ss.getSheetByName('Ответы') || ss.getSheets()[0];
+  } finally {
+    lock.releaseLock();
   }
-
-  if (!ss) {
-    ss = SpreadsheetApp.create('We Talk — ' + studentName);
-    var file = DriveApp.getFileById(ss.getId());
-    var folder = getOrCreateFolder_();
-    folder.addFile(file);
-    DriveApp.getRootFolder().removeFile(file);
-    props.setProperty(key, ss.getId());
-
-    var first = ss.getSheets()[0];
-    first.setName('Ответы');
-    first.appendRow(['Время', 'Урок', 'Студент', 'Упражнение', 'Вопрос', 'Ответ студента', 'Правильный ответ', 'Результат', 'Страница']);
-    first.setFrozenRows(1);
-    first.autoResizeColumns(1, 9);
-  }
-
-  return ss.getSheetByName('Ответы') || ss.getSheets()[0];
 }
