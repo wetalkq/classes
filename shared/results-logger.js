@@ -19,6 +19,43 @@
 
 window.WT_RESULTS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwByEOdSPguZ-zcSoMjC-1P_htfNM7nTpw2jb_5-f-du8qY0E1vTXmb2DVmAGkdD0it/exec';
 
+/*
+ * window.wtGetStudentName() — resolves a stable name for the person viewing
+ * the page, so every lesson she opens logs into the SAME personal Google
+ * Sheet (one sheet per student name, created automatically server-side).
+ *
+ * Priority:
+ *   1. ?name=... in the URL (teacher can still hand out a named link)
+ *   2. a name already saved on this device (localStorage) — asked once
+ *   3. otherwise: ask once via a prompt, then remember it for next time
+ *
+ * Teacher view (?teacher=1) always returns teacherName and never prompts.
+ */
+window.wtGetStudentName = function (teacherName) {
+  try {
+    var params = new URLSearchParams(location.search);
+    if (params.get('teacher') === '1') return teacherName || 'Дина';
+
+    var fromUrl = params.get('name');
+    if (fromUrl && fromUrl.trim()) {
+      localStorage.setItem('wt_student_name', fromUrl.trim());
+      return fromUrl.trim();
+    }
+
+    var saved = localStorage.getItem('wt_student_name');
+    if (saved && saved.trim()) return saved.trim();
+
+    var entered = prompt('Как тебя зовут? (чтобы твои ответы сохранялись в твою личную табличку)');
+    if (entered && entered.trim()) {
+      localStorage.setItem('wt_student_name', entered.trim());
+      return entered.trim();
+    }
+    return 'Без имени';
+  } catch (e) {
+    return 'Без имени';
+  }
+};
+
 window.logStudentResult = function (payload) {
   var endpoint = window.WT_RESULTS_ENDPOINT;
   if (!endpoint || endpoint.indexOf('PASTE_') === 0) return; // not configured yet — silently skip
