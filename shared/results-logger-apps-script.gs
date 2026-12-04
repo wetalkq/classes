@@ -34,7 +34,7 @@
 function doPost(e) {
   try {
     var data = JSON.parse(e.postData.contents);
-    var sheet = getOrCreateSheet_();
+    var sheet = getOrCreateSheet_(data.name || 'Без имени');
 
     var correctText = data.correct === true ? 'верно' : (data.correct === false ? 'неверно' : '');
 
@@ -75,9 +75,24 @@ function doPost(e) {
   }
 }
 
-function getOrCreateSheet_() {
+function getOrCreateFolder_() {
   var props = PropertiesService.getScriptProperties();
-  var ssId = props.getProperty('SHEET_ID');
+  var folderId = props.getProperty('RESULTS_FOLDER_ID');
+  var folder = null;
+  if (folderId) {
+    try { folder = DriveApp.getFolderById(folderId); } catch (e) { folder = null; }
+  }
+  if (!folder) {
+    folder = DriveApp.createFolder('We Talk — Результаты студентов');
+    props.setProperty('RESULTS_FOLDER_ID', folder.getId());
+  }
+  return folder;
+}
+
+function getOrCreateSheet_(studentName) {
+  var props = PropertiesService.getScriptProperties();
+  var key = 'SHEET_ID__' + studentName;
+  var ssId = props.getProperty(key);
   var ss = null;
 
   if (ssId) {
@@ -85,8 +100,13 @@ function getOrCreateSheet_() {
   }
 
   if (!ss) {
-    ss = SpreadsheetApp.create('We Talk — Результаты студентов');
-    props.setProperty('SHEET_ID', ss.getId());
+    ss = SpreadsheetApp.create('We Talk — ' + studentName);
+    var file = DriveApp.getFileById(ss.getId());
+    var folder = getOrCreateFolder_();
+    folder.addFile(file);
+    DriveApp.getRootFolder().removeFile(file);
+    props.setProperty(key, ss.getId());
+
     var first = ss.getSheets()[0];
     first.setName('Ответы');
     first.appendRow(['Время', 'Урок', 'Студент', 'Упражнение', 'Вопрос', 'Ответ студента', 'Правильный ответ', 'Результат', 'Страница']);
