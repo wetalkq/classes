@@ -107,23 +107,30 @@
     backface-visibility:hidden; -webkit-backface-visibility:hidden;
     border-radius:12px; border:1px solid var(--border);
     background:var(--card);
-    padding:12px 14px;
+    padding:12px 34px 12px 14px;
     display:flex; flex-direction:column;
     overflow:hidden;
   }
-  .vfront{align-items:center; justify-content:center; text-align:center;}
-  .vback{transform:rotateY(180deg); background:#fbf6ec; font-size:12.5px;}
+  /* explicit visibility toggle: some mobile browsers/webviews (e.g. in-app
+     Telegram/VK browsers) don't fully honour backface-visibility on nested
+     3D transforms, which lets the front face's mic button show through on
+     top of the back text. Forcing visibility off/on removes it entirely. */
+  .vfront{visibility:visible; align-items:center; justify-content:center; text-align:center;}
+  .vback{visibility:hidden; transform:rotateY(180deg); background:#fbf6ec; font-size:12.5px;}
+  .vcard.flip .vfront{visibility:hidden;}
+  .vcard.flip .vback{visibility:visible;}
   .v-en{font-size:16px; color:var(--dusk-deep); font-weight:bold;}
   .v-ipa{font-size:13px; color:var(--amber-deep); margin-top:4px; font-family:"Segoe UI","Noto Sans",system-ui,sans-serif;}
   .v-hint{font-size:10.5px; color:var(--ink-dim); margin-top:10px; font-style:italic;}
-  .v-ru{font-weight:bold; color:var(--dusk-deep); margin-bottom:4px;}
+  .v-ru{font-weight:bold; color:var(--dusk-deep); margin-bottom:4px; padding-right:20px;}
   .v-ex{margin-top:6px; font-style:italic;}
   .v-ex-ru{color:var(--ink-dim); font-style:italic;}
   .v-speak{
-    position:absolute; top:8px; right:8px;
-    width:26px; height:26px; border-radius:50%;
+    position:absolute; top:6px; right:6px;
+    width:24px; height:24px; border-radius:50%;
     border:1px solid var(--amber); background:#fff;
-    font-size:12px; cursor:pointer; z-index:2;
+    font-size:11px; cursor:pointer; z-index:2;
+    display:flex; align-items:center; justify-content:center; padding:0;
   }
 
   /* ---------- PODCAST ---------- */
