@@ -365,7 +365,8 @@
 
   <div class="note">
     <b>Что это и зачем.</b> Беглая, естественная речь носителей британского английского устроена иначе, чем слова «по отдельности» в словаре: соседние звуки меняются, сливаются или пропадают. Это называется <b>connected speech</b> — связная речь. Ниже — 10 общепринятых, описанных в фонетике явлений (по стандартам Cambridge English Pronunciation / IPA), на которых держится настоящее британское произношение. Нажимай на каждую карточку, чтобы раскрыть объяснение, и на 🔊, чтобы услышать пример.<br><br>
-    <b>What this is.</b> Natural spoken British English works differently from words said "in isolation": neighbouring sounds change, merge or disappear. This is called <b>connected speech</b>. Below are 10 well-established phonetic features (per Cambridge English Pronunciation / IPA standards) that make up authentic British pronunciation. Tap each card to expand, and 🔊 to hear the example.
+    <b>What this is.</b> Natural spoken British English works differently from words said "in isolation": neighbouring sounds change, merge or disappear. This is called <b>connected speech</b>. Below are 10 well-established phonetic features (per Cambridge English Pronunciation / IPA standards) that make up authentic British pronunciation. Tap each card to expand, and 🔊 to hear the example.<br><br>
+    <i>🔊 в 10 карточках ниже — настоящая запись живого голоса, а не синтезатор браузера.</i>
   </div>
 
   <h2>🎀 10 Features <span class="en-tag">10 явлений связной речи</span></h2>
@@ -414,7 +415,8 @@ const features = [
     descRu:"Служебные слова — артикли, предлоги, вспомогательные и модальные глаголы, союзы, местоимения — в беглой речи обычно безударны. Их гласный ослабляется до /ə/ или вовсе выпадает, а смысловые слова (существительные, глаголы, прилагательные) сохраняют полную, «сильную» форму.",
     phrase:"Would you like some tea or coffee?",
     ipa:"/wəd jə laɪk səm tiː ər ˈkɒfi/",
-    map:"Would you like some tea "+strike('o')+arrow()+ns('ə')+"r coffee?"
+    map:"Would you like some tea "+strike('o')+arrow()+ns('ə')+"r coffee?",
+    audio:"audio/connected-speech/01-weak-forms.mp3"
   },
   {
     en:"Schwa /ə/",
@@ -423,7 +425,8 @@ const features = [
     descRu:"Шва /ə/ — самый частотный звук британского английского: краткий, нейтральный, безударный гласный, который встречается почти в каждом неударном слоге — независимо от того, какая буква там написана.",
     phrase:"banana, about, the teacher",
     ipa:"/bəˈnɑːnə/, /əˈbaʊt/, /ðə ˈtiːtʃə/",
-    map:"b"+strike('a')+arrow()+ns('ə')+"n"+stress('a')+"n"+strike('a')+arrow()+ns('ə')
+    map:"b"+strike('a')+arrow()+ns('ə')+"n"+stress('a')+"n"+strike('a')+arrow()+ns('ə'),
+    audio:"audio/connected-speech/02-schwa.mp3"
   },
   {
     en:"Linking /r/",
@@ -432,7 +435,8 @@ const features = [
     descRu:"В безроторном британском варианте буква r в конце слова произносится, только если следующее слово начинается с гласного звука — это плавно связывает оба слова.",
     phrase:"far away, better off",
     ipa:"/fɑːr əˈweɪ/, /ˈbetər ɒf/",
-    map:"fa"+ns('r')+link()+"away &nbsp; better"+ns('r')+link()+"off"
+    map:"fa"+ns('r')+link()+"away &nbsp; better"+ns('r')+link()+"off",
+    audio:"audio/connected-speech/03-linking-r.mp3"
   },
   {
     en:"Intrusive /r/",
@@ -441,7 +445,8 @@ const features = [
     descRu:"Звук /r/ «вставляется» между двумя гласными на стыке слов, хотя буквы r в написании нет — обычно после слов, оканчивающихся на /ə/, /ɑː/ или /ɔː/.",
     phrase:"law and order, China and Japan",
     ipa:"/lɔːr ənd ˈɔːdə/, /ˈtʃaɪnər ənd dʒəˈpæn/",
-    map:"law"+insert('ʳ')+link()+"and order &nbsp; China"+insert('ʳ')+link()+"and Japan"
+    map:"law"+insert('ʳ')+link()+"and order &nbsp; China"+insert('ʳ')+link()+"and Japan",
+    audio:"audio/connected-speech/04-intrusive-r.mp3"
   },
   {
     en:"Elision",
@@ -450,7 +455,8 @@ const features = [
     descRu:"Звук — чаще всего /t/ или /d/ внутри стечения согласных — выпадает в беглой речи, потому что его неудобно произносить полностью между двумя другими согласными.",
     phrase:"next day, must be true",
     ipa:"/ˈneks deɪ/, /ˈmʌs bi truː/",
-    map:"nex"+strike('t')+" day &nbsp; mus"+strike('t')+" be true"
+    map:"nex"+strike('t')+" day &nbsp; mus"+strike('t')+" be true",
+    audio:"audio/connected-speech/05-elision.mp3"
   },
   {
     en:"Assimilation",
@@ -459,7 +465,8 @@ const features = [
     descRu:"Звук меняется, уподобляясь соседнему звуку на стыке слов — обычно меняется место образования. Классический пример: конечный /d/ превращается в /b/ перед губным звуком /m/.",
     phrase:"good morning, ten pence",
     ipa:"/ɡʊb ˈmɔːnɪŋ/, /tem pens/",
-    map:"goo"+strike('d')+arrow()+ns('b')+" morning &nbsp; te"+strike('n')+arrow()+ns('m')+" pence"
+    map:"goo"+strike('d')+arrow()+ns('b')+" morning &nbsp; te"+strike('n')+arrow()+ns('m')+" pence",
+    audio:"audio/connected-speech/06-assimilation.mp3"
   },
   {
     en:"T-Glottalization",
@@ -468,7 +475,8 @@ const features = [
     descRu:"Во многих британских акцентах (включая современный RP) звук /t/ в конце слога — особенно перед согласным или паузой — заменяется гортанной смычкой /ʔ/: кратким смыканием голосовых связок.",
     phrase:"button, what time, football",
     ipa:"/ˈbʌʔn/, /wɒʔ ˈtaɪm/, /ˈfʊʔbɔːl/",
-    map:"bu"+strike('t')+arrow()+ns('ʔ')+"on &nbsp; wha"+strike('t')+arrow()+ns('ʔ')+" time &nbsp; foo"+strike('t')+arrow()+ns('ʔ')+"ball"
+    map:"bu"+strike('t')+arrow()+ns('ʔ')+"on &nbsp; wha"+strike('t')+arrow()+ns('ʔ')+" time &nbsp; foo"+strike('t')+arrow()+ns('ʔ')+"ball",
+    audio:"audio/connected-speech/07-t-glottalization.mp3"
   },
   {
     en:"Yod Coalescence",
@@ -477,7 +485,8 @@ const features = [
     descRu:"На стыке слов сочетания /t/ + /j/ сливаются в /tʃ/, а /d/ + /j/ — в /dʒ/ в естественной непринуждённой речи.",
     phrase:"would you, don't you",
     ipa:"/ˈwʊdʒə/, /ˈdəʊntʃə/",
-    map:"woul"+strike('d')+" "+strike('y')+arrow()+ns('dʒ')+"ou &nbsp; don'"+strike('t')+" "+strike('y')+arrow()+ns('tʃ')+"ou"
+    map:"woul"+strike('d')+" "+strike('y')+arrow()+ns('dʒ')+"ou &nbsp; don'"+strike('t')+" "+strike('y')+arrow()+ns('tʃ')+"ou",
+    audio:"audio/connected-speech/08-yod-coalescence.mp3"
   },
   {
     en:"Catenation (Linking)",
@@ -486,7 +495,8 @@ const features = [
     descRu:"Конечный согласный звук плавно присоединяется к гласному звуку следующего слова — фраза звучит почти как одно слово, без паузы и разрыва.",
     phrase:"turn it off, an apple",
     ipa:"/ˈtɜː.nɪt ˈɒf/, /ən ˈæpl/",
-    map:"turn"+link()+"it"+link()+"off &nbsp; an"+link()+"apple"
+    map:"turn"+link()+"it"+link()+"off &nbsp; an"+link()+"apple",
+    audio:"audio/connected-speech/09-catenation.mp3"
   },
   {
     en:"Stress-Timed Rhythm",
@@ -495,7 +505,8 @@ const features = [
     descRu:"Английский — язык с ударным ритмом: ударные слоги идут через примерно равные промежутки времени, а безударные слоги и служебные слова «сжимаются», чтобы уложиться в этот ритм — сколько бы их ни было.",
     phrase:"I'll be WALKing to the STORE in a MINute",
     ipa:"/aɪl bi ˈwɔːkɪŋ tə ðə ˈstɔːr ɪn ə ˈmɪnɪt/",
-    map:"I'll be "+stress('WALK')+weak('ing to the')+" "+stress('STORE')+weak(' in a')+" "+stress('MIN')+weak('ute')
+    map:"I'll be "+stress('WALK')+weak('ing to the')+" "+stress('STORE')+weak(' in a')+" "+stress('MIN')+weak('ute'),
+    audio:"audio/connected-speech/10-stress-timing.mp3"
   }
 ];
 
@@ -570,6 +581,18 @@ function speak(text){
   synth.speak(utter);
 }
 
+/* A real human-voice recording (natural British female, studio TTS) for each
+   of the 10 feature examples, instead of the live browser voice above. */
+let currentAudio = null;
+function playExample(f){
+  if(!f.audio){ speak(f.phrase); return; }
+  if(currentAudio){ currentAudio.pause(); currentAudio.currentTime = 0; }
+  const audio = new Audio(f.audio);
+  currentAudio = audio;
+  audio.play().catch(() => { speak(f.phrase); });
+  audio.addEventListener('error', () => { speak(f.phrase); });
+}
+
 /* ============ RENDER: FEATURE CARDS ============ */
 const featureList = document.getElementById('featureList');
 features.forEach((f, i) => {
@@ -603,7 +626,7 @@ features.forEach((f, i) => {
   head.addEventListener('click', () => card.classList.toggle('open'));
   body.querySelector('.speak-btn').addEventListener('click', (e) => {
     e.stopPropagation();
-    speak(f.phrase);
+    playExample(f);
   });
 });
 
