@@ -301,6 +301,27 @@
 
   <div class="flourish">· · ·</div>
 
+  <h2>✒️ Упражнение 2: выбери правильную форму глагола <span class="en-tag">Choose the correct verb form</span></h2>
+  <div class="note">Выбери правильную форму глагола в скобках для каждого типа conditional.<br>Choose the correct form of the verb in brackets for each conditional type.</div>
+  <div id="verbFormQuizList"></div>
+  <div class="score-box" id="verbFormScoreBox"></div>
+
+  <div class="flourish">· · ·</div>
+
+  <h2>✒️ Упражнение 3: выбери правильное продолжение <span class="en-tag">Choose the correct continuation</span></h2>
+  <div class="note">По первой части предложения (if-clause) выбери грамматически верное продолжение.<br>Based on the first half of the sentence (the if-clause), choose the grammatically correct ending.</div>
+  <div id="continuationQuizList"></div>
+  <div class="score-box" id="continuationScoreBox"></div>
+
+  <div class="flourish">· · ·</div>
+
+  <h2>✒️ Упражнение 4: найди правильный вариант <span class="en-tag">Spot the correct sentence</span></h2>
+  <div class="note">Из трёх похожих предложений только одно построено грамматически верно. Выбери его.<br>Of three similar sentences, only one is grammatically correct. Choose it.</div>
+  <div id="mistakeQuizList"></div>
+  <div class="score-box" id="mistakeScoreBox"></div>
+
+  <div class="flourish">· · ·</div>
+
   <h2>🖋️ Говорим о себе <span class="en-tag">Production task (speaking/writing)</span></h2>
   <div class="task-box">
     <span class="lang-tag">RU</span>Расскажи (устно или письменно) о своей жизни — по одному предложению на каждый тип:
@@ -435,6 +456,40 @@ const gramQuiz = [
   {phrase:"If I called her tomorrow, I wouldn't know what to say.", answer:"Second", options:["First","Second","Zero","Third"]},
   {phrase:"If you heat ice, it melts.", answer:"Zero", options:["Zero","First","Second","Third"]},
   {phrase:"If she finds the number, she will call her old friend.", answer:"First", options:["Zero","First","Second","Third"]}
+];
+
+/* ============ DATA: EXERCISE 2 — CHOOSE THE CORRECT VERB FORM ============ */
+const verbFormQuiz = [
+  {text:"If you ___ a risk, nothing changes.", gap:"(not / take)", options:["don't take","didn't take","won't take","hadn't taken"], answer:"don't take", type:"Zero"},
+  {text:"If she ___ a second chance, she will take it.", gap:"(get)", options:["gets","got","would get","had gotten"], answer:"gets", type:"First"},
+  {text:"If I ___ braver, I would take the plunge.", gap:"(be)", options:["am","were","was","had been"], answer:"were", type:"Second"},
+  {text:"If he ___ on his dream, he would have succeeded.", gap:"(not / give up)", options:["hadn't given up","didn't give up","wouldn't give up","hasn't given up"], answer:"hadn't given up", type:"Third"},
+  {text:"If you reach a crossroads, you ___ to make a decision.", gap:"(have)", options:["have","had","will have","would have"], answer:"have", type:"Zero"},
+  {text:"If I ___ her this weekend, I'll finally know the truth.", gap:"(call)", options:["call","called","will call","would call"], answer:"call", type:"First"},
+  {text:"If she ___ her heart, she would feel happier now.", gap:"(follow)", options:["followed","follows","will follow","would follow"], answer:"followed", type:"Second"},
+  {text:"If I ___ that opportunity, I would have had a completely different life.", gap:"(take)", options:["had taken","took","would take","have taken"], answer:"had taken", type:"Third"}
+];
+
+/* ============ DATA: EXERCISE 3 — CHOOSE THE CORRECT CONTINUATION ============ */
+const continuationQuiz = [
+  {start:"If you make a decision today,", options:["you will feel a sense of relief.","you would feel a sense of relief.","you would have felt a sense of relief.","you felt a sense of relief."], answer:"you will feel a sense of relief.", type:"First"},
+  {start:"If I were at a crossroads again,", options:["I will take the plunge.","I would take the plunge.","I would have taken the plunge.","I take the plunge."], answer:"I would take the plunge.", type:"Second"},
+  {start:"If she had followed her heart back then,", options:["she will settle down somewhere else.","she would settle down somewhere else.","she would have settled down somewhere else.","she settles down somewhere else."], answer:"she would have settled down somewhere else.", type:"Third"},
+  {start:"If you give up on something too early,", options:["you often regret it later.","you will often regret it later.","you would often regret it later.","you would have often regretted it later."], answer:"you often regret it later.", type:"Zero"},
+  {start:"If I get a second chance,", options:["I will hold onto it.","I would hold onto it.","I held onto it.","I would have held onto it."], answer:"I will hold onto it.", type:"First"},
+  {start:"If he hadn't missed that chance,", options:["he will take it.","he would take it.","he would have taken it.","he takes it."], answer:"he would have taken it.", type:"Third"},
+  {start:"If you hold onto old regrets,", options:["they weigh you down.","they will weigh you down.","they would weigh you down.","they would have weighed you down."], answer:"they weigh you down.", type:"Zero"},
+  {start:"If I had more courage today,", options:["I will come to terms with my past.","I would come to terms with my past.","I would have come to terms with my past.","I come to terms with my past."], answer:"I would come to terms with my past.", type:"Second"}
+];
+
+/* ============ DATA: EXERCISE 4 — SPOT THE CORRECT SENTENCE ============ */
+const mistakeQuiz = [
+  {options:["If you take a risk, you sometimes fails.","If you take a risk, you sometimes fail.","If you took a risk, you sometimes fail."], answer:"If you take a risk, you sometimes fail.", type:"Zero"},
+  {options:["If I sign up this week, I start next month.","If I sign up this week, I will started next month.","If I sign up this week, I will start next month."], answer:"If I sign up this week, I will start next month.", type:"First"},
+  {options:["If I were braver, I would follow my heart.","If I was braver, I would followed my heart.","If I am braver, I would follow my heart."], answer:"If I were braver, I would follow my heart.", type:"Second"},
+  {options:["If she had taken that opportunity, she would have been happier.","If she took that opportunity, she would have been happier.","If she has taken that opportunity, she would have been happier."], answer:"If she had taken that opportunity, she would have been happier.", type:"Third"},
+  {options:["If you reach a turning point, you must to make a decision.","If you reach a turning point, you must make a decision.","If you reach a turning point, you must made a decision."], answer:"If you reach a turning point, you must make a decision.", type:"Zero"},
+  {options:["If I come to terms with the past, I will get a fresh start.","If I come to terms with the past, I would get a fresh start.","If I come to terms with the past, I got a fresh start."], answer:"If I come to terms with the past, I will get a fresh start.", type:"First"}
 ];
 
 /* ============ LIVE ACTIVITY (teacher-view monitoring) ============ */
@@ -705,6 +760,133 @@ gramQuiz.forEach((q, i) => {
         gramScoreBox.textContent = 'Результат: ' + gCorrect + ' из ' + gramQuiz.length +
           (gCorrect === gramQuiz.length ? ' — отлично, все типы усвоены! 🎀' : ' — загляни в таблицу выше по тем, что не угадала.');
         gramScoreBox.classList.add('shown');
+      }
+    });
+  });
+});
+
+/* ============ RENDER: EXERCISE 2 — VERB FORM QUIZ ============ */
+const verbFormQuizList = document.getElementById('verbFormQuizList');
+const verbFormScoreBox = document.getElementById('verbFormScoreBox');
+let vfAnswered = 0, vfCorrect = 0;
+verbFormQuiz.forEach((q, i) => {
+  const div = document.createElement('div');
+  div.className = 'quiz-item';
+  const optsHtml = q.options.map(opt =>
+    '<button type="button" class="quiz-btn" data-opt="' + opt.replace(/"/g,'&quot;') + '">' + opt + '</button>'
+  ).join('');
+  div.innerHTML =
+    '<div class="quiz-phrase">' + (i+1) + '. ' + q.text.replace('___', '<u>___</u>') + ' <span style="font-weight:normal; color:var(--ink-dim); font-size:13px;">' + q.gap + '</span></div>' +
+    '<div class="quiz-opts">' + optsHtml + '</div>' +
+    '<div class="quiz-feedback"></div>';
+  verbFormQuizList.appendChild(div);
+  const buttons = div.querySelectorAll('.quiz-btn');
+  const feedback = div.querySelector('.quiz-feedback');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      if(btn.disabled) return;
+      buttons.forEach(b => b.disabled = true);
+      const chosen = btn.getAttribute('data-opt');
+      vfAnswered++;
+      const isCorrect = chosen === q.answer;
+      if(isCorrect){ btn.classList.add('correct'); feedback.textContent = 'Верно! (' + q.type + ' conditional)'; vfCorrect++; }
+      else {
+        btn.classList.add('wrong');
+        buttons.forEach(b => { if(b.getAttribute('data-opt') === q.answer) b.classList.add('correct'); });
+        feedback.textContent = 'Неверно. Правильно: "' + q.answer + '" (' + q.type + ' conditional).';
+      }
+      feedback.classList.add('shown');
+      reportActivity('quiz', {kind:'форма глагола', phrase:q.text, chosen:chosen, answer:q.answer, correct:isCorrect});
+      if(vfAnswered === verbFormQuiz.length){
+        verbFormScoreBox.textContent = 'Результат: ' + vfCorrect + ' из ' + verbFormQuiz.length +
+          (vfCorrect === verbFormQuiz.length ? ' — отлично! 🎀' : ' — повтори формы глагола по таблице выше.');
+        verbFormScoreBox.classList.add('shown');
+      }
+    });
+  });
+});
+
+/* ============ RENDER: EXERCISE 3 — CONTINUATION QUIZ ============ */
+const continuationQuizList = document.getElementById('continuationQuizList');
+const continuationScoreBox = document.getElementById('continuationScoreBox');
+let coAnswered = 0, coCorrect = 0;
+continuationQuiz.forEach((q, i) => {
+  const div = document.createElement('div');
+  div.className = 'quiz-item';
+  const optsHtml = q.options.map(opt =>
+    '<button type="button" class="quiz-btn" style="display:block; width:100%; text-align:left; margin-bottom:6px;" data-opt="' + opt.replace(/"/g,'&quot;') + '">' + opt + '</button>'
+  ).join('');
+  div.innerHTML =
+    '<div class="quiz-phrase">' + (i+1) + '. ' + q.start + ' ...</div>' +
+    '<div class="quiz-opts" style="flex-direction:column;">' + optsHtml + '</div>' +
+    '<div class="quiz-feedback"></div>';
+  continuationQuizList.appendChild(div);
+  const buttons = div.querySelectorAll('.quiz-btn');
+  const feedback = div.querySelector('.quiz-feedback');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      if(btn.disabled) return;
+      buttons.forEach(b => b.disabled = true);
+      const chosen = btn.getAttribute('data-opt');
+      coAnswered++;
+      const isCorrect = chosen === q.answer;
+      if(isCorrect){ btn.classList.add('correct'); feedback.textContent = 'Верно! (' + q.type + ' conditional)'; coCorrect++; }
+      else {
+        buttons.forEach(b => {
+          if(b.getAttribute('data-opt') === chosen) b.classList.add('wrong');
+          if(b.getAttribute('data-opt') === q.answer) b.classList.add('correct');
+        });
+        feedback.textContent = 'Неверно. Правильно: "' + q.start + ' ' + q.answer + '" (' + q.type + ' conditional).';
+      }
+      feedback.classList.add('shown');
+      reportActivity('quiz', {kind:'продолжение', phrase:q.start, chosen:chosen, answer:q.answer, correct:isCorrect});
+      if(coAnswered === continuationQuiz.length){
+        continuationScoreBox.textContent = 'Результат: ' + coCorrect + ' из ' + continuationQuiz.length +
+          (coCorrect === continuationQuiz.length ? ' — отлично! 🎀' : ' — обрати внимание на время глагола во второй части.');
+        continuationScoreBox.classList.add('shown');
+      }
+    });
+  });
+});
+
+/* ============ RENDER: EXERCISE 4 — SPOT THE CORRECT SENTENCE ============ */
+const mistakeQuizList = document.getElementById('mistakeQuizList');
+const mistakeScoreBox = document.getElementById('mistakeScoreBox');
+let msAnswered = 0, msCorrect = 0;
+mistakeQuiz.forEach((q, i) => {
+  const div = document.createElement('div');
+  div.className = 'quiz-item';
+  const optsHtml = q.options.map(opt =>
+    '<button type="button" class="quiz-btn" style="display:block; width:100%; text-align:left; margin-bottom:6px;" data-opt="' + opt.replace(/"/g,'&quot;') + '">' + opt + '</button>'
+  ).join('');
+  div.innerHTML =
+    '<div class="quiz-phrase">' + (i+1) + '. Какое предложение верное?</div>' +
+    '<div class="quiz-opts" style="flex-direction:column;">' + optsHtml + '</div>' +
+    '<div class="quiz-feedback"></div>';
+  mistakeQuizList.appendChild(div);
+  const buttons = div.querySelectorAll('.quiz-btn');
+  const feedback = div.querySelector('.quiz-feedback');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      if(btn.disabled) return;
+      buttons.forEach(b => b.disabled = true);
+      const chosen = btn.getAttribute('data-opt');
+      msAnswered++;
+      const isCorrect = chosen === q.answer;
+      if(isCorrect){ btn.classList.add('correct'); feedback.textContent = 'Верно! (' + q.type + ' conditional)'; msCorrect++; }
+      else {
+        buttons.forEach(b => {
+          if(b.getAttribute('data-opt') === chosen) b.classList.add('wrong');
+          if(b.getAttribute('data-opt') === q.answer) b.classList.add('correct');
+        });
+        feedback.textContent = 'Неверно. Правильный вариант отмечен зелёным (' + q.type + ' conditional).';
+      }
+      feedback.classList.add('shown');
+      reportActivity('quiz', {kind:'найди верное', phrase:q.answer, chosen:chosen, answer:q.answer, correct:isCorrect});
+      if(msAnswered === mistakeQuiz.length){
+        mistakeScoreBox.textContent = 'Результат: ' + msCorrect + ' из ' + mistakeQuiz.length +
+          (msCorrect === mistakeQuiz.length ? ' — отлично! 🎀' : ' — перечитай таблицу структур ещё раз.');
+        mistakeScoreBox.classList.add('shown');
       }
     });
   });
