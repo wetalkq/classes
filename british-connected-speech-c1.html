@@ -305,6 +305,48 @@
   }
   .map-legend span{white-space:nowrap;}
 
+  /* ---------- LIVE ACTIVITY PANEL (teacher view only) ---------- */
+  .live-panel{
+    position:fixed;
+    right:14px;
+    bottom:14px;
+    width:300px;
+    max-height:60vh;
+    background:#fff;
+    border:2px solid var(--rose);
+    border-radius:14px;
+    box-shadow:0 6px 24px rgba(0,0,0,0.18);
+    font-family:"Segoe UI","Noto Sans",system-ui,sans-serif;
+    z-index:999;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+  }
+  .live-panel-head{
+    background:var(--rose-deep);
+    color:#fff;
+    padding:9px 12px;
+    font-size:13px;
+    font-weight:bold;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .live-panel-status{font-weight:normal; font-size:11px; opacity:0.9;}
+  .live-panel-body{
+    overflow-y:auto;
+    padding:8px 10px;
+    font-size:12.5px;
+    color:var(--ink);
+  }
+  .live-panel-row{
+    padding:5px 0;
+    border-bottom:1px dashed var(--border);
+  }
+  .live-panel-row:last-child{border-bottom:none;}
+  .live-panel-time{color:var(--ink-dim); font-size:10.5px; margin-right:6px;}
+  .live-panel-empty{color:var(--ink-dim); font-style:italic; padding:6px 0;}
+
   /* ---------- QUIZ ---------- */
   .quiz-item{
     background:var(--blush-soft);
@@ -610,6 +652,75 @@ function playExample(f){
   audio.addEventListener('error', () => { speak(f.phrase); });
 }
 
+/* ============ LIVE ACTIVITY (teacher-view monitoring) ============ */
+/* Uses ntfy.sh — a free, no-signup, public pub/sub HTTP service. The
+   topic name below acts as the "password": anyone who knows it can
+   read the feed, so it's a long random string, not a real secret. */
+const LIVE_TOPIC = 'wetalk-bcs-c1-live-9f2k7q4z';
+const isTeacherView = new URLSearchParams(location.search).get('teacher') === '1';
+
+function reportActivity(type, data){
+  try{
+    fetch('https://ntfy.sh/' + LIVE_TOPIC, {
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify(Object.assign({type:type, t:Date.now()}, data))
+    }).catch(()=>{});
+  }catch(e){}
+}
+
+function formatActivity(ev){
+  const time = new Date(ev.t).toLocaleTimeString('ru-RU');
+  let text = '';
+  if(ev.type === 'card_open'){
+    text = 'открыла карточку «' + ev.ru + '»';
+  } else if(ev.type === 'card_close'){
+    text = 'закрыла карточку «' + ev.ru + '»';
+  } else if(ev.type === 'play'){
+    text = '🔊 прослушала: "' + ev.phrase + '"';
+  } else if(ev.type === 'quiz'){
+    text = ev.correct
+      ? 'квиз «' + ev.phrase + '»: ответила ' + ev.chosen + ' ✅ верно'
+      : 'квиз «' + ev.phrase + '»: ответила ' + ev.chosen + ' ❌ (правильно: ' + ev.answer + ')';
+  } else {
+    text = JSON.stringify(ev);
+  }
+  return '<span class="live-panel-time">' + time + '</span>' + text;
+}
+
+if(isTeacherView){
+  const panel = document.createElement('div');
+  panel.className = 'live-panel';
+  panel.innerHTML =
+    '<div class="live-panel-head"><span>👀 Что делает ученица</span><span class="live-panel-status" id="liveStatus">подключаюсь…</span></div>' +
+    '<div class="live-panel-body" id="liveBody"><div class="live-panel-empty">жду, когда она начнёт нажимать на карточки…</div></div>';
+  document.body.appendChild(panel);
+
+  const liveBody = panel.querySelector('#liveBody');
+  const liveStatus = panel.querySelector('#liveStatus');
+  let liveStarted = false;
+
+  try{
+    const es = new EventSource('https://ntfy.sh/' + LIVE_TOPIC + '/sse');
+    es.onopen = () => { liveStatus.textContent = 'в эфире'; };
+    es.onerror = () => { liveStatus.textContent = 'переподключение…'; };
+    es.onmessage = (e) => {
+      let envelope;
+      try{ envelope = JSON.parse(e.data); }catch(err){ return; }
+      if(envelope.event !== 'message' || !envelope.message) return;
+      let ev;
+      try{ ev = JSON.parse(envelope.message); }catch(err){ return; }
+      if(!liveStarted){ liveBody.innerHTML = ''; liveStarted = true; }
+      const row = document.createElement('div');
+      row.className = 'live-panel-row';
+      row.innerHTML = formatActivity(ev);
+      liveBody.insertBefore(row, liveBody.firstChild);
+    };
+  }catch(e){
+    liveStatus.textContent = 'не удалось подключиться';
+  }
+}
+
 /* ============ RENDER: FEATURE CARDS ============ */
 const featureList = document.getElementById('featureList');
 features.forEach((f, i) => {
@@ -640,10 +751,14 @@ features.forEach((f, i) => {
   card.appendChild(body);
   featureList.appendChild(card);
 
-  head.addEventListener('click', () => card.classList.toggle('open'));
+  head.addEventListener('click', () => {
+    card.classList.toggle('open');
+    reportActivity(card.classList.contains('open') ? 'card_open' : 'card_close', {en:f.en, ru:f.ru});
+  });
   body.querySelector('.speak-btn').addEventListener('click', (e) => {
     e.stopPropagation();
     playExample(f);
+    reportActivity('play', {phrase:f.phrase});
   });
 });
 
@@ -669,7 +784,10 @@ quiz.forEach((q, i) => {
 
   quizList.appendChild(div);
 
-  div.querySelector('.speak-btn').addEventListener('click', () => speak(q.phrase));
+  div.querySelector('.speak-btn').addEventListener('click', () => {
+    speak(q.phrase);
+    reportActivity('play', {phrase:q.phrase});
+  });
 
   const buttons = div.querySelectorAll('.quiz-btn');
   const feedback = div.querySelector('.quiz-feedback');
@@ -679,7 +797,8 @@ quiz.forEach((q, i) => {
       buttons.forEach(b => b.disabled = true);
       const chosen = btn.getAttribute('data-opt');
       answered++;
-      if(chosen === q.answer){
+      const isCorrect = chosen === q.answer;
+      if(isCorrect){
         btn.classList.add('correct');
         feedback.textContent = 'Верно! ' + q.answer + ' — именно это явление здесь и работает.';
         correctCount++;
@@ -689,6 +808,7 @@ quiz.forEach((q, i) => {
         feedback.textContent = 'Неверно. Правильный ответ: ' + q.answer + '.';
       }
       feedback.classList.add('shown');
+      reportActivity('quiz', {phrase:q.phrase, chosen:chosen, answer:q.answer, correct:isCorrect});
       if(answered === quiz.length){
         scoreBox.textContent = 'Результат: ' + correctCount + ' из ' + quiz.length + ' — ' +
           (correctCount === quiz.length ? 'отлично, всё усвоено! 🎀' : 'загляни ещё раз в карточки выше по тем, что не угадала.');
