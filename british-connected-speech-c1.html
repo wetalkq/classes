@@ -657,14 +657,19 @@ function playExample(f){
    topic name below acts as the "password": anyone who knows it can
    read the feed, so it's a long random string, not a real secret. */
 const LIVE_TOPIC = 'wetalk-bcs-c1-live-9f2k7q4z';
-const isTeacherView = new URLSearchParams(location.search).get('teacher') === '1';
+const liveParams = new URLSearchParams(location.search);
+const isTeacherView = liveParams.get('teacher') === '1';
+/* Who is clicking: teacher's own link (?teacher=1) is tagged "Дина",
+   the plain link sent to the student is tagged "Мариам". An explicit
+   ?name=... in the URL overrides both, for reuse with someone else. */
+const VIEWER_NAME = liveParams.get('name') || (isTeacherView ? 'Дина' : 'Мариам');
 
 function reportActivity(type, data){
   try{
     fetch('https://ntfy.sh/' + LIVE_TOPIC, {
       method:'POST',
       headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body: JSON.stringify(Object.assign({type:type, t:Date.now()}, data))
+      body: JSON.stringify(Object.assign({type:type, name:VIEWER_NAME, t:Date.now()}, data))
     }).catch(()=>{});
   }catch(e){}
 }
@@ -673,32 +678,66 @@ function formatActivity(ev){
   const time = new Date(ev.t).toLocaleTimeString('ru-RU');
   let text = '';
   if(ev.type === 'card_open'){
-    text = 'открыла карточку «' + ev.ru + '»';
+    text = 'сейчас читает карточку «' + ev.ru + '»';
   } else if(ev.type === 'card_close'){
-    text = 'закрыла карточку «' + ev.ru + '»';
+    text = '';
   } else if(ev.type === 'play'){
-    text = '🔊 прослушала: "' + ev.phrase + '"';
+    text = '🔊 слушает: "' + ev.phrase + '"';
   } else if(ev.type === 'quiz'){
     text = ev.correct
-      ? 'квиз «' + ev.phrase + '»: ответила ' + ev.chosen + ' ✅ верно'
-      : 'квиз «' + ev.phrase + '»: ответила ' + ev.chosen + ' ❌ (правильно: ' + ev.answer + ')';
+      ? 'квиз «' + ev.phrase + '»: ответил(а) ' + ev.chosen + ' ✅ верно'
+      : 'квиз «' + ev.phrase + '»: ответил(а) ' + ev.chosen + ' ❌ (правильно: ' + ev.answer + ')';
   } else {
     text = JSON.stringify(ev);
   }
-  return '<span class="live-panel-time">' + time + '</span>' + text;
+  return '<span class="live-panel-time">' + time + '</span><b>' + ev.name + ':</b> ' + text;
 }
 
 if(isTeacherView){
   const panel = document.createElement('div');
   panel.className = 'live-panel';
   panel.innerHTML =
-    '<div class="live-panel-head"><span>👀 Что делает ученица</span><span class="live-panel-status" id="liveStatus">подключаюсь…</span></div>' +
-    '<div class="live-panel-body" id="liveBody"><div class="live-panel-empty">жду, когда она начнёт нажимать на карточки…</div></div>';
+    '<div class="live-panel-head"><span>👀 Живая активность</span><span class="live-panel-status" id="liveStatus">подключаюсь…</span></div>' +
+    '<div class="live-panel-body" id="liveBody"><div class="live-panel-empty">жду, когда кто-то начнёт нажимать на карточки…</div></div>';
   document.body.appendChild(panel);
 
   const liveBody = panel.querySelector('#liveBody');
   const liveStatus = panel.querySelector('#liveStatus');
   let liveStarted = false;
+  /* Status rows (which card is open right now, what's playing right
+     now) are per person and get UPDATED or REMOVED in place instead
+     of piling up; quiz answers are kept as a running log instead,
+     since those are worth reviewing afterwards. */
+  const liveStatusRows = {};
+
+  function clearEmptyPlaceholder(){
+    if(!liveStarted){ liveBody.innerHTML = ''; liveStarted = true; }
+  }
+  function upsertStatusRow(key, html){
+    clearEmptyPlaceholder();
+    if(liveStatusRows[key]){
+      liveStatusRows[key].innerHTML = html;
+    } else {
+      const row = document.createElement('div');
+      row.className = 'live-panel-row';
+      row.innerHTML = html;
+      liveBody.insertBefore(row, liveBody.firstChild);
+      liveStatusRows[key] = row;
+    }
+  }
+  function removeStatusRow(key){
+    if(liveStatusRows[key]){
+      liveStatusRows[key].remove();
+      delete liveStatusRows[key];
+    }
+  }
+  function appendLogRow(html){
+    clearEmptyPlaceholder();
+    const row = document.createElement('div');
+    row.className = 'live-panel-row';
+    row.innerHTML = html;
+    liveBody.insertBefore(row, liveBody.firstChild);
+  }
 
   try{
     const es = new EventSource('https://ntfy.sh/' + LIVE_TOPIC + '/sse');
@@ -710,11 +749,16 @@ if(isTeacherView){
       if(envelope.event !== 'message' || !envelope.message) return;
       let ev;
       try{ ev = JSON.parse(envelope.message); }catch(err){ return; }
-      if(!liveStarted){ liveBody.innerHTML = ''; liveStarted = true; }
-      const row = document.createElement('div');
-      row.className = 'live-panel-row';
-      row.innerHTML = formatActivity(ev);
-      liveBody.insertBefore(row, liveBody.firstChild);
+      if(ev.type === 'card_open'){
+        upsertStatusRow('card:' + ev.name, formatActivity(ev));
+      } else if(ev.type === 'card_close'){
+        removeStatusRow('card:' + ev.name);
+        if(!liveStarted) clearEmptyPlaceholder();
+      } else if(ev.type === 'play'){
+        upsertStatusRow('audio:' + ev.name, formatActivity(ev));
+      } else if(ev.type === 'quiz'){
+        appendLogRow(formatActivity(ev));
+      }
     };
   }catch(e){
     liveStatus.textContent = 'не удалось подключиться';
