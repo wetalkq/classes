@@ -522,6 +522,24 @@ if('speechSynthesis' in window){
   window.speechSynthesis.onvoiceschanged = loadVoices;
 }
 window.__ttsQueue = window.__ttsQueue || [];
+/* Prefer the better-sounding "natural"/neural British female voices that
+   ship in modern browsers and OSes, instead of the first en-GB voice
+   found (which is often an old, flat, robotic one). Order = preference. */
+const NATURAL_VOICE_NAMES = [
+  'sonia', 'libby', 'olivia', 'hazel', // Microsoft Edge/Windows "Online (Natural)" voices
+  'kate', 'serena', 'stephanie',       // macOS / iOS Safari UK voices
+  'google uk english female',          // Chrome/Android
+  'amy', 'emma'                        // other common UK packs
+];
+function pickVoice(voices){
+  const gb = voices.filter(v => /en[-_]gb/i.test(v.lang));
+  for(const name of NATURAL_VOICE_NAMES){
+    const found = gb.find(v => v.name.toLowerCase().includes(name));
+    if(found) return found;
+  }
+  if(gb.length) return gb[0];
+  return voices.find(v => /^en/i.test(v.lang));
+}
 function speak(text){
   if(!('speechSynthesis' in window)) return;
   const synth = window.speechSynthesis;
@@ -530,11 +548,11 @@ function speak(text){
   }
   const utter = new SpeechSynthesisUtterance(text);
   utter.lang = 'en-GB';
-  utter.rate = 0.85;
+  utter.rate = 0.88;
   utter.pitch = 1;
   const voices = cachedVoices.length ? cachedVoices : synth.getVoices();
-  const gbVoice = voices.find(v => /en[-_]gb/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
-  if(gbVoice) utter.voice = gbVoice;
+  const chosen = pickVoice(voices);
+  if(chosen) utter.voice = chosen;
   window.__ttsQueue.push(utter);
   if(window.__ttsQueue.length > 5) window.__ttsQueue.shift();
   synth.speak(utter);
