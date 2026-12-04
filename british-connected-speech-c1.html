@@ -663,7 +663,10 @@ const isTeacherView = liveParams.get('teacher') === '1';
 /* Who is clicking: teacher's own link (?teacher=1) is tagged "Дина",
    the plain link sent to the student is tagged "Мариам". An explicit
    ?name=... in the URL overrides both, for reuse with someone else. */
-const VIEWER_NAME = window.wtGetStudentName ? window.wtGetStudentName('Дина') : (liveParams.get('name') || (isTeacherView ? 'Дина' : 'Мариам'));
+let VIEWER_NAME = window.wtGetStudentName ? window.wtGetStudentName('Дина') : (liveParams.get('name') || (isTeacherView ? 'Дина' : 'Мариам'));
+if (window.wtEnsureStudentName) {
+  window.wtEnsureStudentName('Дина', function (name) { VIEWER_NAME = name; });
+}
 
 function reportActivity(type, data){
   const payload = Object.assign({type:type, name:VIEWER_NAME, t:Date.now()}, data);

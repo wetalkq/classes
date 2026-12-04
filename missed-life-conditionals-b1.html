@@ -508,7 +508,10 @@ const mistakeQuiz = [
 const LIVE_TOPIC = 'wetalk-missed-life-b1-live-7m3x9p2k';
 const liveParams = new URLSearchParams(location.search);
 const isTeacherView = liveParams.get('teacher') === '1';
-const VIEWER_NAME = window.wtGetStudentName ? window.wtGetStudentName('Дина') : (liveParams.get('name') || (isTeacherView ? 'Дина' : 'Амина'));
+let VIEWER_NAME = window.wtGetStudentName ? window.wtGetStudentName('Дина') : (liveParams.get('name') || (isTeacherView ? 'Дина' : 'Амина'));
+if (window.wtEnsureStudentName) {
+  window.wtEnsureStudentName('Дина', function (name) { VIEWER_NAME = name; });
+}
 
 function reportActivity(type, data){
   const payload = Object.assign({type:type, name:VIEWER_NAME, t:Date.now()}, data);
