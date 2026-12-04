@@ -4,64 +4,62 @@
  * WHAT THIS DOES
  * Every time a student answers a quiz question on any "We Talk" lesson
  * page, the page sends that answer here. This script:
- *   1. Appends a row to a Google Sheet (auto-created on first run, called
- *      "We Talk — Результаты студентов", living in your own Google Drive).
+ *   1. Commits that answer straight into the wetalkq/results GitHub repo
+ *      (one JSON file per student per lesson, auto-created the first time
+ *      each one is seen — no Google Sheet, no Google Drive involved).
  *   2. Emails you (the account that deployed this script) about that one
  *      answer.
  *
- * ONE-TIME SETUP
- *   1. Go to https://script.google.com/ and click "New project".
- *   2. Delete any placeholder code in the editor, paste this whole file in.
- *   3. Click "Deploy" → "New deployment".
- *      - Click the gear icon next to "Select type" → choose "Web app".
- *      - Description: anything, e.g. "We Talk results".
- *      - Execute as: "Me".
- *      - Who has access: "Anyone".
- *   4. Click "Deploy". The first time, Google will ask you to authorize the
- *      script (it needs permission to create a sheet and send email from
- *      your account) — click through "Advanced" → "Go to ... (unsafe)" if
- *      you see a warning screen; this warning appears only because the
- *      script isn't published in the Play Store, it's completely normal
- *      for a personal script you wrote yourself.
- *   5. Copy the "Web app URL" it gives you (ends in /exec).
- *   6. Send that URL back — it gets pasted into shared/results-logger.js
- *      once, and every lesson page starts working automatically.
+ * ONE-TIME SETUP (Script Properties)
+ *   Project Settings (gear icon) → Script Properties → Add script property:
+ *     GITHUB_TOKEN = <a fine-grained GitHub token, Contents: Read & write,
+ *                      scoped to the wetalkq/results repo only>
  *
  * You never need to touch this file again unless you want to change what
  * gets logged or emailed.
  */
 
+var GITHUB_OWNER = 'wetalkq';
+var GITHUB_REPO = 'results';
+var GITHUB_BRANCH = 'main';
+
 function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(30000);
   try {
     var data = JSON.parse(e.postData.contents);
-    var sheet = getOrCreateSheet_(data.name || 'Без имени');
+    var studentName = data.name || 'Без имени';
+    var lessonName = data.lesson || 'Без названия';
 
     var correctText = data.correct === true ? 'верно' : (data.correct === false ? 'неверно' : '');
 
-    sheet.appendRow([
-      new Date(),
-      data.lesson || '',
-      data.name || '',
-      data.kind || '',
-      data.phrase || '',
-      data.chosen || '',
-      data.answer || '',
-      correctText,
-      data.page || ''
-    ]);
+    var record = {
+      time: Utilities.formatDate(new Date(), 'Europe/Moscow', 'dd.MM.yyyy HH:mm:ss'),
+      lesson: lessonName,
+      name: studentName,
+      kind: data.kind || '',
+      phrase: data.phrase || '',
+      chosen: data.chosen || '',
+      answer: data.answer || '',
+      correct: correctText,
+      page: data.page || ''
+    };
 
-    var subject = '📝 ' + (data.name || 'Студент') + ' — ' + (data.lesson || 'урок') +
+    appendResult_(studentName, lessonName, record);
+    updateIndex_(studentName, lessonName);
+
+    var subject = '📝 ' + studentName + ' — ' + lessonName +
       (data.correct === true ? ' ✅' : (data.correct === false ? ' ❌' : ''));
 
     var body =
-      'Урок: ' + (data.lesson || '') + '\n' +
-      'Студент: ' + (data.name || '') + '\n' +
+      'Урок: ' + lessonName + '\n' +
+      'Студент: ' + studentName + '\n' +
       (data.kind ? 'Упражнение: ' + data.kind + '\n' : '') +
       'Вопрос: ' + (data.phrase || '') + '\n' +
       'Ответила: ' + (data.chosen || '') + '\n' +
       'Правильный ответ: ' + (data.answer || '') + '\n' +
       'Результат: ' + (correctText || '—') + '\n' +
-      'Время (МСК): ' + Utilities.formatDate(new Date(), 'Europe/Moscow', 'dd.MM.yyyy HH:mm:ss');
+      'Время (МСК): ' + record.time;
 
     MailApp.sendEmail(Session.getActiveUser().getEmail(), subject, body);
 
@@ -72,58 +70,100 @@ function doPost(e) {
     return ContentService
       .createTextOutput(JSON.stringify({ ok: false, error: String(err) }))
       .setMimeType(ContentService.MimeType.JSON);
-  }
-}
-
-function getOrCreateFolder_() {
-  var props = PropertiesService.getScriptProperties();
-  var folderId = props.getProperty('RESULTS_FOLDER_ID');
-  var folder = null;
-  if (folderId) {
-    try { folder = DriveApp.getFolderById(folderId); } catch (e) { folder = null; }
-  }
-  if (!folder) {
-    folder = DriveApp.createFolder('We Talk — Результаты студентов');
-    props.setProperty('RESULTS_FOLDER_ID', folder.getId());
-  }
-  return folder;
-}
-
-function getOrCreateSheet_(studentName) {
-  // Several quiz answers can arrive within the same second (a student
-  // clicking through questions quickly). Without a lock, two concurrent
-  // executions can both see "no sheet yet" and each create their own —
-  // leaving empty duplicate spreadsheets. The lock forces one execution
-  // at a time through the create-or-reuse check below.
-  var lock = LockService.getScriptLock();
-  lock.waitLock(30000);
-  try {
-    var props = PropertiesService.getScriptProperties();
-    var key = 'SHEET_ID__' + studentName;
-    var ssId = props.getProperty(key);
-    var ss = null;
-
-    if (ssId) {
-      try { ss = SpreadsheetApp.openById(ssId); } catch (e) { ss = null; }
-    }
-
-    if (!ss) {
-      ss = SpreadsheetApp.create('We Talk — ' + studentName);
-      var file = DriveApp.getFileById(ss.getId());
-      var folder = getOrCreateFolder_();
-      folder.addFile(file);
-      DriveApp.getRootFolder().removeFile(file);
-      props.setProperty(key, ss.getId());
-
-      var first = ss.getSheets()[0];
-      first.setName('Ответы');
-      first.appendRow(['Время', 'Урок', 'Студент', 'Упражнение', 'Вопрос', 'Ответ студента', 'Правильный ответ', 'Результат', 'Страница']);
-      first.setFrozenRows(1);
-      first.autoResizeColumns(1, 9);
-    }
-
-    return ss.getSheetByName('Ответы') || ss.getSheets()[0];
   } finally {
     lock.releaseLock();
+  }
+}
+
+/* ---------- helpers ---------- */
+
+function sanitizePathPart_(s) {
+  // Keep names human-readable (Cyrillic etc. untouched) but safe as a
+  // file/folder name. Must match sanitizePathPart() in results/index.html.
+  var cleaned = String(s)
+    .trim()
+    .replace(/[\\\/:*?"<>|]/g, '_')
+    .replace(/\s+/g, ' ')
+    .slice(0, 100);
+  return cleaned || 'Без имени';
+}
+
+function githubToken_() {
+  var token = PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN');
+  if (!token) throw new Error('GITHUB_TOKEN не задан в Script Properties');
+  return token;
+}
+
+function githubGetFile_(path) {
+  var url = 'https://api.github.com/repos/' + GITHUB_OWNER + '/' + GITHUB_REPO +
+    '/contents/' + encodeURI(path) + '?ref=' + GITHUB_BRANCH;
+  var resp = UrlFetchApp.fetch(url, {
+    method: 'get',
+    headers: {
+      Authorization: 'Bearer ' + githubToken_(),
+      Accept: 'application/vnd.github+json'
+    },
+    muteHttpExceptions: true
+  });
+  var code = resp.getResponseCode();
+  if (code === 200) {
+    var json = JSON.parse(resp.getContentText());
+    var bytes = Utilities.base64Decode(json.content.replace(/\n/g, ''));
+    var text = Utilities.newBlob(bytes).getDataAsString('UTF-8');
+    return { sha: json.sha, data: JSON.parse(text) };
+  }
+  if (code === 404) {
+    return { sha: null, data: null };
+  }
+  throw new Error('GitHub GET ' + path + ' failed: ' + code + ' ' + resp.getContentText());
+}
+
+function githubPutFile_(path, dataObj, sha, message) {
+  var url = 'https://api.github.com/repos/' + GITHUB_OWNER + '/' + GITHUB_REPO +
+    '/contents/' + encodeURI(path);
+  var body = {
+    message: message,
+    content: Utilities.base64Encode(JSON.stringify(dataObj, null, 2), Utilities.Charset.UTF_8),
+    branch: GITHUB_BRANCH
+  };
+  if (sha) body.sha = sha;
+
+  var resp = UrlFetchApp.fetch(url, {
+    method: 'put',
+    contentType: 'application/json',
+    headers: {
+      Authorization: 'Bearer ' + githubToken_(),
+      Accept: 'application/vnd.github+json'
+    },
+    payload: JSON.stringify(body),
+    muteHttpExceptions: true
+  });
+  var code = resp.getResponseCode();
+  if (code !== 200 && code !== 201) {
+    throw new Error('GitHub PUT ' + path + ' failed: ' + code + ' ' + resp.getContentText());
+  }
+}
+
+function appendResult_(studentName, lessonName, record) {
+  var student = sanitizePathPart_(studentName);
+  var lesson = sanitizePathPart_(lessonName);
+  var path = 'results/' + student + '/' + lesson + '.json';
+
+  var existing = githubGetFile_(path);
+  var list = existing.data || [];
+  list.push(record);
+
+  githubPutFile_(path, list, existing.sha, 'Add answer: ' + studentName + ' — ' + lessonName);
+}
+
+function updateIndex_(studentName, lessonName) {
+  var path = 'results/index.json';
+  var existing = githubGetFile_(path);
+  var index = existing.data || {};
+
+  if (!index[studentName]) index[studentName] = [];
+  if (index[studentName].indexOf(lessonName) === -1) {
+    index[studentName].push(lessonName);
+    githubPutFile_(path, index, existing.sha, 'Update index: ' + studentName + ' — ' + lessonName);
   }
 }
