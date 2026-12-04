@@ -83,44 +83,58 @@ window.wtEnsureStudentName = function (teacherName, onResolved) {
   }
 };
 
+function wtEnsureFontsLoaded() {
+  if (document.getElementById('wt-fonts-link')) return;
+  var link = document.createElement('link');
+  link.id = 'wt-fonts-link';
+  link.rel = 'stylesheet';
+  link.href = 'https://fonts.googleapis.com/css2?family=Great+Vibes&family=Special+Elite&family=Playfair+Display:ital@0;1&display=swap';
+  document.head.appendChild(link);
+}
+
 function wtShowNamePrompt(onResolved) {
+  wtEnsureFontsLoaded();
+
   var overlay = document.createElement('div');
   overlay.setAttribute('style',
-    'position:fixed; inset:0; z-index:999999; background:rgba(38,42,70,0.55);' +
+    'position:fixed; inset:0; z-index:999999; background:rgba(36,50,38,0.62);' +
     'display:flex; align-items:center; justify-content:center; padding:20px;' +
-    'font-family:\'Times New Roman\', Times, serif;');
+    'font-family:\'Playfair Display\', Georgia, serif;');
 
   var card = document.createElement('div');
   card.setAttribute('style',
-    'background:#fffdf8; border:1px solid #ded2bd; border-radius:14px;' +
-    'max-width:360px; width:100%; padding:26px 22px; text-align:center;' +
-    'box-shadow:0 12px 32px rgba(38,42,70,0.25);');
+    'background:#faf6e9; border:1px solid #d9c89b; border-radius:6px;' +
+    'max-width:360px; width:100%; padding:30px 24px 26px; text-align:center;' +
+    'box-shadow:0 16px 36px rgba(36,50,38,0.3); position:relative;');
 
   var title = document.createElement('div');
   title.textContent = 'Как тебя зовут?';
-  title.setAttribute('style', 'font-size:19px; font-weight:bold; color:#262a46; margin-bottom:8px;');
+  title.setAttribute('style',
+    'font-family:\'Great Vibes\', cursive; font-size:34px; color:#243226; margin-bottom:6px; line-height:1.1;');
 
   var hint = document.createElement('div');
   hint.textContent = 'Чтобы твои ответы сохранялись в твою личную папку с результатами';
-  hint.setAttribute('style', 'font-size:13.5px; color:#8a8378; margin-bottom:16px; line-height:1.4;');
+  hint.setAttribute('style',
+    'font-family:\'Special Elite\', monospace; font-size:11px; letter-spacing:0.5px;' +
+    'text-transform:uppercase; color:#8c8468; margin-bottom:18px; line-height:1.5;');
 
   var input = document.createElement('input');
   input.type = 'text';
   input.placeholder = 'Введи своё имя';
   input.setAttribute('style',
-    'width:100%; box-sizing:border-box; font-family:inherit; font-size:16px;' +
-    'padding:10px 12px; border:1px solid #ded2bd; border-radius:8px;' +
-    'background:#ffffff; color:#2b2b2b; margin-bottom:14px;');
+    'width:100%; box-sizing:border-box; font-family:\'Playfair Display\', Georgia, serif; font-size:16px;' +
+    'padding:10px 12px; border:1px solid #d9c89b; border-radius:4px;' +
+    'background:#ffffff; color:#2b2a21; margin-bottom:14px;');
 
   var warn = document.createElement('div');
-  warn.setAttribute('style', 'font-size:12.5px; color:#b5433a; margin-bottom:10px; min-height:16px;');
+  warn.setAttribute('style', 'font-size:12.5px; color:#8a3a2e; margin-bottom:10px; min-height:16px;');
 
   var button = document.createElement('button');
   button.textContent = 'Продолжить';
   button.setAttribute('style',
-    'font-family:inherit; font-size:15px; font-weight:bold; color:#fffdf8;' +
-    'background:#b07f31; border:none; border-radius:8px; padding:10px 20px;' +
-    'cursor:pointer; width:100%;');
+    'font-family:\'Special Elite\', monospace; font-size:13px; letter-spacing:1px; text-transform:uppercase;' +
+    'font-weight:normal; color:#faf6e9; background:#9c7d3f; border:none; border-radius:4px;' +
+    'padding:11px 20px; cursor:pointer; width:100%;');
 
   function submit() {
     var name = (input.value || '').trim();
