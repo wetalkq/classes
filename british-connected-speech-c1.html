@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>British Connected Speech — We Talk</title>
+<style>
+  :root{
+    --blush:#fdf0f4;
+    --blush-soft:#fff8fa;
+    --rose:#b5476b;
+    --rose-deep:#7d2f4e;
+    --rose-pale:#f6d9e3;
+    --gold:#c9a15a;
+    --gold-soft:#e8d2a3;
+    --cream-text:#fff6f8;
+    --ink:#4a2436;
+    --ink-dim:#8a5a6c;
+    --border:#f0c9d6;
+    --correct:#3f8f52;
+    --wrong:#b5433f;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'TNR','Times New Roman',serif;
+    background:
+      radial-gradient(circle at 15% 8%, var(--rose-pale) 0%, transparent 45%),
+      radial-gradient(circle at 90% 92%, var(--rose-pale) 0%, transparent 45%),
+      var(--blush);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:0 18px 60px;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:relative;
+    text-align:center;
+    padding:48px 20px 54px;
+    background:linear-gradient(160deg, var(--rose) 0%, var(--rose-deep) 100%);
+    color:var(--cream-text);
+    overflow:hidden;
+  }
+  header::before, header::after{
+    content:'';
+    position:absolute;
+    width:340px; height:340px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.07);
+  }
+  header::before{top:-170px; left:-90px;}
+  header::after{bottom:-180px; right:-100px;}
+  .crown{
+    width:46px; height:40px;
+    margin:0 auto 10px;
+    display:block;
+    position:relative;
+    z-index:1;
+  }
+  header h1{
+    margin:0 0 8px;
+    font-size:clamp(24px,4.6vw,34px);
+    letter-spacing:0.3px;
+    position:relative; z-index:1;
+  }
+  header .sub-en{
+    margin:0;
+    font-style:italic;
+    opacity:0.92;
+    font-size:16px;
+    position:relative; z-index:1;
+  }
+  header .sub-ru{
+    margin:6px 0 0;
+    opacity:0.92;
+    font-size:16.5px;
+    position:relative; z-index:1;
+  }
+  .level-badge{
+    display:inline-block;
+    margin-top:16px;
+    padding:5px 18px;
+    border:1px solid rgba(255,255,255,0.6);
+    border-radius:20px;
+    font-size:13.5px;
+    letter-spacing:1px;
+    position:relative; z-index:1;
+  }
+
+  .flourish{
+    text-align:center;
+    color:var(--gold);
+    font-size:20px;
+    margin:30px 0 20px;
+    letter-spacing:10px;
+  }
+
+  h2{
+    color:var(--rose-deep);
+    font-size:23px;
+    margin:0 0 4px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  h2 .en-tag{
+    font-size:14px;
+    font-weight:normal;
+    font-style:italic;
+    color:var(--ink-dim);
+  }
+
+  .note{
+    background:var(--blush-soft);
+    border:1px solid var(--border);
+    border-left:4px solid var(--gold);
+    border-radius:8px;
+    padding:14px 18px;
+    margin:14px 0 24px;
+    font-size:15.5px;
+    color:var(--ink-dim);
+  }
+  .note b{color:var(--rose-deep);}
+
+  /* ---------- FEATURE CARDS (accordion) ---------- */
+  .feature-card{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:14px;
+    margin-bottom:16px;
+    overflow:hidden;
+    box-shadow:0 3px 10px rgba(125,47,78,0.08);
+  }
+  .feature-head{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:16px 20px;
+    cursor:pointer;
+    background:linear-gradient(135deg, #fff 0%, var(--blush-soft) 100%);
+    user-select:none;
+  }
+  .feature-num{
+    flex:0 0 auto;
+    width:38px; height:38px;
+    border-radius:50%;
+    background:linear-gradient(155deg, var(--rose) 0%, var(--rose-deep) 100%);
+    color:var(--cream-text);
+    display:flex; align-items:center; justify-content:center;
+    font-size:16px; font-weight:bold;
+  }
+  .feature-titles{flex:1 1 auto;}
+  .feature-en{font-size:18.5px; font-weight:bold; color:var(--rose-deep);}
+  .feature-ru{font-size:14.5px; color:var(--ink-dim); font-style:italic;}
+  .feature-arrow{
+    flex:0 0 auto;
+    font-size:14px;
+    color:var(--gold);
+    transition:transform 0.3s;
+  }
+  .feature-card.open .feature-arrow{transform:rotate(180deg);}
+  .feature-body{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.35s ease;
+  }
+  .feature-card.open .feature-body{max-height:900px;}
+  .feature-inner{padding:4px 22px 22px;}
+
+  .lang-block{margin-bottom:12px;}
+  .lang-label{
+    display:inline-block;
+    font-size:11.5px;
+    letter-spacing:1px;
+    color:#fff;
+    background:var(--gold);
+    padding:2px 9px;
+    border-radius:8px;
+    margin-bottom:5px;
+  }
+  .lang-text{font-size:15.5px; color:var(--ink);}
+
+  .example-row{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    background:var(--blush-soft);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:12px 16px;
+    margin-top:12px;
+  }
+  .example-phrase{font-size:17.5px; font-weight:bold; color:var(--ink);}
+  .example-ipa{
+    font-size:16px;
+    color:var(--rose-deep);
+    font-family:"Segoe UI","Noto Sans","DejaVu Sans",system-ui,sans-serif;
+  }
+  .speak-btn{
+    background:var(--rose);
+    color:var(--cream-text);
+    border:none;
+    border-radius:50%;
+    width:36px; height:36px;
+    font-size:16px;
+    cursor:pointer;
+    margin-left:auto;
+  }
+  .speak-btn:hover{background:var(--rose-deep);}
+
+  /* ---------- QUIZ ---------- */
+  .quiz-item{
+    background:var(--blush-soft);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:16px 20px;
+    margin-bottom:14px;
+  }
+  .quiz-phrase{
+    font-size:17px;
+    font-weight:bold;
+    color:var(--ink);
+    margin-bottom:4px;
+  }
+  .quiz-ipa{
+    font-size:15px;
+    color:var(--rose-deep);
+    font-family:"Segoe UI","Noto Sans","DejaVu Sans",system-ui,sans-serif;
+    margin-bottom:10px;
+  }
+  .quiz-opts{display:flex; flex-wrap:wrap; gap:8px;}
+  .quiz-btn{
+    background:#fff;
+    border:2px solid var(--rose);
+    color:var(--rose-deep);
+    border-radius:18px;
+    padding:6px 16px;
+    font-family:inherit;
+    font-size:14.5px;
+    cursor:pointer;
+    font-weight:bold;
+  }
+  .quiz-btn:hover{background:var(--rose-pale);}
+  .quiz-btn.correct{background:var(--correct); border-color:var(--correct); color:#fff;}
+  .quiz-btn.wrong{background:var(--wrong); border-color:var(--wrong); color:#fff;}
+  .quiz-btn[disabled]{cursor:default;}
+  .quiz-feedback{
+    margin-top:10px;
+    font-size:14.5px;
+    font-style:italic;
+    color:var(--ink-dim);
+    display:none;
+  }
+  .quiz-feedback.shown{display:block;}
+
+  .score-box{
+    text-align:center;
+    background:linear-gradient(135deg, var(--rose) 0%, var(--rose-deep) 100%);
+    color:var(--cream-text);
+    border-radius:14px;
+    padding:18px;
+    margin-top:10px;
+    font-size:17px;
+    display:none;
+  }
+  .score-box.shown{display:block;}
+
+  footer{
+    text-align:center;
+    color:var(--ink-dim);
+    font-size:13.5px;
+    padding:30px 20px;
+    font-style:italic;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <svg class="crown" viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="10,70 10,35 28,50 50,15 72,50 90,35 90,70" fill="none" stroke="#fff6f8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="50" cy="15" r="6" fill="#fff6f8"/>
+    <circle cx="10" cy="35" r="5" fill="#fff6f8"/>
+    <circle cx="90" cy="35" r="5" fill="#fff6f8"/>
+    <line x1="10" y1="70" x2="90" y2="70" stroke="#fff6f8" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+  <h1>British Connected Speech</h1>
+  <p class="sub-en">10 features of natural spoken British English</p>
+  <p class="sub-ru">10 особенностей связной британской речи — слушай, нажимай, тренируйся</p>
+  <span class="level-badge">CEFR C1</span>
+</header>
+
+<div class="wrap">
+
+  <div class="flourish">❧ ❧ ❧</div>
+
+  <div class="note">
+    <b>Что это и зачем.</b> Беглая, естественная речь носителей британского английского устроена иначе, чем слова «по отдельности» в словаре: соседние звуки меняются, сливаются или пропадают. Это называется <b>connected speech</b> — связная речь. Ниже — 10 общепринятых, описанных в фонетике явлений (по стандартам Cambridge English Pronunciation / IPA), на которых держится настоящее британское произношение. Нажимай на каждую карточку, чтобы раскрыть объяснение, и на 🔊, чтобы услышать пример.<br><br>
+    <b>What this is.</b> Natural spoken British English works differently from words said "in isolation": neighbouring sounds change, merge or disappear. This is called <b>connected speech</b>. Below are 10 well-established phonetic features (per Cambridge English Pronunciation / IPA standards) that make up authentic British pronunciation. Tap each card to expand, and 🔊 to hear the example.
+  </div>
+
+  <h2>🎀 10 Features <span class="en-tag">10 явлений связной речи</span></h2>
+  <div id="featureList"></div>
+
+  <div class="flourish">❧ ❧ ❧</div>
+
+  <h2>✒️ Проверь себя <span class="en-tag">Test yourself</span></h2>
+  <div class="note">Прочитай фразу и транскрипцию, послушай — и выбери, какое явление она иллюстрирует.<br>Read the phrase and transcription, listen — then choose which feature it illustrates.</div>
+  <div id="quizList"></div>
+  <div class="score-box" id="scoreBox"></div>
+
+</div>
+
+<footer>We Talk · we-talk.ru</footer>
+
+<script>
+/* ============ DATA ============ */
+const features = [
+  {
+    en:"Weak Forms",
+    ru:"Слабые формы",
+    descEn:"Grammatical / function words — articles, prepositions, auxiliary and modal verbs, conjunctions, pronouns — are normally unstressed in connected speech. Their vowel reduces to a schwa /ə/ or disappears, while content words (nouns, main verbs, adjectives) keep their full, 'strong' form.",
+    descRu:"Служебные слова — артикли, предлоги, вспомогательные и модальные глаголы, союзы, местоимения — в беглой речи обычно безударны. Их гласный ослабляется до /ə/ или вовсе выпадает, а смысловые слова (существительные, глаголы, прилагательные) сохраняют полную, «сильную» форму.",
+    phrase:"Would you like some tea or coffee?",
+    ipa:"/wəd jə laɪk səm tiː ər ˈkɒfi/"
+  },
+  {
+    en:"Schwa /ə/",
+    ru:"Звук-шва /ə/",
+    descEn:"The schwa is the most frequent sound in English (RP) — a short, neutral, central vowel that appears in almost every unstressed syllable, whatever letter is written there.",
+    descRu:"Шва /ə/ — самый частотный звук британского английского: краткий, нейтральный, безударный гласный, который встречается почти в каждом неударном слоге — независимо от того, какая буква там написана.",
+    phrase:"banana, about, the teacher",
+    ipa:"/bəˈnɑːnə/, /əˈbaʊt/, /ðə ˈtiːtʃə/"
+  },
+  {
+    en:"Linking /r/",
+    ru:"Соединительный /r/",
+    descEn:"In non-rhotic British English, a word-final 'r' in spelling is pronounced only when the next word begins with a vowel sound — this 'links' the two words smoothly.",
+    descRu:"В безроторном британском варианте буква r в конце слова произносится, только если следующее слово начинается с гласного звука — это плавно связывает оба слова.",
+    phrase:"far away, better off",
+    ipa:"/fɑːr əˈweɪ/, /ˈbetər ɒf/"
+  },
+  {
+    en:"Intrusive /r/",
+    ru:"Вставной /r/",
+    descEn:"An /r/ sound is inserted between two vowel sounds across a word boundary, even though there is no letter 'r' in the spelling — typically after words ending in /ə/, /ɑː/ or /ɔː/.",
+    descRu:"Звук /r/ «вставляется» между двумя гласными на стыке слов, хотя буквы r в написании нет — обычно после слов, оканчивающихся на /ə/, /ɑː/ или /ɔː/.",
+    phrase:"law and order, China and Japan",
+    ipa:"/lɔːr ənd ˈɔːdə/, /ˈtʃaɪnər ənd dʒəˈpæn/"
+  },
+  {
+    en:"Elision",
+    ru:"Элизия (выпадение звука)",
+    descEn:"A sound — most often /t/ or /d/ sitting inside a consonant cluster — is dropped in rapid speech because it is awkward to pronounce fully between two other consonants.",
+    descRu:"Звук — чаще всего /t/ или /d/ внутри стечения согласных — выпадает в беглой речи, потому что его неудобно произносить полностью между двумя другими согласными.",
+    phrase:"next day, must be true",
+    ipa:"/ˈneks deɪ/, /ˈmʌs bi truː/"
+  },
+  {
+    en:"Assimilation",
+    ru:"Ассимиляция",
+    descEn:"A sound changes to become more like a neighbouring sound across a word boundary — usually its place of articulation shifts. Classic example: word-final /d/ becomes /b/ before a bilabial sound like /m/.",
+    descRu:"Звук меняется, уподобляясь соседнему звуку на стыке слов — обычно меняется место образования. Классический пример: конечный /d/ превращается в /b/ перед губным звуком /m/.",
+    phrase:"good morning, ten pence",
+    ipa:"/ɡʊb ˈmɔːnɪŋ/, /tem pens/"
+  },
+  {
+    en:"T-Glottalization",
+    ru:"Гортанная смычка вместо /t/",
+    descEn:"In many British accents (including mainstream RP), a /t/ at the end of a syllable — especially before a consonant or a pause — is replaced by a glottal stop /ʔ/, a brief closure of the vocal cords.",
+    descRu:"Во многих британских акцентах (включая современный RP) звук /t/ в конце слога — особенно перед согласным или паузой — заменяется гортанной смычкой /ʔ/: кратким смыканием голосовых связок.",
+    phrase:"button, what time, football",
+    ipa:"/ˈbʌʔn/, /wɒʔ ˈtaɪm/, /ˈfʊʔbɔːl/"
+  },
+  {
+    en:"Yod Coalescence",
+    ru:"Йотовая коалесценция",
+    descEn:"Across a word boundary, /t/ + /j/ merges into /tʃ/, and /d/ + /j/ merges into /dʒ/, in natural casual speech.",
+    descRu:"На стыке слов сочетания /t/ + /j/ сливаются в /tʃ/, а /d/ + /j/ — в /dʒ/ в естественной непринуждённой речи.",
+    phrase:"would you, don't you",
+    ipa:"/ˈwʊdʒə/, /ˈdəʊntʃə/"
+  },
+  {
+    en:"Catenation (Linking)",
+    ru:"Катенация (смычка согласный-гласный)",
+    descEn:"A final consonant sound links smoothly onto the vowel sound that begins the next word, so the phrase is pronounced almost as one continuous word, with no pause or break.",
+    descRu:"Конечный согласный звук плавно присоединяется к гласному звуку следующего слова — фраза звучит почти как одно слово, без паузы и разрыва.",
+    phrase:"turn it off, an apple",
+    ipa:"/ˈtɜːr nɪt ˈɒf/, /ən ˈæpl/"
+  },
+  {
+    en:"Stress-Timed Rhythm",
+    ru:"Ударный ритм (stress-timing)",
+    descEn:"English is a stress-timed language: stressed syllables tend to occur at roughly equal intervals of time, while unstressed syllables and function words are compressed to fit that rhythm — however many of them there are.",
+    descRu:"Английский — язык с ударным ритмом: ударные слоги идут через примерно равные промежутки времени, а безударные слоги и служебные слова «сжимаются», чтобы уложиться в этот ритм — сколько бы их ни было.",
+    phrase:"I'll be WALKing to the STORE in a MINute",
+    ipa:"/aɪl bi ˈwɔːkɪŋ tə ðə ˈstɔːr ɪn ə ˈmɪnɪt/"
+  }
+];
+
+const quiz = [
+  {phrase:"good girl", ipa:"/ɡʊɡ ɡɜːl/", answer:"Assimilation", options:["Assimilation","Elision","Intrusive /r/","Yod Coalescence"]},
+  {phrase:"media and art", ipa:"/ˈmiːdiər ənd ɑːt/", answer:"Intrusive /r/", options:["Linking /r/","Intrusive /r/","Elision","Schwa /ə/"]},
+  {phrase:"far enough", ipa:"/fɑːr ɪˈnʌf/", answer:"Linking /r/", options:["Intrusive /r/","Linking /r/","T-Glottalization","Catenation (Linking)"]},
+  {phrase:"handbag", ipa:"/ˈhæmbæɡ/", answer:"Assimilation", options:["Elision","Assimilation","Weak Forms","Yod Coalescence"]},
+  {phrase:"most common", ipa:"/ˈməʊs ˈkɒmən/", answer:"Elision", options:["Elision","T-Glottalization","Assimilation","Schwa /ə/"]},
+  {phrase:"Not yet.", ipa:"/ˈnɒʔ jet/", answer:"T-Glottalization", options:["Yod Coalescence","T-Glottalization","Elision","Linking /r/"]},
+  {phrase:"did you see it?", ipa:"/ˈdɪdʒə ˈsiː ɪt/", answer:"Yod Coalescence", options:["Assimilation","T-Glottalization","Yod Coalescence","Intrusive /r/"]},
+  {phrase:"pick it up", ipa:"/ˈpɪk ɪt ˈʌp/", answer:"Catenation (Linking)", options:["Catenation (Linking)","Elision","Weak Forms","Assimilation"]}
+];
+
+/* ============ SPEECH ============ */
+let cachedVoices = [];
+function loadVoices(){
+  if('speechSynthesis' in window){
+    cachedVoices = window.speechSynthesis.getVoices();
+  }
+}
+if('speechSynthesis' in window){
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+window.__ttsQueue = window.__ttsQueue || [];
+function speak(text){
+  if(!('speechSynthesis' in window)) return;
+  const synth = window.speechSynthesis;
+  if(synth.speaking || synth.pending){
+    synth.cancel();
+  }
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-GB';
+  utter.rate = 0.85;
+  utter.pitch = 1;
+  const voices = cachedVoices.length ? cachedVoices : synth.getVoices();
+  const gbVoice = voices.find(v => /en[-_]gb/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
+  if(gbVoice) utter.voice = gbVoice;
+  window.__ttsQueue.push(utter);
+  if(window.__ttsQueue.length > 5) window.__ttsQueue.shift();
+  synth.speak(utter);
+}
+
+/* ============ RENDER: FEATURE CARDS ============ */
+const featureList = document.getElementById('featureList');
+features.forEach((f, i) => {
+  const card = document.createElement('div');
+  card.className = 'feature-card';
+
+  const head = document.createElement('div');
+  head.className = 'feature-head';
+  head.innerHTML =
+    '<span class="feature-num">' + (i+1) + '</span>' +
+    '<span class="feature-titles"><span class="feature-en">' + f.en + '</span><br><span class="feature-ru">' + f.ru + '</span></span>' +
+    '<span class="feature-arrow">▼</span>';
+
+  const body = document.createElement('div');
+  body.className = 'feature-body';
+  body.innerHTML =
+    '<div class="feature-inner">' +
+      '<div class="lang-block"><span class="lang-label">EN</span><div class="lang-text">' + f.descEn + '</div></div>' +
+      '<div class="lang-block"><span class="lang-label">RU</span><div class="lang-text">' + f.descRu + '</div></div>' +
+      '<div class="example-row">' +
+        '<div><div class="example-phrase">' + f.phrase + '</div><div class="example-ipa">' + f.ipa + '</div></div>' +
+        '<button type="button" class="speak-btn">🔊</button>' +
+      '</div>' +
+    '</div>';
+
+  card.appendChild(head);
+  card.appendChild(body);
+  featureList.appendChild(card);
+
+  head.addEventListener('click', () => card.classList.toggle('open'));
+  body.querySelector('.speak-btn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    speak(f.phrase);
+  });
+});
+
+/* ============ RENDER: QUIZ ============ */
+const quizList = document.getElementById('quizList');
+const scoreBox = document.getElementById('scoreBox');
+let answered = 0;
+let correctCount = 0;
+
+quiz.forEach((q, i) => {
+  const div = document.createElement('div');
+  div.className = 'quiz-item';
+
+  const optsHtml = q.options.map((opt, j) =>
+    '<button type="button" class="quiz-btn" data-opt="' + opt.replace(/"/g,'&quot;') + '">' + opt + '</button>'
+  ).join('');
+
+  div.innerHTML =
+    '<div class="quiz-phrase">' + (i+1) + '. ' + q.phrase + ' <button type="button" class="speak-btn" style="width:30px;height:30px;font-size:13px;vertical-align:middle;">🔊</button></div>' +
+    '<div class="quiz-ipa">' + q.ipa + '</div>' +
+    '<div class="quiz-opts">' + optsHtml + '</div>' +
+    '<div class="quiz-feedback"></div>';
+
+  quizList.appendChild(div);
+
+  div.querySelector('.speak-btn').addEventListener('click', () => speak(q.phrase));
+
+  const buttons = div.querySelectorAll('.quiz-btn');
+  const feedback = div.querySelector('.quiz-feedback');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      if(btn.disabled) return;
+      buttons.forEach(b => b.disabled = true);
+      const chosen = btn.getAttribute('data-opt');
+      answered++;
+      if(chosen === q.answer){
+        btn.classList.add('correct');
+        feedback.textContent = 'Верно! ' + q.answer + ' — именно это явление здесь и работает.';
+        correctCount++;
+      } else {
+        btn.classList.add('wrong');
+        buttons.forEach(b => { if(b.getAttribute('data-opt') === q.answer) b.classList.add('correct'); });
+        feedback.textContent = 'Неверно. Правильный ответ: ' + q.answer + '.';
+      }
+      feedback.classList.add('shown');
+      if(answered === quiz.length){
+        scoreBox.textContent = 'Результат: ' + correctCount + ' из ' + quiz.length + ' — ' +
+          (correctCount === quiz.length ? 'отлично, все десять явлений усвоены! 🎀' : 'загляни ещё раз в карточки выше по тем, что не угадала.');
+        scoreBox.classList.add('shown');
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
