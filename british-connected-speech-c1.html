@@ -531,12 +531,24 @@ const NATURAL_VOICE_NAMES = [
   'google uk english female',          // Chrome/Android
   'amy', 'emma'                        // other common UK packs
 ];
+// Known male British voice names (iOS default is "Daniel") — never pick these.
+const MALE_VOICE_NAMES = ['daniel', 'arthur', 'george', 'ryan', 'oliver'];
+function isLikelyMale(name){
+  const n = name.toLowerCase();
+  if(n.includes('female')) return false;
+  if(n.includes('male')) return true;
+  return MALE_VOICE_NAMES.some(m => n.includes(m));
+}
 function pickVoice(voices){
   const gb = voices.filter(v => /en[-_]gb/i.test(v.lang));
   for(const name of NATURAL_VOICE_NAMES){
     const found = gb.find(v => v.name.toLowerCase().includes(name));
     if(found) return found;
   }
+  const gbFemaleOrNeutral = gb.filter(v => !isLikelyMale(v.name));
+  if(gbFemaleOrNeutral.length) return gbFemaleOrNeutral[0];
+  const anyEnFemaleOrNeutral = voices.filter(v => /^en/i.test(v.lang) && !isLikelyMale(v.name));
+  if(anyEnFemaleOrNeutral.length) return anyEnFemaleOrNeutral[0];
   if(gb.length) return gb[0];
   return voices.find(v => /^en/i.test(v.lang));
 }
