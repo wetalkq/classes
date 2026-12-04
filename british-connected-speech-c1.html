@@ -165,7 +165,7 @@
     overflow:hidden;
     transition:max-height 0.35s ease;
   }
-  .feature-card.open .feature-body{max-height:900px;}
+  .feature-card.open .feature-body{max-height:1100px;}
   .feature-inner{padding:4px 22px 22px;}
 
   .lang-block{margin-bottom:12px;}
@@ -209,6 +209,73 @@
     margin-left:auto;
   }
   .speak-btn:hover{background:var(--rose-deep);}
+
+  /* ---------- SOUND MAP (arrows / strikethrough transcription) ---------- */
+  .sound-map{
+    font-size:19px;
+    letter-spacing:0.5px;
+    color:var(--ink);
+    margin-bottom:10px;
+    line-height:1.9;
+  }
+  .sw-strike{
+    text-decoration:line-through;
+    text-decoration-color:var(--wrong);
+    text-decoration-thickness:2px;
+    color:var(--ink-dim);
+    opacity:0.75;
+  }
+  .sw-arrow{
+    color:var(--gold);
+    font-weight:bold;
+    margin:0 1px;
+    font-size:15px;
+  }
+  .sw-new{
+    color:var(--rose-deep);
+    font-weight:bold;
+  }
+  .sw-stress{
+    font-weight:bold;
+    text-decoration:underline;
+    text-decoration-color:var(--gold);
+    text-decoration-thickness:2px;
+    text-underline-offset:4px;
+  }
+  .sw-weak{
+    opacity:0.5;
+    font-size:0.82em;
+  }
+  .sw-insert{
+    color:var(--gold);
+    font-weight:bold;
+  }
+  .sw-link{
+    position:relative;
+    padding:0 1px;
+  }
+  .sw-link svg{
+    position:absolute;
+    left:50%;
+    bottom:-13px;
+    transform:translateX(-50%);
+    width:30px; height:12px;
+    overflow:visible;
+  }
+  .sw-link svg path{
+    stroke:var(--gold);
+    stroke-width:2;
+    fill:none;
+  }
+  .map-legend{
+    font-size:12.5px;
+    color:var(--ink-dim);
+    margin-bottom:14px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+  .map-legend span{white-space:nowrap;}
 
   /* ---------- QUIZ ---------- */
   .quiz-item{
@@ -302,6 +369,13 @@
   </div>
 
   <h2>🎀 10 Features <span class="en-tag">10 явлений связной речи</span></h2>
+  <div class="map-legend">
+    <span><span class="sw-strike">буква</span> — не произносится</span>
+    <span><span class="sw-strike">d</span><span class="sw-arrow">→</span><span class="sw-new">b</span> — превращается в другой звук</span>
+    <span><span class="sw-stress">STRESS</span> — ударный слог</span>
+    <span><span class="sw-weak">weak</span> — слабый/безударный</span>
+    <span><span class="sw-insert">r</span> — звук появляется "из ниоткуда"</span>
+  </div>
   <div id="featureList"></div>
 
   <div class="flourish">❧ ❧ ❧</div>
@@ -316,6 +390,21 @@
 <footer>We Talk · we-talk.ru</footer>
 
 <script>
+/* ============ SOUND-MAP NOTATION HELPERS ============ */
+/* strike  — letter is not pronounced here                 */
+/* arrow+new — letter changes into a different sound        */
+/* stress — stressed syllable (bold + underline)            */
+/* weak   — reduced / faded unstressed part                 */
+/* insert — a sound appears that isn't in the spelling      */
+/* link   — smooth join, no pause, between two sounds       */
+function strike(t){ return '<span class="sw-strike">'+t+'</span>'; }
+function arrow(){ return '<span class="sw-arrow">→</span>'; }
+function ns(t){ return '<span class="sw-new">'+t+'</span>'; }
+function stress(t){ return '<span class="sw-stress">'+t+'</span>'; }
+function weak(t){ return '<span class="sw-weak">'+t+'</span>'; }
+function insert(t){ return '<span class="sw-insert">'+t+'</span>'; }
+function link(t){ return '<span class="sw-link">'+(t||'&nbsp;')+'<svg viewBox="0 0 30 12"><path d="M1,10 Q15,-4 29,10"/></svg></span>'; }
+
 /* ============ DATA ============ */
 const features = [
   {
@@ -324,7 +413,8 @@ const features = [
     descEn:"Grammatical / function words — articles, prepositions, auxiliary and modal verbs, conjunctions, pronouns — are normally unstressed in connected speech. Their vowel reduces to a schwa /ə/ or disappears, while content words (nouns, main verbs, adjectives) keep their full, 'strong' form.",
     descRu:"Служебные слова — артикли, предлоги, вспомогательные и модальные глаголы, союзы, местоимения — в беглой речи обычно безударны. Их гласный ослабляется до /ə/ или вовсе выпадает, а смысловые слова (существительные, глаголы, прилагательные) сохраняют полную, «сильную» форму.",
     phrase:"Would you like some tea or coffee?",
-    ipa:"/wəd jə laɪk səm tiː ər ˈkɒfi/"
+    ipa:"/wəd jə laɪk səm tiː ər ˈkɒfi/",
+    map:"Would you like some tea "+strike('o')+arrow()+ns('ə')+"r coffee?"
   },
   {
     en:"Schwa /ə/",
@@ -332,7 +422,8 @@ const features = [
     descEn:"The schwa is the most frequent sound in English (RP) — a short, neutral, central vowel that appears in almost every unstressed syllable, whatever letter is written there.",
     descRu:"Шва /ə/ — самый частотный звук британского английского: краткий, нейтральный, безударный гласный, который встречается почти в каждом неударном слоге — независимо от того, какая буква там написана.",
     phrase:"banana, about, the teacher",
-    ipa:"/bəˈnɑːnə/, /əˈbaʊt/, /ðə ˈtiːtʃə/"
+    ipa:"/bəˈnɑːnə/, /əˈbaʊt/, /ðə ˈtiːtʃə/",
+    map:"b"+strike('a')+arrow()+ns('ə')+"n"+stress('a')+"n"+strike('a')+arrow()+ns('ə')
   },
   {
     en:"Linking /r/",
@@ -340,7 +431,8 @@ const features = [
     descEn:"In non-rhotic British English, a word-final 'r' in spelling is pronounced only when the next word begins with a vowel sound — this 'links' the two words smoothly.",
     descRu:"В безроторном британском варианте буква r в конце слова произносится, только если следующее слово начинается с гласного звука — это плавно связывает оба слова.",
     phrase:"far away, better off",
-    ipa:"/fɑːr əˈweɪ/, /ˈbetər ɒf/"
+    ipa:"/fɑːr əˈweɪ/, /ˈbetər ɒf/",
+    map:"fa"+ns('r')+link()+"away &nbsp; better"+ns('r')+link()+"off"
   },
   {
     en:"Intrusive /r/",
@@ -348,7 +440,8 @@ const features = [
     descEn:"An /r/ sound is inserted between two vowel sounds across a word boundary, even though there is no letter 'r' in the spelling — typically after words ending in /ə/, /ɑː/ or /ɔː/.",
     descRu:"Звук /r/ «вставляется» между двумя гласными на стыке слов, хотя буквы r в написании нет — обычно после слов, оканчивающихся на /ə/, /ɑː/ или /ɔː/.",
     phrase:"law and order, China and Japan",
-    ipa:"/lɔːr ənd ˈɔːdə/, /ˈtʃaɪnər ənd dʒəˈpæn/"
+    ipa:"/lɔːr ənd ˈɔːdə/, /ˈtʃaɪnər ənd dʒəˈpæn/",
+    map:"law"+insert('ʳ')+link()+"and order &nbsp; China"+insert('ʳ')+link()+"and Japan"
   },
   {
     en:"Elision",
@@ -356,7 +449,8 @@ const features = [
     descEn:"A sound — most often /t/ or /d/ sitting inside a consonant cluster — is dropped in rapid speech because it is awkward to pronounce fully between two other consonants.",
     descRu:"Звук — чаще всего /t/ или /d/ внутри стечения согласных — выпадает в беглой речи, потому что его неудобно произносить полностью между двумя другими согласными.",
     phrase:"next day, must be true",
-    ipa:"/ˈneks deɪ/, /ˈmʌs bi truː/"
+    ipa:"/ˈneks deɪ/, /ˈmʌs bi truː/",
+    map:"nex"+strike('t')+" day &nbsp; mus"+strike('t')+" be true"
   },
   {
     en:"Assimilation",
@@ -364,7 +458,8 @@ const features = [
     descEn:"A sound changes to become more like a neighbouring sound across a word boundary — usually its place of articulation shifts. Classic example: word-final /d/ becomes /b/ before a bilabial sound like /m/.",
     descRu:"Звук меняется, уподобляясь соседнему звуку на стыке слов — обычно меняется место образования. Классический пример: конечный /d/ превращается в /b/ перед губным звуком /m/.",
     phrase:"good morning, ten pence",
-    ipa:"/ɡʊb ˈmɔːnɪŋ/, /tem pens/"
+    ipa:"/ɡʊb ˈmɔːnɪŋ/, /tem pens/",
+    map:"goo"+strike('d')+arrow()+ns('b')+" morning &nbsp; te"+strike('n')+arrow()+ns('m')+" pence"
   },
   {
     en:"T-Glottalization",
@@ -372,7 +467,8 @@ const features = [
     descEn:"In many British accents (including mainstream RP), a /t/ at the end of a syllable — especially before a consonant or a pause — is replaced by a glottal stop /ʔ/, a brief closure of the vocal cords.",
     descRu:"Во многих британских акцентах (включая современный RP) звук /t/ в конце слога — особенно перед согласным или паузой — заменяется гортанной смычкой /ʔ/: кратким смыканием голосовых связок.",
     phrase:"button, what time, football",
-    ipa:"/ˈbʌʔn/, /wɒʔ ˈtaɪm/, /ˈfʊʔbɔːl/"
+    ipa:"/ˈbʌʔn/, /wɒʔ ˈtaɪm/, /ˈfʊʔbɔːl/",
+    map:"bu"+strike('t')+arrow()+ns('ʔ')+"on &nbsp; wha"+strike('t')+arrow()+ns('ʔ')+" time &nbsp; foo"+strike('t')+arrow()+ns('ʔ')+"ball"
   },
   {
     en:"Yod Coalescence",
@@ -380,7 +476,8 @@ const features = [
     descEn:"Across a word boundary, /t/ + /j/ merges into /tʃ/, and /d/ + /j/ merges into /dʒ/, in natural casual speech.",
     descRu:"На стыке слов сочетания /t/ + /j/ сливаются в /tʃ/, а /d/ + /j/ — в /dʒ/ в естественной непринуждённой речи.",
     phrase:"would you, don't you",
-    ipa:"/ˈwʊdʒə/, /ˈdəʊntʃə/"
+    ipa:"/ˈwʊdʒə/, /ˈdəʊntʃə/",
+    map:"woul"+strike('d')+" "+strike('y')+arrow()+ns('dʒ')+"ou &nbsp; don'"+strike('t')+" "+strike('y')+arrow()+ns('tʃ')+"ou"
   },
   {
     en:"Catenation (Linking)",
@@ -388,7 +485,8 @@ const features = [
     descEn:"A final consonant sound links smoothly onto the vowel sound that begins the next word, so the phrase is pronounced almost as one continuous word, with no pause or break.",
     descRu:"Конечный согласный звук плавно присоединяется к гласному звуку следующего слова — фраза звучит почти как одно слово, без паузы и разрыва.",
     phrase:"turn it off, an apple",
-    ipa:"/ˈtɜːr nɪt ˈɒf/, /ən ˈæpl/"
+    ipa:"/ˈtɜː.nɪt ˈɒf/, /ən ˈæpl/",
+    map:"turn"+link()+"it"+link()+"off &nbsp; an"+link()+"apple"
   },
   {
     en:"Stress-Timed Rhythm",
@@ -396,7 +494,8 @@ const features = [
     descEn:"English is a stress-timed language: stressed syllables tend to occur at roughly equal intervals of time, while unstressed syllables and function words are compressed to fit that rhythm — however many of them there are.",
     descRu:"Английский — язык с ударным ритмом: ударные слоги идут через примерно равные промежутки времени, а безударные слоги и служебные слова «сжимаются», чтобы уложиться в этот ритм — сколько бы их ни было.",
     phrase:"I'll be WALKing to the STORE in a MINute",
-    ipa:"/aɪl bi ˈwɔːkɪŋ tə ðə ˈstɔːr ɪn ə ˈmɪnɪt/"
+    ipa:"/aɪl bi ˈwɔːkɪŋ tə ðə ˈstɔːr ɪn ə ˈmɪnɪt/",
+    map:"I'll be "+stress('WALK')+weak('ing to the')+" "+stress('STORE')+weak(' in a')+" "+stress('MIN')+weak('ute')
   }
 ];
 
@@ -406,7 +505,7 @@ const quiz = [
   {phrase:"far enough", ipa:"/fɑːr ɪˈnʌf/", answer:"Linking /r/", options:["Intrusive /r/","Linking /r/","T-Glottalization","Catenation (Linking)"]},
   {phrase:"handbag", ipa:"/ˈhæmbæɡ/", answer:"Assimilation", options:["Elision","Assimilation","Weak Forms","Yod Coalescence"]},
   {phrase:"most common", ipa:"/ˈməʊs ˈkɒmən/", answer:"Elision", options:["Elision","T-Glottalization","Assimilation","Schwa /ə/"]},
-  {phrase:"Not yet.", ipa:"/ˈnɒʔ jet/", answer:"T-Glottalization", options:["Yod Coalescence","T-Glottalization","Elision","Linking /r/"]},
+  {phrase:"Not now.", ipa:"/ˈnɒʔ naʊ/", answer:"T-Glottalization", options:["Yod Coalescence","T-Glottalization","Elision","Linking /r/"]},
   {phrase:"did you see it?", ipa:"/ˈdɪdʒə ˈsiː ɪt/", answer:"Yod Coalescence", options:["Assimilation","T-Glottalization","Yod Coalescence","Intrusive /r/"]},
   {phrase:"pick it up", ipa:"/ˈpɪk ɪt ˈʌp/", answer:"Catenation (Linking)", options:["Catenation (Linking)","Elision","Weak Forms","Assimilation"]}
 ];
@@ -460,6 +559,7 @@ features.forEach((f, i) => {
     '<div class="feature-inner">' +
       '<div class="lang-block"><span class="lang-label">EN</span><div class="lang-text">' + f.descEn + '</div></div>' +
       '<div class="lang-block"><span class="lang-label">RU</span><div class="lang-text">' + f.descRu + '</div></div>' +
+      (f.map ? '<div class="sound-map">' + f.map + '</div>' : '') +
       '<div class="example-row">' +
         '<div><div class="example-phrase">' + f.phrase + '</div><div class="example-ipa">' + f.ipa + '</div></div>' +
         '<button type="button" class="speak-btn">🔊</button>' +
