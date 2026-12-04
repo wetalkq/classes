@@ -17,7 +17,7 @@
  *   2. Paste the resulting URL below, replacing the placeholder.
  */
 
-window.WT_RESULTS_ENDPOINT = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+window.WT_RESULTS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwByEOdSPguZ-zcSoMjC-1P_htfNM7nTpw2jb_5-f-du8qY0E1vTXmb2DVmAGkdD0it/exec';
 
 window.logStudentResult = function (payload) {
   var endpoint = window.WT_RESULTS_ENDPOINT;
