@@ -124,109 +124,75 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 @media(max-width:360px){.cards-grid{grid-template-columns:1fr}.flip-card,.flip-card>summary,.flip-front,.flip-back{height:205px;min-height:205px}}
 
 
-/* EDITORIAL COLLAGE CARDS — visual direction from the supplied Weasley reference.
-   No portraits, faces, people, or character imagery. */
-.cards-grid{gap:14px}
-.flip-card,.flip-card>summary,.flip-front,.flip-back{height:252px;min-height:252px}
-.flip-card{isolation:isolate;filter:drop-shadow(0 5px 5px rgba(37,27,22,.17))}
+/* VOCABULARY FLIP CARDS — precise front/back layout */
+.cards-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.flip-card{height:250px;min-height:250px;cursor:pointer;perspective:900px;filter:drop-shadow(0 5px 6px rgba(40,29,23,.16))}
+.flip-inner{height:100%;position:relative}
+.flip-front,.flip-back{height:250px;min-height:250px;width:100%;box-sizing:border-box;position:relative;overflow:hidden;border:0;border-radius:0;padding:20px;box-shadow:none}
 .flip-front{
-  position:relative;overflow:hidden;isolation:isolate;
-  justify-content:flex-end;align-items:flex-start;
-  padding:0 15px 17px;
-  color:#27231f;
-  background:
-    radial-gradient(ellipse at 18% 15%,rgba(226,177,128,.18),transparent 30%),
-    radial-gradient(ellipse at 82% 25%,rgba(20,12,12,.24),transparent 35%),
-    repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 7px),
-    linear-gradient(to bottom,#642d2b 0%,#783b35 41%,#d4e5e9 41.5%,#c4dce3 100%);
-  outline:1px solid rgba(67,49,39,.2);outline-offset:-1px;
-  border:0;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ background:
+  linear-gradient(180deg,rgba(93,39,36,.97) 0%,rgba(119,54,48,.96) 47%,transparent 47.5%),
+  repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 7px),
+  linear-gradient(180deg,#7a4139 0 48%,#c9dfe4 48% 100%);
+ outline:1px solid rgba(75,48,37,.28);outline-offset:-1px;
 }
 .flip-front:before{
-  content:"✧  ❦  ✧";
-  position:absolute;z-index:1;top:13px;left:0;right:0;
-  color:#e4cda9;text-align:center;font:20px/1.2 'Times New Roman',serif;
-  letter-spacing:8px;opacity:.9;
-  text-shadow:0 1px 5px rgba(0,0,0,.2);
+ content:"";position:absolute;left:-3%;right:-3%;top:43%;height:13%;
+ background:#c9dfe4;
+ clip-path:polygon(0 40%,6% 27%,12% 43%,18% 25%,25% 44%,32% 28%,39% 48%,46% 26%,53% 43%,60% 24%,67% 46%,74% 27%,81% 44%,88% 26%,94% 42%,100% 30%,100% 100%,0 100%);
 }
 .flip-front:after{
-  content:"";
-  position:absolute;z-index:0;left:-2%;right:-2%;top:38%;height:13%;
-  background:#d4e5e9;
-  clip-path:polygon(0 48%,5% 34%,10% 47%,15% 28%,20% 44%,26% 25%,31% 42%,37% 30%,43% 48%,49% 26%,55% 43%,61% 23%,67% 46%,73% 29%,79% 44%,85% 24%,91% 43%,96% 31%,100% 45%,100% 100%,0 100%);
-}
-.flip-front .term,.flip-front .ipa,.flip-front .listen-row,.flip-front .hint{
-  position:relative;z-index:2;
+ content:"✦";position:absolute;top:15px;right:17px;color:#e7d4b8;
+ font:22px/1 'Times New Roman',serif;opacity:.85;
 }
 .flip-front .term{
-  width:100%;margin-top:auto;padding:43px 10px 0;
-  color:#302b27;text-align:center;
-  font:400 clamp(15px,2.2vw,20px)/1.12 'Times New Roman',serif;
-  letter-spacing:.015em;text-wrap:balance;
+ position:relative;z-index:1;width:100%;margin:0;padding:0 3px;
+ text-align:center;color:#fff7e9;overflow-wrap:anywhere;
+ font:600 clamp(17px,2.4vw,22px)/1.25 'Poppins',sans-serif;
 }
 .flip-front .ipa{
-  width:100%;margin-top:8px;text-align:center;
-  color:#4f6264;font:italic 13px/1.3 'Times New Roman',serif;
+ position:relative;z-index:1;width:100%;margin-top:13px;
+ text-align:center;color:#34484a;
+ font:italic 15px/1.35 'Times New Roman',serif;
 }
-.flip-front .listen-row{justify-content:center;width:100%;margin-top:10px}
-.flip-front .listen-btn{
-  border-color:#6d302c;background:#6d302c;color:#fff4e5;
-  font:11px/1.2 'Times New Roman',serif;letter-spacing:.04em;
-  padding:6px 10px;
-}
-.flip-front .listen-btn:hover{background:#4f2826;color:#fff}
-.flip-front .hint{
-  width:100%;text-align:center;margin-top:8px;
-  color:#53666a;font:italic 11px/1.25 'Times New Roman',serif;
-}
+.flip-front .listen-row,.flip-front .hint{display:none!important}
 .flip-back{
-  position:relative;overflow:hidden;justify-content:center;
-  padding:20px 17px 17px;
-  background:
-    radial-gradient(ellipse at 95% 100%,rgba(255,255,255,.5),transparent 38%),
-    repeating-linear-gradient(0deg,rgba(78,61,44,.025) 0 1px,transparent 1px 5px),
-    #d4e5e9;
-  border:0;border-top:0;color:#292521;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ background:
+  repeating-linear-gradient(0deg,rgba(75,56,39,.025) 0 1px,transparent 1px 5px),
+  radial-gradient(ellipse at 90% 90%,rgba(255,255,255,.55),transparent 40%),
+  #f4eddf;
+ border:1px solid rgba(90,64,46,.24);
 }
 .flip-back:before{
-  content:"";position:absolute;left:0;right:0;top:0;height:34px;
-  background:
-    radial-gradient(ellipse at 20% 50%,rgba(230,189,145,.13),transparent 35%),
-    repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 7px),
-    #642d2b;
-  clip-path:polygon(0 0,100% 0,100% 82%,93% 73%,86% 89%,78% 72%,69% 90%,60% 75%,50% 91%,40% 73%,31% 88%,22% 72%,13% 88%,6% 75%,0 86%);
-}
-.flip-back:after{
-  content:"✧  ❦  ✧";position:absolute;right:12px;bottom:7px;
-  color:rgba(100,45,43,.42);font:19px/1 'Times New Roman',serif;
-  letter-spacing:3px;pointer-events:none;
+ content:"";position:absolute;top:0;left:0;right:0;height:13px;
+ background:#713a34;
+ clip-path:polygon(0 0,100% 0,100% 70%,90% 50%,80% 78%,70% 48%,60% 75%,50% 48%,40% 74%,30% 48%,20% 75%,10% 50%,0 72%);
 }
 .flip-back .ru{
-  position:relative;z-index:1;margin:20px 0 13px;
-  padding:10px 8px 11px;text-align:center;
-  color:#4c2927;font:400 17px/1.3 'Times New Roman',serif;
-  border-bottom:1px solid rgba(100,45,43,.28);
+ position:relative;z-index:1;margin:8px 0 15px;padding:0 4px;
+ text-align:center;color:#6b302d;
+ font:600 19px/1.35 'Poppins',sans-serif;
 }
 .flip-back .ex{
-  position:relative;z-index:1;text-align:center;
-  color:#303b3d;font:italic 14px/1.5 'Times New Roman',serif;
+ position:relative;z-index:1;max-width:95%;
+ text-align:center;color:#38312b;
+ font:italic 16px/1.55 'Times New Roman',serif;
 }
 @media(max-width:620px){
- .flip-card,.flip-card>summary,.flip-front,.flip-back{height:226px;min-height:226px}
- .flip-front{padding:0 9px 12px}
- .flip-front:before{top:10px;font-size:17px}
- .flip-front .term{font-size:14px;padding-top:37px}
- .flip-front .ipa{font-size:11px}
- .flip-front .listen-btn{font-size:9px;padding:6px 7px}
- .flip-front .hint{font-size:10px}
- .flip-back{padding:15px 11px 12px}
- .flip-back .ru{font-size:14px;margin:17px 0 10px}
- .flip-back .ex{font-size:12px}
+ .cards-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .flip-card,.flip-front,.flip-back{height:220px;min-height:220px}
+ .flip-front,.flip-back{padding:14px 10px}
+ .flip-front .term{font-size:14px}
+ .flip-front .ipa{font-size:12px;margin-top:10px}
+ .flip-back .ru{font-size:14px;margin:8px 0 11px}
+ .flip-back .ex{font-size:12px;line-height:1.45}
 }
 @media(max-width:360px){
- .flip-card,.flip-card>summary,.flip-front,.flip-back{height:214px;min-height:214px}
+ .cards-grid{grid-template-columns:1fr}
+ .flip-card,.flip-front,.flip-back{height:205px;min-height:205px}
 }
-
 </style>
 </head>
 <body>
@@ -262,8 +228,6 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <summary class="flip-front">
 <div class="term">to lose your taste radar</div>
 <div class="ipa">/tuː luːz jɔː teɪst ˈreɪdɑː/</div>
-<div class="listen-row"><button aria-label="Прослушать to lose your taste radar" class="listen-btn" disabled="disabled" title="Профессиональная озвучка ElevenLabs ещё не подключена" type="button">Аудио готовится</button></div>
-<div class="hint">нажми карточку, чтобы перевернуть</div>
 </summary>
 <div class="flip-back">
 <div class="ru">потерять способность понимать, что тебе действительно нравится</div>
@@ -275,8 +239,6 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <summary class="flip-front">
 <div class="term">to question everything</div>
 <div class="ipa">/tuː ˈkwestʃən ˈevriθɪŋ/</div>
-<div class="listen-row"><button aria-label="Прослушать to question everything" class="listen-btn" disabled="disabled" title="Профессиональная озвучка ElevenLabs ещё не подключена" type="button">Аудио готовится</button></div>
-<div class="hint">нажми карточку, чтобы перевернуть</div>
 </summary>
 <div class="flip-back">
 <div class="ru">начать сомневаться во всём</div>
@@ -288,8 +250,6 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <summary class="flip-front">
 <div class="term">to be exposed to something</div>
 <div class="ipa">/tuː bi ɪkˈspəʊzd tuː ˈsʌmθɪŋ/</div>
-<div class="listen-row"><button aria-label="Прослушать to be exposed to something" class="listen-btn" disabled="disabled" title="Профессиональная озвучка ElevenLabs ещё не подключена" type="button">Аудио готовится</button></div>
-<div class="hint">нажми карточку, чтобы перевернуть</div>
 </summary>
 <div class="flip-back">
 <div class="ru">регулярно сталкиваться с чем-то</div>
@@ -301,8 +261,6 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <summary class="flip-front">
 <div class="term">to take advantage of something</div>
 <div class="ipa">/tuː teɪk ədˈvɑːntɪdʒ əv ˈsʌmθɪŋ/</div>
-<div class="listen-row"><button aria-label="Прослушать to take advantage of something" class="listen-btn" disabled="disabled" title="Профессиональная озвучка ElevenLabs ещё не подключена" type="button">Аудио готовится</button></div>
-<div class="hint">нажми карточку, чтобы перевернуть</div>
 </summary>
 <div class="flip-back">
 <div class="ru">воспользоваться чем-то в своих целях</div>
@@ -314,8 +272,6 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <summary class="flip-front">
 <div class="term">to be served something</div>
 <div class="ipa">/tuː bi sɜːvd ˈsʌmθɪŋ/</div>
-<div class="listen-row"><button aria-label="Прослушать to be served something" class="listen-btn" disabled="disabled" title="Профессиональная озвучка ElevenLabs ещё не подключена" type="button">Аудио готовится</button></div>
-<div class="hint">нажми карточку, чтобы перевернуть</div>
 </summary>
 <div class="flip-back">
 <div class="ru">получить что-то без усилий, «быть обслуженным»</div>
@@ -327,8 +283,6 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <summary class="flip-front">
 <div class="term">to lean back</div>
 <div class="ipa">/tuː liːn bæk/</div>
-<div class="listen-row"><button aria-label="Прослушать to lean back" class="listen-btn" disabled="disabled" title="Профессиональная озвучка ElevenLabs ещё не подключена" type="button">Аудио готовится</button></div>
-<div class="hint">нажми карточку, чтобы перевернуть</div>
 </summary>
 <div class="flip-back">
 <div class="ru">расслабленно потреблять, ничего не делая самому</div>
@@ -342,8 +296,6 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <summary class="flip-front">
 <div class="term">homogenisation</div>
 <div class="ipa">/həˌmɒdʒənaɪˈzeɪʃn/</div>
-<div class="listen-row"><button aria-label="Прослушать homogenisation" class="listen-btn" disabled="disabled" title="Профессиональная озвучка ElevenLabs ещё не подключена" type="button">Аудио готовится</button></div>
-<div class="hint">нажми карточку, чтобы перевернуть</div>
 </summary>
 <div class="flip-back">
 <div class="ru">унификация, стирание различий</div>
@@ -355,8 +307,6 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <summary class="flip-front">
 <div class="term">to contribute to</div>
 <div class="ipa">/tuː kənˈtrɪbjuːt tuː/</div>
-<div class="listen-row"><button aria-label="Прослушать to contribute to" class="listen-btn" disabled="disabled" title="Профессиональная озвучка ElevenLabs ещё не подключена" type="button">Аудио готовится</button></div>
-<div class="hint">нажми карточку, чтобы перевернуть</div>
 </summary>
 <div class="flip-back">
 <div class="ru">способствовать, вносить вклад</div>
@@ -368,8 +318,6 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <summary class="flip-front">
 <div class="term">a feedback loop</div>
 <div class="ipa">/ə ˈfiːdbæk luːp/</div>
-<div class="listen-row"><button aria-label="Прослушать a feedback loop" class="listen-btn" disabled="disabled" title="Профессиональная озвучка ElevenLabs ещё не подключена" type="button">Аудио готовится</button></div>
-<div class="hint">нажми карточку, чтобы перевернуть</div>
 </summary>
 <div class="flip-back">
 <div class="ru">цикл обратной связи</div>
@@ -381,8 +329,6 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <summary class="flip-front">
 <div class="term">to popularise</div>
 <div class="ipa">/tuː ˈpɒpjʊləraɪz/</div>
-<div class="listen-row"><button aria-label="Прослушать to popularise" class="listen-btn" disabled="disabled" title="Профессиональная озвучка ElevenLabs ещё не подключена" type="button">Аудио готовится</button></div>
-<div class="hint">нажми карточку, чтобы перевернуть</div>
 </summary>
 <div class="flip-back">
 <div class="ru">популяризировать</div>
@@ -394,8 +340,6 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <summary class="flip-front">
 <div class="term">a downside</div>
 <div class="ipa">/ə ˈdaʊnsaɪd/</div>
-<div class="listen-row"><button aria-label="Прослушать a downside" class="listen-btn" disabled="disabled" title="Профессиональная озвучка ElevenLabs ещё не подключена" type="button">Аудио готовится</button></div>
-<div class="hint">нажми карточку, чтобы перевернуть</div>
 </summary>
 <div class="flip-back">
 <div class="ru">недостаток, минус</div>
@@ -407,8 +351,6 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <summary class="flip-front">
 <div class="term">convenient</div>
 <div class="ipa">/kənˈviːniənt/</div>
-<div class="listen-row"><button aria-label="Прослушать convenient" class="listen-btn" disabled="disabled" title="Профессиональная озвучка ElevenLabs ещё не подключена" type="button">Аудио готовится</button></div>
-<div class="hint">нажми карточку, чтобы перевернуть</div>
 </summary>
 <div class="flip-back">
 <div class="ru">удобный</div>
@@ -420,8 +362,6 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <summary class="flip-front">
 <div class="term">originality</div>
 <div class="ipa">/əˌrɪdʒɪˈnæləti/</div>
-<div class="listen-row"><button aria-label="Прослушать originality" class="listen-btn" disabled="disabled" title="Профессиональная озвучка ElevenLabs ещё не подключена" type="button">Аудио готовится</button></div>
-<div class="hint">нажми карточку, чтобы перевернуть</div>
 </summary>
 <div class="flip-back">
 <div class="ru">оригинальность, самобытность</div>
@@ -433,8 +373,6 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <summary class="flip-front">
 <div class="term">subtle</div>
 <div class="ipa">/ˈsʌtl/</div>
-<div class="listen-row"><button aria-label="Прослушать subtle" class="listen-btn" disabled="disabled" title="Профессиональная озвучка ElevenLabs ещё не подключена" type="button">Аудио готовится</button></div>
-<div class="hint">нажми карточку, чтобы перевернуть</div>
 </summary>
 <div class="flip-back">
 <div class="ru">тонкий, неявный</div>
@@ -446,8 +384,6 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <summary class="flip-front">
 <div class="term">an outline</div>
 <div class="ipa">/ən ˈaʊtlaɪn/</div>
-<div class="listen-row"><button aria-label="Прослушать an outline" class="listen-btn" disabled="disabled" title="Профессиональная озвучка ElevenLabs ещё не подключена" type="button">Аудио готовится</button></div>
-<div class="hint">нажми карточку, чтобы перевернуть</div>
 </summary>
 <div class="flip-back">
 <div class="ru">контур, очертание</div>
@@ -459,8 +395,6 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <summary class="flip-front">
 <div class="term">unexpected</div>
 <div class="ipa">/ˌʌnɪkˈspektɪd/</div>
-<div class="listen-row"><button aria-label="Прослушать unexpected" class="listen-btn" disabled="disabled" title="Профессиональная озвучка ElevenLabs ещё не подключена" type="button">Аудио готовится</button></div>
-<div class="hint">нажми карточку, чтобы перевернуть</div>
 </summary>
 <div class="flip-back">
 <div class="ru">неожиданный</div>
@@ -505,7 +439,13 @@ function speakUnavailable(){
   nameStatus.textContent = 'Профессиональная женская озвучка пока не подключена. Системный роботизированный голос не используется.';
 }
 
-// Native <details>/<summary> cards flip without JavaScript and work with touch, mouse and keyboard.
+// Native details/summary opens each card; tapping its reverse side closes it again.
+document.querySelectorAll('.flip-card .flip-back').forEach(back => {
+  back.addEventListener('click', () => {
+    const card = back.closest('details.flip-card');
+    if (card) card.open = false;
+  });
+});
 // JavaScript is used only for pronunciation and answer checking.
 // Audio controls remain visibly disabled until genuine ElevenLabs recordings are supplied.
 
