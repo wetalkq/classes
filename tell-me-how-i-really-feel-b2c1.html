@@ -123,6 +123,110 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 @media(max-width:620px){.wrap{padding:14px 10px 38px}header{padding:20px 14px 18px;margin-bottom:12px}header h1{font-size:clamp(27px,8vw,36px)}header .subtitle{font-size:16px}.student-panel{padding:16px 14px}section{padding:18px 12px 20px;margin-bottom:13px}.cards-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.flip-card,.flip-card>summary,.flip-front,.flip-back{height:220px;min-height:220px}.flip-front,.flip-back{padding:12px 11px}.flip-front .term{font-size:14px}.flip-front .ipa{font-size:12px}.flip-front .listen-btn{font-size:9px;padding:7px 8px}.flip-front .hint{font-size:11px}.flip-back .ru{font-size:14px}.flip-back .ex{font-size:12px}.story-box{padding:14px 11px;font-size:15px;line-height:1.95}.story-box select{font-size:12px;max-width:100%}}
 @media(max-width:360px){.cards-grid{grid-template-columns:1fr}.flip-card,.flip-card>summary,.flip-front,.flip-back{height:205px;min-height:205px}}
 
+
+/* EDITORIAL COLLAGE CARDS — visual direction from the supplied Weasley reference.
+   No portraits, faces, people, or character imagery. */
+.cards-grid{gap:14px}
+.flip-card,.flip-card>summary,.flip-front,.flip-back{height:252px;min-height:252px}
+.flip-card{isolation:isolate;filter:drop-shadow(0 5px 5px rgba(37,27,22,.17))}
+.flip-front{
+  position:relative;overflow:hidden;isolation:isolate;
+  justify-content:flex-end;align-items:flex-start;
+  padding:0 15px 17px;
+  color:#27231f;
+  background:
+    radial-gradient(ellipse at 18% 15%,rgba(226,177,128,.18),transparent 30%),
+    radial-gradient(ellipse at 82% 25%,rgba(20,12,12,.24),transparent 35%),
+    repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 7px),
+    linear-gradient(to bottom,#642d2b 0%,#783b35 41%,#d4e5e9 41.5%,#c4dce3 100%);
+  outline:1px solid rgba(67,49,39,.2);outline-offset:-1px;
+  border:0;
+}
+.flip-front:before{
+  content:"✧  ❦  ✧";
+  position:absolute;z-index:1;top:13px;left:0;right:0;
+  color:#e4cda9;text-align:center;font:20px/1.2 'Times New Roman',serif;
+  letter-spacing:8px;opacity:.9;
+  text-shadow:0 1px 5px rgba(0,0,0,.2);
+}
+.flip-front:after{
+  content:"";
+  position:absolute;z-index:0;left:-2%;right:-2%;top:38%;height:13%;
+  background:#d4e5e9;
+  clip-path:polygon(0 48%,5% 34%,10% 47%,15% 28%,20% 44%,26% 25%,31% 42%,37% 30%,43% 48%,49% 26%,55% 43%,61% 23%,67% 46%,73% 29%,79% 44%,85% 24%,91% 43%,96% 31%,100% 45%,100% 100%,0 100%);
+}
+.flip-front .term,.flip-front .ipa,.flip-front .listen-row,.flip-front .hint{
+  position:relative;z-index:2;
+}
+.flip-front .term{
+  width:100%;margin-top:auto;padding:43px 10px 0;
+  color:#302b27;text-align:center;
+  font:400 clamp(15px,2.2vw,20px)/1.12 'Times New Roman',serif;
+  letter-spacing:.015em;text-wrap:balance;
+}
+.flip-front .ipa{
+  width:100%;margin-top:8px;text-align:center;
+  color:#4f6264;font:italic 13px/1.3 'Times New Roman',serif;
+}
+.flip-front .listen-row{justify-content:center;width:100%;margin-top:10px}
+.flip-front .listen-btn{
+  border-color:#6d302c;background:#6d302c;color:#fff4e5;
+  font:11px/1.2 'Times New Roman',serif;letter-spacing:.04em;
+  padding:6px 10px;
+}
+.flip-front .listen-btn:hover{background:#4f2826;color:#fff}
+.flip-front .hint{
+  width:100%;text-align:center;margin-top:8px;
+  color:#53666a;font:italic 11px/1.25 'Times New Roman',serif;
+}
+.flip-back{
+  position:relative;overflow:hidden;justify-content:center;
+  padding:20px 17px 17px;
+  background:
+    radial-gradient(ellipse at 95% 100%,rgba(255,255,255,.5),transparent 38%),
+    repeating-linear-gradient(0deg,rgba(78,61,44,.025) 0 1px,transparent 1px 5px),
+    #d4e5e9;
+  border:0;border-top:0;color:#292521;
+}
+.flip-back:before{
+  content:"";position:absolute;left:0;right:0;top:0;height:34px;
+  background:
+    radial-gradient(ellipse at 20% 50%,rgba(230,189,145,.13),transparent 35%),
+    repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 7px),
+    #642d2b;
+  clip-path:polygon(0 0,100% 0,100% 82%,93% 73%,86% 89%,78% 72%,69% 90%,60% 75%,50% 91%,40% 73%,31% 88%,22% 72%,13% 88%,6% 75%,0 86%);
+}
+.flip-back:after{
+  content:"✧  ❦  ✧";position:absolute;right:12px;bottom:7px;
+  color:rgba(100,45,43,.42);font:19px/1 'Times New Roman',serif;
+  letter-spacing:3px;pointer-events:none;
+}
+.flip-back .ru{
+  position:relative;z-index:1;margin:20px 0 13px;
+  padding:10px 8px 11px;text-align:center;
+  color:#4c2927;font:400 17px/1.3 'Times New Roman',serif;
+  border-bottom:1px solid rgba(100,45,43,.28);
+}
+.flip-back .ex{
+  position:relative;z-index:1;text-align:center;
+  color:#303b3d;font:italic 14px/1.5 'Times New Roman',serif;
+}
+@media(max-width:620px){
+ .flip-card,.flip-card>summary,.flip-front,.flip-back{height:226px;min-height:226px}
+ .flip-front{padding:0 9px 12px}
+ .flip-front:before{top:10px;font-size:17px}
+ .flip-front .term{font-size:14px;padding-top:37px}
+ .flip-front .ipa{font-size:11px}
+ .flip-front .listen-btn{font-size:9px;padding:6px 7px}
+ .flip-front .hint{font-size:10px}
+ .flip-back{padding:15px 11px 12px}
+ .flip-back .ru{font-size:14px;margin:17px 0 10px}
+ .flip-back .ex{font-size:12px}
+}
+@media(max-width:360px){
+ .flip-card,.flip-card>summary,.flip-front,.flip-back{height:214px;min-height:214px}
+}
+
 </style>
 </head>
 <body>
