@@ -124,65 +124,77 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 @media(max-width:360px){.cards-grid{grid-template-columns:1fr}.flip-card,.flip-card>summary,.flip-front,.flip-back{height:205px;min-height:205px}}
 
 
-/* VOCABULARY FLIP CARDS — precise front/back layout */
-.cards-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.flip-card{height:250px;min-height:250px;cursor:pointer;perspective:900px;filter:drop-shadow(0 5px 6px rgba(40,29,23,.16))}
-.flip-inner{height:100%;position:relative}
-.flip-front,.flip-back{height:250px;min-height:250px;width:100%;box-sizing:border-box;position:relative;overflow:hidden;border:0;border-radius:0;padding:20px;box-shadow:none}
+/* PINTEREST-INSPIRED VOCABULARY CARDS — warm editorial collage, no portraits */
+:root{
+ --card-cream:#fff8ec;--card-blue:#c8dce2;--card-lilac:#d8cbdc;
+ --card-sage:#a9b5a0;--card-ink:#28251f;--card-rust:#a94f36;
+}
+.cards-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.flip-card{height:252px;min-height:252px;position:relative;perspective:1000px;filter:drop-shadow(0 7px 7px rgba(39,31,25,.15))}
+.flip-card>summary{list-style:none}
+.flip-card>summary::-webkit-details-marker{display:none}
+.flip-card>summary::marker{content:""}
+.flip-front,.flip-back{height:252px;min-height:252px;width:100%;box-sizing:border-box;position:relative;overflow:hidden;border:0;border-radius:0;padding:19px;box-shadow:none}
 .flip-front{
  display:flex;flex-direction:column;align-items:center;justify-content:center;
  background:
-  linear-gradient(180deg,rgba(93,39,36,.97) 0%,rgba(119,54,48,.96) 47%,transparent 47.5%),
-  repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 7px),
-  linear-gradient(180deg,#7a4139 0 48%,#c9dfe4 48% 100%);
- outline:1px solid rgba(75,48,37,.28);outline-offset:-1px;
+  radial-gradient(ellipse at 12% 13%,rgba(255,255,255,.55),transparent 30%),
+  repeating-linear-gradient(135deg,rgba(49,43,35,.035) 0 1px,transparent 1px 6px),
+  linear-gradient(180deg,#d9cbdc 0 43%,#c8dce2 43% 100%);
+ outline:1px solid rgba(40,37,31,.18);outline-offset:-1px;
 }
 .flip-front:before{
- content:"";position:absolute;left:-3%;right:-3%;top:43%;height:13%;
- background:#c9dfe4;
- clip-path:polygon(0 40%,6% 27%,12% 43%,18% 25%,25% 44%,32% 28%,39% 48%,46% 26%,53% 43%,60% 24%,67% 46%,74% 27%,81% 44%,88% 26%,94% 42%,100% 30%,100% 100%,0 100%);
+ content:"";position:absolute;left:-3%;right:-3%;top:38%;height:15%;
+ background:var(--card-cream);
+ clip-path:polygon(0 36%,6% 25%,12% 43%,18% 24%,25% 44%,32% 28%,39% 47%,46% 25%,53% 44%,60% 24%,67% 46%,74% 27%,81% 44%,88% 25%,94% 43%,100% 30%,100% 100%,0 100%);
 }
 .flip-front:after{
- content:"✦";position:absolute;top:15px;right:17px;color:#e7d4b8;
- font:22px/1 'Times New Roman',serif;opacity:.85;
+ content:"✳";position:absolute;top:13px;right:16px;color:var(--wt-orange);
+ font:22px/1 'Times New Roman',serif;opacity:.95;
 }
 .flip-front .term{
- position:relative;z-index:1;width:100%;margin:0;padding:0 3px;
- text-align:center;color:#fff7e9;overflow-wrap:anywhere;
- font:600 clamp(17px,2.4vw,22px)/1.25 'Poppins',sans-serif;
+ position:relative;z-index:1;width:100%;margin:0;padding:0 4px;
+ text-align:center;color:var(--card-ink);overflow-wrap:anywhere;
+ font:600 clamp(16px,2.4vw,21px)/1.28 'Poppins',sans-serif;
 }
 .flip-front .ipa{
- position:relative;z-index:1;width:100%;margin-top:13px;
- text-align:center;color:#34484a;
+ position:relative;z-index:1;width:100%;margin-top:14px;
+ text-align:center;color:#465b5e;
  font:italic 15px/1.35 'Times New Roman',serif;
 }
-.flip-front .listen-row,.flip-front .hint{display:none!important}
 .flip-back{
  display:flex;flex-direction:column;align-items:center;justify-content:center;
  background:
+  radial-gradient(ellipse at 90% 90%,rgba(255,255,255,.62),transparent 42%),
   repeating-linear-gradient(0deg,rgba(75,56,39,.025) 0 1px,transparent 1px 5px),
-  radial-gradient(ellipse at 90% 90%,rgba(255,255,255,.55),transparent 40%),
-  #f4eddf;
- border:1px solid rgba(90,64,46,.24);
+  var(--card-cream);
+ border:1px solid rgba(40,37,31,.18);
 }
 .flip-back:before{
- content:"";position:absolute;top:0;left:0;right:0;height:13px;
- background:#713a34;
+ content:"";position:absolute;top:0;left:0;right:0;height:12px;
+ background:var(--card-sage);
  clip-path:polygon(0 0,100% 0,100% 70%,90% 50%,80% 78%,70% 48%,60% 75%,50% 48%,40% 74%,30% 48%,20% 75%,10% 50%,0 72%);
+}
+.flip-back:after{
+ content:"✳";position:absolute;right:13px;bottom:8px;color:rgba(169,79,54,.55);
+ font:20px/1 'Times New Roman',serif;pointer-events:none;
 }
 .flip-back .ru{
  position:relative;z-index:1;margin:8px 0 15px;padding:0 4px;
- text-align:center;color:#6b302d;
- font:600 19px/1.35 'Poppins',sans-serif;
+ text-align:center;color:var(--card-rust);
+ font:600 18px/1.35 'Poppins',sans-serif;
 }
 .flip-back .ex{
  position:relative;z-index:1;max-width:95%;
- text-align:center;color:#38312b;
- font:italic 16px/1.55 'Times New Roman',serif;
+ text-align:center;color:var(--card-ink);
+ font:italic 15px/1.55 'Times New Roman',serif;
 }
+.flip-card[open]>summary{display:none!important}
+.flip-card:not([open])>.flip-back{display:none!important}
+.flip-card[open]>.flip-back{display:flex!important}
 @media(max-width:620px){
  .cards-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .flip-card,.flip-front,.flip-back{height:220px;min-height:220px}
+ .flip-card,.flip-front,.flip-back{height:222px;min-height:222px}
  .flip-front,.flip-back{padding:14px 10px}
  .flip-front .term{font-size:14px}
  .flip-front .ipa{font-size:12px;margin-top:10px}
@@ -224,7 +236,6 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <p class="section-sub">нажми 🔊, чтобы послушать слово, нажми на карточку, чтобы перевернуть</p>
 <div class="group-label">Выражения из текста</div>
 <div class="cards-grid" id="cardsGridIdioms"><details class="flip-card">
-<div class="flip-inner">
 <summary class="flip-front">
 <div class="term">to lose your taste radar</div>
 <div class="ipa">/tuː luːz jɔː teɪst ˈreɪdɑː/</div>
@@ -233,9 +244,7 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <div class="ru">потерять способность понимать, что тебе действительно нравится</div>
 <div class="ex">After years of copying trends, she felt like she'd completely lost her taste radar.</div>
 </div>
-</div>
 </details><details class="flip-card">
-<div class="flip-inner">
 <summary class="flip-front">
 <div class="term">to question everything</div>
 <div class="ipa">/tuː ˈkwestʃən ˈevriθɪŋ/</div>
@@ -244,9 +253,7 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <div class="ru">начать сомневаться во всём</div>
 <div class="ex">One strange coincidence was enough to make him question everything.</div>
 </div>
-</div>
 </details><details class="flip-card">
-<div class="flip-inner">
 <summary class="flip-front">
 <div class="term">to be exposed to something</div>
 <div class="ipa">/tuː bi ɪkˈspəʊzd tuː ˈsʌmθɪŋ/</div>
@@ -255,9 +262,7 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <div class="ru">регулярно сталкиваться с чем-то</div>
 <div class="ex">Children who are exposed to several languages early on often pick them up quickly.</div>
 </div>
-</div>
 </details><details class="flip-card">
-<div class="flip-inner">
 <summary class="flip-front">
 <div class="term">to take advantage of something</div>
 <div class="ipa">/tuː teɪk ədˈvɑːntɪdʒ əv ˈsʌmθɪŋ/</div>
@@ -266,9 +271,7 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <div class="ru">воспользоваться чем-то в своих целях</div>
 <div class="ex">Good marketers know how to take advantage of what people already like.</div>
 </div>
-</div>
 </details><details class="flip-card">
-<div class="flip-inner">
 <summary class="flip-front">
 <div class="term">to be served something</div>
 <div class="ipa">/tuː bi sɜːvd ˈsʌmθɪŋ/</div>
@@ -277,9 +280,7 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <div class="ru">получить что-то без усилий, «быть обслуженным»</div>
 <div class="ex">Instead of searching, you're simply served whatever the app thinks you'll enjoy.</div>
 </div>
-</div>
 </details><details class="flip-card">
-<div class="flip-inner">
 <summary class="flip-front">
 <div class="term">to lean back</div>
 <div class="ipa">/tuː liːn bæk/</div>
@@ -288,11 +289,9 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <div class="ru">расслабленно потреблять, ничего не делая самому</div>
 <div class="ex">Streaming platforms let you lean back and watch whatever is recommended next.</div>
 </div>
-</div>
 </details></div>
 <div class="group-label">Лексика об алгоритмах и соцсетях</div>
 <div class="cards-grid" id="cardsGridHistory"><details class="flip-card">
-<div class="flip-inner">
 <summary class="flip-front">
 <div class="term">homogenisation</div>
 <div class="ipa">/həˌmɒdʒənaɪˈzeɪʃn/</div>
@@ -301,9 +300,7 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <div class="ru">унификация, стирание различий</div>
 <div class="ex">Critics have written a lot about the homogenisation of global culture.</div>
 </div>
-</div>
 </details><details class="flip-card">
-<div class="flip-inner">
 <summary class="flip-front">
 <div class="term">to contribute to</div>
 <div class="ipa">/tuː kənˈtrɪbjuːt tuː/</div>
@@ -312,9 +309,7 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <div class="ru">способствовать, вносить вклад</div>
 <div class="ex">Several different factors contribute to this growing sense of sameness.</div>
 </div>
-</div>
 </details><details class="flip-card">
-<div class="flip-inner">
 <summary class="flip-front">
 <div class="term">a feedback loop</div>
 <div class="ipa">/ə ˈfiːdbæk luːp/</div>
@@ -323,9 +318,7 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <div class="ru">цикл обратной связи</div>
 <div class="ex">One click can start an entire feedback loop that reshapes your whole feed.</div>
 </div>
-</div>
 </details><details class="flip-card">
-<div class="flip-inner">
 <summary class="flip-front">
 <div class="term">to popularise</div>
 <div class="ipa">/tuː ˈpɒpjʊləraɪz/</div>
@@ -334,9 +327,7 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <div class="ru">популяризировать</div>
 <div class="ex">The researcher popularised the theory in a bestselling book.</div>
 </div>
-</div>
 </details><details class="flip-card">
-<div class="flip-inner">
 <summary class="flip-front">
 <div class="term">a downside</div>
 <div class="ipa">/ə ˈdaʊnsaɪd/</div>
@@ -345,9 +336,7 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <div class="ru">недостаток, минус</div>
 <div class="ex">Working remotely has one obvious downside: less daily contact with colleagues.</div>
 </div>
-</div>
 </details><details class="flip-card">
-<div class="flip-inner">
 <summary class="flip-front">
 <div class="term">convenient</div>
 <div class="ipa">/kənˈviːniənt/</div>
@@ -356,9 +345,7 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <div class="ru">удобный</div>
 <div class="ex">It's incredibly convenient to have groceries delivered within the hour.</div>
 </div>
-</div>
 </details><details class="flip-card">
-<div class="flip-inner">
 <summary class="flip-front">
 <div class="term">originality</div>
 <div class="ipa">/əˌrɪdʒɪˈnæləti/</div>
@@ -367,9 +354,7 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <div class="ru">оригинальность, самобытность</div>
 <div class="ex">The designer was praised for the originality of her new collection.</div>
 </div>
-</div>
 </details><details class="flip-card">
-<div class="flip-inner">
 <summary class="flip-front">
 <div class="term">subtle</div>
 <div class="ipa">/ˈsʌtl/</div>
@@ -378,9 +363,7 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <div class="ru">тонкий, неявный</div>
 <div class="ex">The advertisement's message was subtle enough that most viewers missed it.</div>
 </div>
-</div>
 </details><details class="flip-card">
-<div class="flip-inner">
 <summary class="flip-front">
 <div class="term">an outline</div>
 <div class="ipa">/ən ˈaʊtlaɪn/</div>
@@ -389,9 +372,7 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <div class="ru">контур, очертание</div>
 <div class="ex">You could still see the outline of the old poster on the faded wall.</div>
 </div>
-</div>
 </details><details class="flip-card">
-<div class="flip-inner">
 <summary class="flip-front">
 <div class="term">unexpected</div>
 <div class="ipa">/ˌʌnɪkˈspektɪd/</div>
@@ -399,7 +380,6 @@ footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--wt-line);colo
 <div class="flip-back">
 <div class="ru">неожиданный</div>
 <div class="ex">Their trip took an unexpected turn when the flight was cancelled.</div>
-</div>
 </div>
 </details></div>
 </section>
