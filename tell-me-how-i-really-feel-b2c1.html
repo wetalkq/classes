@@ -101,14 +101,15 @@ section{
  content:"";position:absolute;left:-3%;right:-3%;top:43%;height:13%;background:var(--paper-blue);
  clip-path:polygon(0 40%,6% 27%,12% 43%,18% 25%,25% 44%,32% 28%,39% 48%,46% 26%,53% 43%,60% 24%,67% 46%,74% 27%,81% 44%,88% 26%,94% 42%,100% 30%,100% 100%,0 100%);
 }
-.flip-front:after{content:"";position:absolute;top:15px;right:17px;width:23px;height:23px;border:1px solid rgba(239,219,190,.65);transform:rotate(45deg);opacity:.85}
+/* No decorative diamond: keep the brown paper area clean. */
 .flip-front .term{
- position:relative;z-index:1;width:100%;margin:0;padding:0 3px;text-align:center;
- color:#fff7e9;overflow-wrap:anywhere;font:600 clamp(17px,2.4vw,22px)/1.25 var(--sans);
+ position:absolute;z-index:1;top:32%;left:5%;width:90%;margin:0;padding:0 3px;
+ text-align:center;color:#fff7e9;overflow-wrap:anywhere;
+ font:600 clamp(17px,2.4vw,22px)/1.25 var(--sans);
 }
 .flip-front .ipa{
- position:relative;z-index:1;width:100%;margin-top:13px;text-align:center;
- color:#34484a;font:italic 15px/1.35 var(--serif);
+ position:absolute;z-index:1;top:59%;left:5%;width:90%;margin:0;
+ text-align:center;color:#34484a;font:italic 15px/1.35 var(--serif);
 }
 .flip-front .listen-row,.flip-front .hint{display:none!important}
 .flip-back{
