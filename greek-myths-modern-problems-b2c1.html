@@ -4,235 +4,47 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Greek Myths, Modern Problems — Vocabulary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg: #e4e6ea;
-  --bg-elev: #eef0f3;
-  --bg-elev2: #f8f9fb;
-  --slate: #3a5578;
-  --slate-soft: #6889b0;
-  --ink: #232b36;
-  --ink-dim: #566072;
-  --teal: #2f8a82;
-  --teal-deep: #216b64;
-  --indigo: #4c5fa0;
-  --indigo-deep: #384580;
-  --charcoal: #4e6886;
-  --charcoal-deep: #3a4f68;
-  --box-bg: #4572a8;
-  --box-bg2: #5a87bc;
-  --correct: #4f6e38;
-  --wrong: #8c3a32;
-  --hair: rgba(46,61,82,0.28);
-  --shadow: 0 8px 22px rgba(35,43,54,0.18), 0 2px 6px rgba(35,43,54,0.12);
-  --radius: 10px;
-}
-*{box-sizing:border-box;}
-html,body{margin:0;padding:0;}
-body{
-  background: radial-gradient(ellipse at top, #f0f1f4 0%, var(--bg) 55%, #d4d8de 100%);
-  color:var(--ink);
-  font-family:'TNR','Times New Roman',serif;
-  font-size:19px;
-  line-height:1.65;
-  min-height:100vh;
-}
-.wrap{max-width:900px; margin:0 auto; padding:48px 26px 100px;}
-
-header{
-  position:relative;
-  background:linear-gradient(180deg, var(--bg-elev) 0%, var(--bg-elev2) 100%);
-  border:1px solid var(--hair);
-  border-radius:var(--radius);
-  padding:36px 34px 28px;
-  box-shadow:var(--shadow);
-  margin-bottom:34px;
-  text-align:center;
-}
-header::before{
-  content:"🏛️";
-  display:block;
-  font-size:26px;
-  margin-bottom:10px;
-}
-header h1{
-  font-weight:700;
-  font-size:36px;
-  margin:0 0 12px;
-  color:var(--slate);
-  letter-spacing:.5px;
-}
-header .subtitle{
-  font-style:italic;
-  color:var(--ink-dim);
-  font-size:19px;
-  margin:0 auto 18px;
-  max-width:680px;
-}
-.divider{
-  width:140px; height:1px;
-  background:linear-gradient(90deg, transparent, var(--slate), transparent);
-  margin:0 auto 18px;
-}
-.badge-row{display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
-.badge{
-  font-size:15.5px;
-  padding:6px 18px;
-  border-radius:999px;
-  border:1px solid var(--hair);
-  background:rgba(46,61,82,0.08);
-  color:var(--slate);
-  letter-spacing:.3px;
-}
-
-section{margin-bottom:46px;}
-.section-title{
-  font-weight:700;
-  font-size:29px;
-  color:var(--slate);
-  margin:0 0 6px;
-  display:flex; align-items:center; gap:10px;
-}
-.section-sub{
-  font-style:italic;
-  color:var(--ink-dim);
-  font-size:17px;
-  margin:0 0 20px;
-}
-
-.note{
-  background:var(--bg-elev);
-  border:1px solid var(--hair);
-  border-left:3px solid var(--slate);
-  border-radius:4px;
-  padding:18px 22px;
-  font-style:italic;
-  font-size:18px;
-  color:var(--ink-dim);
-  margin-bottom:28px;
-  max-width:720px;
-}
-
-.group-label{
-  font-weight:700;
-  font-size:20px;
-  color:var(--slate);
-  margin:30px 0 12px;
-}
-
-/* flashcards */
-.cards-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill, minmax(230px,1fr));
-  gap:18px;
-}
-.flip-card{ perspective:1300px; height:190px; cursor:pointer; }
-.flip-inner{
-  position:relative; width:100%; height:100%;
-  transition:transform .5s cubic-bezier(.4,.2,.2,1);
-  transform-style:preserve-3d;
-}
-.flip-card.flipped .flip-inner{transform:rotateY(180deg);}
-.flip-front,.flip-back{
-  position:absolute; inset:0;
-  border-radius:var(--radius);
-  backface-visibility:hidden;
-  padding:18px;
-  display:flex; flex-direction:column; justify-content:center;
-  box-shadow:var(--shadow);
-  border:1px solid var(--hair);
-}
-.flip-front{
-  background:linear-gradient(160deg, var(--charcoal) 0%, var(--charcoal-deep) 100%);
-}
-.flip-card:nth-child(3n+2) .flip-front{
-  background:linear-gradient(160deg, var(--indigo) 0%, var(--indigo-deep) 100%);
-}
-.flip-card:nth-child(3n+3) .flip-front{
-  background:linear-gradient(160deg, var(--teal) 0%, var(--teal-deep) 100%);
-}
-.flip-back{
-  background:var(--bg-elev2);
-  transform:rotateY(180deg);
-  border:1px solid var(--slate-soft);
-}
-.flip-front .term{ font-weight:700; font-size:17px; color:#eef1f5; line-height:1.3; }
-.flip-front .ipa{ font-size:14px; color:rgba(238,241,245,0.75); margin-top:6px; font-style:italic; }
-.flip-front .listen-row{display:flex; align-items:center; gap:8px; margin-top:12px;}
-.flip-front .listen-btn{
-  border:1px solid rgba(238,241,245,0.5); background:rgba(255,255,255,0.08); color:#eef1f5;
-  border-radius:999px; padding:5px 12px; font-size:14px; cursor:pointer; font-family:inherit;
-}
-.flip-front .listen-btn:hover{ background:rgba(255,255,255,0.18); }
-.flip-front .hint{ font-size:12px; color:rgba(238,241,245,0.6); margin-top:10px; font-style:italic; }
-.flip-back .ru{ font-weight:700; font-size:16.5px; color:#2e3d52; margin-bottom:9px; }
-.flip-back .ex{ font-size:14px; color:#2c3a40; font-style:italic; line-height:1.4; }
-
-/* gap-fill text */
-.story-box{
-  background:var(--box-bg);
-  border:1px solid rgba(230,234,240,0.3);
-  border-radius:var(--radius);
-  padding:28px 30px;
-  font-size:18.5px;
-  color:#fdf9ef;
-  line-height:2;
-  margin-bottom:16px;
-}
-.story-box select{
-  font-family:'TNR','Times New Roman',serif;
-  font-size:16.5px;
-  font-weight:700;
-  padding:4px 10px;
-  border-radius:4px;
-  border:1px solid #e4edf7;
-  background:#355c86;
-  color:#fff6de;
-  margin:0 2px;
-}
-.story-box select.correct{ border-color:var(--correct); background:#2f4a30; color:#d2e3b8; }
-.story-box select.wrong{ border-color:var(--wrong); background:#5a2a24; color:#f3d3cc; }
-
-.btn{
-  font-family:'TNR','Times New Roman',serif;
-  font-weight:700;
-  font-size:19px;
-  padding:12px 32px;
-  border-radius:999px;
-  border:1px solid var(--slate-soft);
-  background:var(--box-bg);
-  color:#eceef2;
-  cursor:pointer;
-  box-shadow:var(--shadow);
-  transition:all .15s;
-  letter-spacing:.5px;
-  margin-top:4px;
-  margin-bottom:34px;
-}
-.btn:hover{ background:var(--box-bg2); transform:translateY(-1px); }
-
-.score-box{
-  font-style:italic;
-  font-size:18px;
-  margin-top:-20px;
-  margin-bottom:34px;
-  padding:11px 20px;
-  border-radius:6px;
-  display:inline-block;
-  border:1px solid rgba(230,234,240,0.3);
-  background:var(--box-bg);
-  color:#bcd3e8;
-}
-
-footer{
-  text-align:center;
-  font-style:italic;
-  color:var(--ink-dim);
-  font-size:15px;
-  margin-top:20px;
-  padding-top:18px;
-  border-top:1px solid var(--hair);
-}
+:root{--paper:#f8f6ef;--ivory:#fffdf7;--sea:#235775;--deep:#173e58;--sky:#c9e2ec;--pale:#eaf3f6;--ink:#203b4a;--muted:#4e6471;--line:#b6cbd3;--sans:'Poppins',Arial,sans-serif;--serif:'Times New Roman',serif;--shadow:0 6px 20px rgba(27,65,84,.10)}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:repeating-linear-gradient(110deg,transparent 0 100px,rgba(74,126,150,.045) 101px 102px,transparent 103px 188px),linear-gradient(145deg,#e6eef0,#f6f2e9 55%,#dcebf0);color:var(--ink);font:19px/1.65 var(--serif);min-height:100vh}
+.wrap{max-width:1000px;margin:auto;padding:32px 22px 65px}
+header{position:relative;text-align:center;padding:44px 24px 32px;margin-bottom:20px;background:var(--ivory);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+header::before,header::after,.flip-front::after{content:"";position:absolute;left:0;right:0;height:15px;background-color:var(--deep);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='15' viewBox='0 0 40 15'%3E%3Cpath d='M0 3H33V12H10V6H26V9H17M33 3H40' fill='none' stroke='%23c9e2ec' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:repeat-x}
+header::before{top:0}header::after,.flip-front::after{bottom:0}
+header h1{font:600 clamp(28px,5vw,47px)/1.16 var(--sans);color:var(--deep);margin:0 0 12px;letter-spacing:-.035em}
+header .subtitle{font:italic 18px/1.45 var(--serif);color:var(--muted);max-width:670px;margin:0 auto 18px}
+.divider{height:1px;width:100px;background:var(--sea);margin:0 auto 16px}
+.badge-row{display:flex;justify-content:center;flex-wrap:wrap;gap:7px}.badge{font:500 11px/1.4 var(--sans);color:var(--deep);background:var(--pale);border:1px solid var(--line);padding:7px 12px}
+.student-panel{margin:0 0 16px;padding:18px 20px;background:var(--pale);border:1px solid var(--line);border-left:4px solid var(--sea)}
+.student-panel label{display:block;margin:0 0 8px;color:var(--deep);font:600 12px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.student-row{display:flex;gap:9px;align-items:center}.student-row input{flex:1;min-width:0;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:0;background:var(--ivory);color:var(--ink);font:16px var(--serif)}
+.student-row button,.btn{min-height:44px;padding:10px 17px;border:1px solid var(--deep);border-radius:0;background:var(--sea);color:white;cursor:pointer;font:600 12px/1.35 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.student-row button:hover,.btn:hover{background:var(--deep)}
+.student-reminder{margin:10px 0 0;color:var(--muted);font:italic 14px/1.5 var(--serif)}.student-status{min-height:17px;margin-top:8px;color:var(--deep);font:12px var(--sans)}
+.note{margin:0 0 20px;padding:16px 20px;background:var(--deep);color:var(--ivory);border-left:4px solid var(--sky);font:italic 17px/1.55 var(--serif)}
+section:not(.student-panel){margin:0 0 20px;padding:23px clamp(13px,3vw,29px) 25px;background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--sea);box-shadow:var(--shadow)}
+.section-title{margin:0 0 6px;color:var(--deep);font:600 clamp(23px,4vw,32px)/1.25 var(--sans)}.section-sub{margin:0 0 18px;color:var(--muted);font:italic 16px/1.5 var(--serif)}
+.group-label{margin:25px 0 12px;padding:0 0 7px;border-bottom:1px solid var(--line);color:var(--sea);font:600 13px/1.5 var(--sans)}
+.cards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.flip-card{position:relative;height:235px;perspective:1200px;cursor:pointer;outline-offset:3px;-webkit-tap-highlight-color:transparent}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .45s ease}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:1px solid var(--line);box-shadow:0 3px 9px rgba(23,62,88,.12)}
+.flip-front{background:linear-gradient(180deg,var(--sea) 0%,var(--sea) 52%,var(--sky) 52%,var(--pale) 100%);text-align:center}
+.flip-front .term{position:absolute;inset:0 0 48%;display:flex;align-items:center;justify-content:center;padding:9px 10px;color:#fffdf7;font:600 clamp(14px,1.8vw,20px)/1.26 var(--sans);overflow-wrap:anywhere}
+.flip-front .ipa{position:absolute;inset:52% 0 15px;display:flex;align-items:center;justify-content:center;padding:8px 9px;color:var(--deep);font:italic 16px/1.35 var(--serif);overflow-wrap:anywhere}
+.flip-back{background:var(--ivory);border-top:5px solid var(--sea);transform:rotateY(180deg);padding:14px 13px;display:flex;flex-direction:column;justify-content:center;text-align:center;overflow:auto}
+.flip-back .ru{font:600 18px/1.3 var(--serif);color:var(--deep);margin:0 0 10px}.flip-back .ex{font:italic 16px/1.38 var(--serif);color:var(--ink)}
+.story-box{background:var(--ivory);border:1px solid var(--line);border-left:4px solid var(--sea);padding:22px clamp(14px,3vw,26px);font:19px/2.1 var(--serif);margin-bottom:13px;overflow-wrap:break-word}
+.story-box select{max-width:100%;font:600 16px/1.4 var(--serif);padding:6px 8px;border:1px solid var(--sea);border-radius:0;background:var(--pale);color:var(--deep);margin:3px 2px;vertical-align:baseline}
+.story-box select.correct{border-color:#376c47;background:#e6f1e8;color:#234d31}.story-box select.wrong{border-color:#9c4a43;background:#f8e9e5;color:#79332d}
+.btn{margin:0 0 17px}.score-box{margin:0 0 16px;padding:9px 14px;border:1px solid var(--line);background:var(--pale);color:var(--deep);font:italic 17px var(--serif)}
+footer{text-align:center;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font:italic 15px/1.5 var(--serif)}
+@media(max-width:700px){.cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.flip-card{height:265px}.flip-front .term{font-size:16px}.flip-front .ipa{font-size:14px}.flip-back .ru{font-size:16px}.flip-back .ex{font-size:15px}.wrap{padding:18px 12px 45px}}
+@media(max-width:420px){.cards-grid{grid-template-columns:1fr}.flip-card{height:200px}.flip-front .term{font-size:19px}.flip-front .ipa{font-size:16px}.student-row{flex-direction:column;align-items:stretch}.student-row button{width:100%}}
+@media(prefers-reduced-motion:reduce){.flip-inner{transition:none}}
 </style>
 </head>
 <body>
@@ -240,24 +52,33 @@ footer{
 
   <header>
     <h1>Greek Myths, Modern Problems</h1>
-    <p class="subtitle">Идиомы из греческой мифологии и лексика о Гомере, Александре Македонском, афинской демократии и Олимпийских играх</p>
+    <p class="subtitle">Английские выражения, идиомы, связанные с греческой мифологией, и лексика по истории Древней Греции</p>
     <div class="divider"></div>
     <div class="badge-row">
       <span class="badge">Уровень B2–C1</span>
       <span class="badge">22 слова и выражения</span>
-      <span class="badge">Британское произношение</span>
+      <span class="badge">Британская транскрипция</span>
     </div>
   </header>
 
+<section aria-label="Student name" class="student-panel">
+<label for="studentName">Your name</label>
+<div class="student-row">
+<input autocomplete="name" id="studentName" maxlength="100" placeholder="Enter your first and last name" type="text"/>
+<button id="saveStudentName" type="button">Save name</button>
+</div>
+<p class="student-reminder">Please use exactly the same name every time you complete a We Talk assignment. Your results will be saved under this name.</p>
+<div aria-live="polite" class="student-status" id="studentStatus"></div>
+</section>
   <div class="note">
-    Сначала переверни карточки: нажми 🔊, чтобы послушать британское произношение, посмотри транскрипцию, переверни карточку — увидишь перевод и пример. Затем вставь эти слова в пропуски в двух текстах ниже.
+    Сначала изучи карточки: на лицевой стороне — английское слово и британская транскрипция. Нажми на карточку, чтобы увидеть перевод и пример. Затем вставь эти слова в пропуски в двух текстах ниже.
   </div>
 
   <section>
     <h2 class="section-title">Словарь урока</h2>
-    <p class="section-sub">нажми 🔊, чтобы послушать слово, нажми на карточку, чтобы перевернуть</p>
+    <p class="section-sub">Нажми на любую сторону карточки, чтобы перевернуть её.</p>
 
-    <div class="group-label">Идиомы из мифологии</div>
+    <div class="group-label">Общие выражения и идиомы</div>
     <div class="cards-grid" id="cardsGridIdioms"></div>
 
     <div class="group-label">Лексика из видео об истории Греции</div>
@@ -268,7 +89,7 @@ footer{
     <h2 class="section-title">Задание — вставь слова в текст</h2>
     <p class="section-sub">выбери подходящее слово или выражение из списка для каждого пропуска</p>
 
-    <div class="group-label">Текст 1 — идиомы</div>
+    <div class="group-label">Текст 1 — выражения и идиомы</div>
     <div class="story-box" id="storyBox1"></div>
     <button class="btn" id="checkGaps1">Проверить</button>
     <div class="score-box" id="gapScore1" style="display:none;"></div>
@@ -279,46 +100,54 @@ footer{
     <div class="score-box" id="gapScore2" style="display:none;"></div>
   </section>
 
-  <footer>We Talk · B2–C1 · идиомы из греческой мифологии + лексика по видео об истории Древней Греции</footer>
+  <footer>We Talk · B2–C1 · выражения и идиомы · история Древней Греции</footer>
 </div>
 
+<script src="shared/results-logger.js"></script>
 <script>
+let VIEWER_NAME = "";
+const nameInput = document.getElementById("studentName");
+const nameStatus = document.getElementById("studentStatus");
+try {
+  const savedName = localStorage.getItem("wt_student_name") || "";
+  if (savedName) { nameInput.value = savedName; VIEWER_NAME = savedName; nameStatus.textContent = "Saved name: " + savedName; }
+} catch(e) {}
+document.getElementById("saveStudentName").addEventListener("click", () => {
+  const name = nameInput.value.trim();
+  if (!name) { nameStatus.textContent = "Please enter your name before checking your answers."; nameInput.focus(); return; }
+  VIEWER_NAME = name;
+  try { localStorage.setItem("wt_student_name", name); } catch(e) {}
+  nameStatus.textContent = "Your name is saved for your next We Talk assignments.";
+});
+nameInput.addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("saveStudentName").click(); });
+
 const vocabIdioms = [
-  {term:"worth doing", key:"worth doing", ipa:"/wɜːθ ˈduːɪŋ/", ru:"стоящий того, чтобы это сделать", ex:"Learning to sail is hard work, but it's definitely worth doing."},
+  {term:"worth doing", key:"worth doing", ipa:"/wɜːθ ˈduːɪŋ/", ru:"стоит сделать; стоит затраченных усилий", ex:"Learning to sail is hard work, but it's definitely worth doing."},
   {term:"sooner or later", key:"sooner or later", ipa:"/ˈsuːnər ɔː ˈleɪtə/", ru:"рано или поздно", ex:"You can avoid the problem for now, but sooner or later you'll have to face it."},
-  {term:"doomed to fail", key:"doomed to fail", ipa:"/duːmd tuː feɪl/", ru:"обречённый на провал", ex:"Without major changes, the old business model was doomed to fail."},
+  {term:"doomed to fail", key:"doomed to fail", ipa:"/duːmd tə feɪl/", ru:"обречённый на провал", ex:"Without major changes, the old business model was doomed to fail."},
   {term:"seize the opportunity", key:"seize the opportunity", ipa:"/siːz ði ˌɒpəˈtjuːnəti/", ru:"воспользоваться возможностью", ex:"When the position opened up, she decided to seize the opportunity."},
   {term:"game the system", key:"game the system", ipa:"/ɡeɪm ðə ˈsɪstəm/", ru:"обходить систему, хитрить с правилами", ex:"He found a clever way to game the system and avoid paying full price."},
-  {term:"in any way, shape, or form", key:"in any way, shape, or form", ipa:"/ɪn ˈeni weɪ ʃeɪp ɔː fɔːm/", ru:"никоим образом", ex:"She wasn't involved in the decision in any way, shape, or form."},
+  {term:"in any way, shape, or form", key:"in any way, shape, or form", ipa:"/ɪn ˈeni weɪ ʃeɪp ɔː fɔːm/", ru:"каким бы то ни было образом (при отрицании — ни в какой форме)", ex:"She wasn't involved in the decision in any way, shape, or form."},
   {term:"Achilles' heel", key:"Achilles' heel", ipa:"/əˈkɪliːz hiːl/", ru:"ахиллесова пята, слабое место", ex:"Public speaking has always been his Achilles' heel."},
-  {term:"opening Pandora's box", key:"opening Pandora's box", ipa:"/ˈəʊpənɪŋ pænˈdɔːrəz bɒks/", ru:"открыть ящик Пандоры (вызвать лавину проблем)", ex:"Changing that one rule turned out to be opening Pandora's box."},
-  {term:"a Herculean task", key:"a Herculean task", ipa:"/ə ˌhɜːkjʊˈliːən tɑːsk/", ru:"титанический труд, геркулесова задача", ex:"Cleaning the entire house in a single day felt like a Herculean task."},
+  {term:"opening Pandora's box", key:"opening Pandora's box", ipa:"/ˈəʊpənɪŋ pænˈdɔːrəz bɒks/", ru:"открытие ящика Пандоры; запуск цепочки непредвиденных проблем", ex:"Changing that one rule was like opening Pandora's box."},
+  {term:"a Herculean task", key:"a Herculean task", ipa:"/ə ˌhɜːkjəˈliːən tɑːsk/", ru:"титанический труд, геркулесова задача", ex:"Cleaning the entire house in a single day felt like a Herculean task."},
   {term:"caught between a rock and a hard place", key:"caught between a rock and a hard place", ipa:"/kɔːt bɪˈtwiːn ə rɒk ənd ə hɑːd pleɪs/", ru:"между молотом и наковальней", ex:"He was caught between a rock and a hard place, unable to please both sides."},
-  {term:"a Trojan horse", key:"a Trojan horse", ipa:"/ə ˈtrəʊdʒən hɔːs/", ru:"троянский конь (скрытая угроза)", ex:"The free software update turned out to be a Trojan horse full of bugs."},
+  {term:"a Trojan horse", key:"a Trojan horse", ipa:"/ə ˈtrəʊdʒən hɔːs/", ru:"троянский конь (скрытая угроза)", ex:"The free software update turned out to be a Trojan horse designed to steal personal data."},
   {term:"a siren song", key:"a siren song", ipa:"/ə ˈsaɪrən sɒŋ/", ru:"зов сирен (соблазнительное, но опасное искушение)", ex:"The promise of easy money was a siren song that led him into debt."}
 ];
 
 const vocabHistory = [
-  {term:"to conquer", key:"conquer", ipa:"/ˈkɒŋkə/", ru:"завоёвывать", ex:"Alexander the Great conquered vast stretches of territory across three continents."},
-  {term:"to immigrate", key:"immigrate", ipa:"/ˈɪmɪɡreɪt/", ru:"иммигрировать, переселяться", ex:"Thousands of people immigrated to the new cultural centre in search of opportunity."},
-  {term:"to maintain", key:"maintain", ipa:"/meɪnˈteɪn/", ru:"поддерживать в должном состоянии", ex:"The old library slowly fell apart because nobody properly maintained it."},
+  {term:"to conquer", key:"conquer", ipa:"/tə ˈkɒŋkə/", ru:"завоёвывать", ex:"Alexander the Great conquered vast stretches of territory across three continents."},
+  {term:"to immigrate", key:"immigrate", ipa:"/tu ˈɪmɪɡreɪt/", ru:"иммигрировать, переселяться", ex:"Thousands of people immigrated to the new cultural centre in search of opportunity."},
+  {term:"to maintain", key:"maintain", ipa:"/tə meɪnˈteɪn/", ru:"поддерживать в должном состоянии", ex:"The old library slowly fell apart because nobody properly maintained it."},
   {term:"valuable", key:"valuable", ipa:"/ˈvæljuəbl/", ru:"ценный", ex:"The collection contained thousands of valuable manuscripts."},
-  {term:"a tutor", key:"tutor", ipa:"/ˈtjuːtə/", ru:"наставник, репетитор", ex:"The philosopher worked as a tutor to the young prince for several years."},
-  {term:"to dominate", key:"dominate", ipa:"/ˈdɒmɪneɪt/", ru:"доминировать, господствовать", ex:"Wealthy families continued to dominate the government for generations."},
+  {term:"a tutor", key:"tutor", ipa:"/ə ˈtjuːtə/", ru:"наставник, репетитор", ex:"The philosopher worked as a tutor to the young prince for several years."},
+  {term:"to dominate", key:"dominate", ipa:"/tə ˈdɒmɪneɪt/", ru:"доминировать, господствовать", ex:"Wealthy families continued to dominate the government for generations."},
   {term:"enslaved", key:"enslaved", ipa:"/ɪnˈsleɪvd/", ru:"порабощённый, обращённый в рабство", ex:"Enslaved people were given no voice in the political system."},
-  {term:"a sanctuary", key:"sanctuary", ipa:"/ˈsæŋktʃuəri/", ru:"святилище, место поклонения", ex:"The ancient site was a sanctuary dedicated to one of the gods."},
+  {term:"a sanctuary", key:"sanctuary", ipa:"/ə ˈsæŋktʃuəri/", ru:"святилище, место поклонения", ex:"The ancient site was a sanctuary dedicated to one of the gods."},
   {term:"sacred", key:"sacred", ipa:"/ˈseɪkrɪd/", ru:"священный", ex:"Winners were crowned with a branch cut from a sacred tree."},
-  {term:"to elect", key:"elect", ipa:"/ɪˈlekt/", ru:"избирать", ex:"Instead of holding elections, many officials were chosen by lottery."}
+  {term:"to elect", key:"elect", ipa:"/tu ɪˈlekt/", ru:"избирать", ex:"In ancient Athens, citizens could elect military commanders."}
 ];
-
-function speak(text){
-  if(!('speechSynthesis' in window)) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'en-GB';
-  u.rate = 0.9;
-  window.speechSynthesis.speak(u);
-}
 
 function buildCards(list, gridId){
   const grid = document.getElementById(gridId);
@@ -330,19 +159,26 @@ function buildCards(list, gridId){
         <div class="flip-front">
           <div class="term">${v.term}</div>
           <div class="ipa">${v.ipa}</div>
-          <div class="listen-row"><button type="button" class="listen-btn">🔊 слушать</button></div>
-          <div class="hint">нажми карточку, чтобы перевернуть</div>
         </div>
         <div class="flip-back">
           <div class="ru">${v.ru}</div>
           <div class="ex">${v.ex}</div>
         </div>
       </div>`;
-    card.querySelector('.listen-btn').addEventListener('click', (e)=>{
-      e.stopPropagation();
-      speak(v.term.replace(/^(a|an|to)\s+/i,''));
-    });
-    card.addEventListener('click', ()=> card.classList.toggle('flipped'));
+    card.tabIndex = 0;
+    card.setAttribute('role','button');
+    card.setAttribute('aria-pressed','false');
+    card.setAttribute('aria-label',v.term + ', ' + v.ipa);
+    const flip = () => {
+      const open = card.classList.toggle('flipped');
+      card.setAttribute('aria-pressed',String(open));
+      card.setAttribute('aria-label',open ? v.ru + '. ' + v.ex : v.term + ', ' + v.ipa);
+      card.querySelector('.flip-front').setAttribute('aria-hidden',String(open));
+      card.querySelector('.flip-back').setAttribute('aria-hidden',String(!open));
+    };
+    card.querySelector('.flip-back').setAttribute('aria-hidden','true');
+    card.addEventListener('click',flip);
+    card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}});
     grid.appendChild(card);
   });
 }
@@ -372,7 +208,7 @@ const storyParts1 = [
   "GAP:caught between a rock and a hard place",
   ", unsure whether to disappoint her boss or her team. The \"quick fix\" software her colleague recommended turned out to be ",
   "GAP:a Trojan horse",
-  ", hiding a dozen new bugs. And the offer of an easy promotion with no real responsibility sounded like ",
+  ", designed to steal confidential company data. And the offer of an easy promotion with no real responsibility sounded like ",
   "GAP:a siren song",
   " she knew she should resist."
 ];
@@ -382,17 +218,17 @@ const storyParts2 = [
   "GAP:conquer",
   " huge stretches of land across three continents, and many Greeks later chose to ",
   "GAP:immigrate",
-  " to the new cities that were built there. One of these cities held a huge library, but the building slowly fell apart because nobody bothered to ",
+  " to the new cities that were built there. One of these cities, Alexandria, became famous for its library. Buildings of this kind required considerable resources to ",
   "GAP:maintain",
-  " it properly. Still, people say it once held thousands of incredibly ",
+  " properly. The library was renowned for its collection of incredibly ",
   "GAP:valuable",
   " scrolls and books. Aristotle, one of the greatest thinkers of his time, worked as a ",
   "GAP:tutor",
   " to the young Alexander. In Athens, rich families often tried to ",
   "GAP:dominate",
-  " political life, which is partly why many city-states preferred to pick officials by lottery rather than ",
+  " political life. In Athens, many public officials were selected by lot, although citizens could ",
   "GAP:elect",
-  " them. Ancient Greek society also included a large number of ",
+  " certain officials, such as generals. Ancient Greek society also included a large number of "
   "GAP:enslaved",
   " people who had absolutely no political rights. Meanwhile, the site of Olympia functioned as a ",
   "GAP:sanctuary",
@@ -401,7 +237,7 @@ const storyParts2 = [
   "."
 ];
 
-function shuffle(arr){ return [...arr].sort(()=>Math.random()-0.5); }
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 
 function renderStory(storyParts, options, boxId){
   const optsHtml = ['<option value="">— выбери —</option>'].concat(
@@ -412,7 +248,7 @@ function renderStory(storyParts, options, boxId){
   storyParts.forEach(part=>{
     if(part.startsWith('GAP:')){
       const answer = part.slice(4);
-      html += `<select data-answer="${answer}">${optsHtml}</select>`;
+      html += `<select class="gap-select" aria-label="Choose the missing expression" data-answer="${answer}">${optsHtml}</select>`;
     } else {
       html += part;
     }
@@ -425,16 +261,29 @@ renderStory(storyParts2, vocabHistory.map(v=>v.key), 'storyBox2');
 
 function wireCheck(boxId, buttonId, scoreId){
   document.getElementById(buttonId).addEventListener('click', ()=>{
+    if (!VIEWER_NAME || nameInput.value.trim() !== VIEWER_NAME) {
+      nameStatus.textContent = 'Please enter and save your name before checking your answers.';
+      nameInput.focus();
+      return;
+    }
     const box = document.getElementById(boxId);
     let correct = 0;
-    const selects = box.querySelectorAll('select');
-    selects.forEach(sel=>{
+    const selects = box.querySelectorAll('select.gap-select');
+    selects.forEach((sel, index)=>{
       sel.classList.remove('correct','wrong');
-      if(sel.value === sel.dataset.answer){
-        sel.classList.add('correct');
-        correct++;
-      } else if(sel.value !== ""){
-        sel.classList.add('wrong');
+      const isCorrect = sel.value === sel.dataset.answer;
+      if(isCorrect){ sel.classList.add('correct'); correct++; }
+      else { sel.classList.add('wrong'); }
+      if (window.logStudentResult) {
+        window.logStudentResult({
+          name: VIEWER_NAME,
+          kind: boxId === 'storyBox1' ? 'Vocabulary gap-fill — expressions and idioms' : 'Vocabulary gap-fill — ancient Greek history',
+          phrase: 'Gap ' + (index + 1),
+          chosen: sel.value || 'No answer',
+          answer: sel.dataset.answer,
+          correct: isCorrect,
+          page: location.pathname
+        });
       }
     });
     const scoreEl = document.getElementById(scoreId);
