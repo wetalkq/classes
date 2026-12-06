@@ -1,395 +1,96 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OCD — Vocabulary</title>
-<style>
-:root{
-  --bg: #e4e6ea;
-  --bg-elev: #eef0f3;
-  --bg-elev2: #f8f9fb;
-  --slate: #3a5578;
-  --slate-soft: #6889b0;
-  --ink: #232b36;
-  --ink-dim: #566072;
-  --teal: #2f8a82;
-  --teal-deep: #216b64;
-  --indigo: #4c5fa0;
-  --indigo-deep: #384580;
-  --charcoal: #4e6886;
-  --charcoal-deep: #3a4f68;
-  --box-bg: #4572a8;
-  --box-bg2: #5a87bc;
-  --correct: #4f6e38;
-  --wrong: #8c3a32;
-  --hair: rgba(46,61,82,0.28);
-  --shadow: 0 8px 22px rgba(35,43,54,0.18), 0 2px 6px rgba(35,43,54,0.12);
-  --radius: 10px;
-}
-*{box-sizing:border-box;}
-html,body{margin:0;padding:0;}
-body{
-  background: radial-gradient(ellipse at top, #f0f1f4 0%, var(--bg) 55%, #d4d8de 100%);
-  color:var(--ink);
-  font-family:'TNR','Times New Roman',serif;
-  font-size:19px;
-  line-height:1.65;
-  min-height:100vh;
-}
-.wrap{max-width:900px; margin:0 auto; padding:48px 26px 100px;}
-
-header{
-  position:relative;
-  background:linear-gradient(180deg, var(--bg-elev) 0%, var(--bg-elev2) 100%);
-  border:1px solid var(--hair);
-  border-radius:var(--radius);
-  padding:36px 34px 28px;
-  box-shadow:var(--shadow);
-  margin-bottom:34px;
-  text-align:center;
-}
-header::before{
-  content:"🧠";
-  display:block;
-  font-size:26px;
-  margin-bottom:10px;
-}
-header h1{
-  font-weight:700;
-  font-size:38px;
-  margin:0 0 12px;
-  color:var(--slate);
-  letter-spacing:.5px;
-}
-header .subtitle{
-  font-style:italic;
-  color:var(--ink-dim);
-  font-size:19px;
-  margin:0 auto 18px;
-  max-width:680px;
-}
-.divider{
-  width:140px; height:1px;
-  background:linear-gradient(90deg, transparent, var(--slate), transparent);
-  margin:0 auto 18px;
-}
-.badge-row{display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
-.badge{
-  font-size:15.5px;
-  padding:6px 18px;
-  border-radius:999px;
-  border:1px solid var(--hair);
-  background:rgba(46,61,82,0.08);
-  color:var(--slate);
-  letter-spacing:.3px;
-}
-
-section{margin-bottom:46px;}
-.section-title{
-  font-weight:700;
-  font-size:29px;
-  color:var(--slate);
-  margin:0 0 6px;
-  display:flex; align-items:center; gap:10px;
-}
-.section-sub{
-  font-style:italic;
-  color:var(--ink-dim);
-  font-size:17px;
-  margin:0 0 20px;
-}
-
-.note{
-  background:var(--bg-elev);
-  border:1px solid var(--hair);
-  border-left:3px solid var(--slate);
-  border-radius:4px;
-  padding:18px 22px;
-  font-style:italic;
-  font-size:18px;
-  color:var(--ink-dim);
-  margin-bottom:28px;
-  max-width:720px;
-}
-
-/* flashcards */
-.cards-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill, minmax(230px,1fr));
-  gap:18px;
-}
-.flip-card{ perspective:1300px; height:190px; cursor:pointer; }
-.flip-inner{
-  position:relative; width:100%; height:100%;
-  transition:transform .5s cubic-bezier(.4,.2,.2,1);
-  transform-style:preserve-3d;
-}
-.flip-card.flipped .flip-inner{transform:rotateY(180deg);}
-.flip-front,.flip-back{
-  position:absolute; inset:0;
-  border-radius:var(--radius);
-  backface-visibility:hidden;
-  padding:18px;
-  display:flex; flex-direction:column; justify-content:center;
-  box-shadow:var(--shadow);
-  border:1px solid var(--hair);
-}
-.flip-front{
-  background:linear-gradient(160deg, var(--charcoal) 0%, var(--charcoal-deep) 100%);
-}
-.flip-card:nth-child(3n+2) .flip-front{
-  background:linear-gradient(160deg, var(--indigo) 0%, var(--indigo-deep) 100%);
-}
-.flip-card:nth-child(3n+3) .flip-front{
-  background:linear-gradient(160deg, var(--teal) 0%, var(--teal-deep) 100%);
-}
-.flip-back{
-  background:var(--bg-elev2);
-  transform:rotateY(180deg);
-  border:1px solid var(--slate-soft);
-}
-.flip-front .term{ font-weight:700; font-size:18px; color:#eef1f5; line-height:1.3; }
-.flip-front .ipa{ font-size:14px; color:rgba(238,241,245,0.75); margin-top:6px; font-style:italic; }
-.flip-front .listen-row{display:flex; align-items:center; gap:8px; margin-top:12px;}
-.flip-front .listen-btn{
-  border:1px solid rgba(238,241,245,0.5); background:rgba(255,255,255,0.08); color:#eef1f5;
-  border-radius:999px; padding:5px 12px; font-size:14px; cursor:pointer; font-family:inherit;
-}
-.flip-front .listen-btn:hover{ background:rgba(255,255,255,0.18); }
-.flip-front .hint{ font-size:12px; color:rgba(238,241,245,0.6); margin-top:10px; font-style:italic; }
-.flip-back .ru{ font-weight:700; font-size:17px; color:#2e3d52; margin-bottom:9px; }
-.flip-back .ex{ font-size:14.5px; color:#2c3a40; font-style:italic; line-height:1.4; }
-
-/* gap-fill text */
-.story-box{
-  background:var(--box-bg);
-  border:1px solid rgba(230,234,240,0.3);
-  border-radius:var(--radius);
-  padding:28px 30px;
-  font-size:18.5px;
-  color:#fdf9ef;
-  line-height:2;
-}
-.story-box select{
-  font-family:'TNR','Times New Roman',serif;
-  font-size:16.5px;
-  font-weight:700;
-  padding:4px 10px;
-  border-radius:4px;
-  border:1px solid #e4edf7;
-  background:#355c86;
-  color:#fff6de;
-  margin:0 2px;
-}
-.story-box select.correct{ border-color:var(--correct); background:#2f4a30; color:#d2e3b8; }
-.story-box select.wrong{ border-color:var(--wrong); background:#5a2a24; color:#f3d3cc; }
-
-.btn{
-  font-family:'TNR','Times New Roman',serif;
-  font-weight:700;
-  font-size:19px;
-  padding:12px 32px;
-  border-radius:999px;
-  border:1px solid var(--slate-soft);
-  background:var(--box-bg);
-  color:#eceef2;
-  cursor:pointer;
-  box-shadow:var(--shadow);
-  transition:all .15s;
-  letter-spacing:.5px;
-  margin-top:20px;
-}
-.btn:hover{ background:var(--box-bg2); transform:translateY(-1px); }
-
-.score-box{
-  font-style:italic;
-  font-size:18px;
-  margin-top:16px;
-  padding:11px 20px;
-  border-radius:6px;
-  display:inline-block;
-  border:1px solid rgba(230,234,240,0.3);
-  background:var(--box-bg);
-  color:#bcd3e8;
-}
-
-footer{
-  text-align:center;
-  font-style:italic;
-  color:var(--ink-dim);
-  font-size:15px;
-  margin-top:56px;
-  padding-top:18px;
-  border-top:1px solid var(--hair);
-}
-</style>
-</head>
-<body>
-<div class="wrap">
-
-  <header>
-    <h1>OCD</h1>
-    <p class="subtitle">Лексика для разговора об обсессивно-компульсивном расстройстве: навязчивые мысли, ритуалы и попытки справиться с тревогой</p>
-    <div class="divider"></div>
-    <div class="badge-row">
-      <span class="badge">Уровень B2–C1</span>
-      <span class="badge">18 слов и выражений</span>
-      <span class="badge">Новая лексика</span>
-    </div>
-  </header>
-
-  <div class="note">
-    Сначала переверни карточки: нажми 🔊, чтобы послушать произношение, посмотри транскрипцию, переверни карточку — увидишь перевод и пример. Затем прочитай короткий текст про Марию и вставь эти слова в пропуски.
-  </div>
-
-  <section>
-    <h2 class="section-title">Словарь урока</h2>
-    <p class="section-sub">нажми 🔊, чтобы послушать слово, нажми на карточку, чтобы перевернуть</p>
-    <div class="cards-grid" id="cardsGrid"></div>
-  </section>
-
-  <section>
-    <h2 class="section-title">Задание — вставь слова в текст</h2>
-    <p class="section-sub">выбери подходящее слово или выражение из списка для каждого пропуска</p>
-    <div class="story-box" id="storyBox"></div>
-    <button class="btn" id="checkGaps">Проверить</button>
-    <div class="score-box" id="gapScore" style="display:none;"></div>
-  </section>
-
-  <footer>We Talk · B2–C1 · новая лексика по теме OCD</footer>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>OCD — Vocabulary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+:root{--wine:#722b3c;--deep:#4b1826;--rose:#e7c9cc;--pale:#f7eeee;--paper:#fbf6ef;--ivory:#fffdf9;--ink:#39262a;--muted:#71595d;--line:#d7b8b9;--sans:'Poppins',Arial,sans-serif;--serif:'Times New Roman',serif}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{min-height:100vh;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 9px),linear-gradient(145deg,#4b1826,#783a47 65%,#4b1826);color:var(--ink);font:19px/1.65 var(--serif)}
+.wrap{max-width:1000px;margin:auto;padding:30px 22px 65px;background:#f0e2dd;box-shadow:0 12px 50px #30101955}
+header{position:relative;text-align:center;padding:35px 20px 29px;background:var(--ivory);border:1px solid var(--line);border-top:8px solid var(--wine);margin:0 0 20px;box-shadow:0 5px 16px #4b182614}
+header::after{content:"";position:absolute;inset:8px 8px;pointer-events:none;border:1px solid #d7b8b977}
+.eyebrow{font:500 11px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--wine);margin-bottom:13px}
+h1{font:600 clamp(32px,6vw,58px)/1.08 var(--sans);letter-spacing:-.04em;color:var(--deep);margin:0 0 8px}
+.subtitle{font:italic 18px/1.5 var(--serif);max-width:630px;margin:0 auto 15px;color:var(--muted)}
+.divider{width:85px;height:1px;background:var(--wine);margin:15px auto}
+.badge-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.badge{border:1px solid var(--line);padding:6px 12px;background:var(--pale);color:var(--deep);font:500 11px/1.4 var(--sans)}
+.student-panel{margin:0 0 16px;padding:18px 20px;background:var(--ivory);border:1px solid var(--line);border-left:4px solid var(--wine)}
+.student-panel label{display:block;color:var(--deep);margin:0 0 8px;font:600 12px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.student-row{display:flex;gap:9px;align-items:center}.student-row input{flex:1;min-width:0;min-height:46px;padding:10px 12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:16px var(--serif)}
+.student-row button,.btn{min-height:44px;padding:10px 17px;border:1px solid var(--wine);background:var(--pale);color:var(--deep);font:600 12px/1.35 var(--sans);letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+.student-row button:hover,.btn:hover{background:#ecd6d7}
+.student-reminder{margin:10px 0 0;color:var(--muted);font:italic 14px/1.5 var(--serif)}.student-status{min-height:17px;margin-top:8px;color:var(--wine);font:12px var(--sans)}
+.note{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--wine);padding:15px 18px;margin:0 0 20px;color:var(--muted);font:italic 17px/1.5 var(--serif)}
+section:not(.student-panel){padding:23px clamp(13px,3vw,29px) 25px;background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--wine);margin:0 0 20px;box-shadow:0 5px 16px #4b182612}
+.section-title{font:600 clamp(23px,4vw,32px)/1.25 var(--sans);color:var(--deep);margin:0 0 6px}
+.section-sub{font:italic 16px/1.5 var(--serif);color:var(--muted);margin:0 0 18px}
+.cards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+details.flip-card{position:relative;min-width:0;height:235px;perspective:1200px;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+details.flip-card>summary{display:block;position:relative;width:100%;height:100%;cursor:pointer;list-style:none;outline-offset:3px;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .45s ease}
+details.flip-card>summary::-webkit-details-marker{display:none}details.flip-card>summary::marker{content:""}
+.flip-card[open] .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:center;overflow:hidden;border:1px solid var(--line);box-shadow:0 3px 8px #4b18261a}
+.flip-front{background:linear-gradient(180deg,var(--ivory) 0 57%,var(--rose) 57% 100%);border-top:7px solid var(--wine);border-bottom:7px solid var(--wine)}
+.flip-front .term{position:absolute;inset:0 0 43%;display:flex;align-items:center;justify-content:center;padding:10px 12px;color:var(--deep);font:600 clamp(15px,2vw,21px)/1.3 var(--sans);overflow-wrap:anywhere}
+.flip-front .ipa{position:absolute;inset:57% 0 0;display:flex;align-items:center;justify-content:center;padding:8px 12px;color:var(--deep);font:italic 17px/1.35 var(--serif);overflow-wrap:anywhere}
+.flip-back{background:var(--ivory);border:1px solid var(--line);border-top:7px solid var(--wine);border-bottom:7px solid var(--wine);transform:rotateY(180deg);padding:14px 12px;display:flex;flex-direction:column;justify-content:center;overflow:auto}
+.flip-back .ru{color:var(--deep);font:600 18px/1.3 var(--serif);margin-bottom:10px}
+.flip-back .ex{color:var(--ink);font:italic 16px/1.4 var(--serif)}
+.flip-card:not([open]) .flip-back{visibility:hidden}.flip-card[open] .flip-front{visibility:hidden}.flip-card[open] .flip-back{visibility:visible}
+.story-box{background:var(--ivory);border:1px solid var(--line);border-left:4px solid var(--wine);padding:22px clamp(14px,3vw,26px);font:19px/2.1 var(--serif);margin-bottom:13px;overflow-wrap:break-word}
+.story-box select{max-width:100%;font:600 16px/1.4 var(--serif);padding:6px 8px;border:1px solid var(--wine);background:var(--pale);color:var(--deep);margin:3px 2px;vertical-align:baseline}
+.story-box select.correct{border-color:#376c47;background:#e6f1e8;color:#234d31}.story-box select.wrong{border-color:#9c4a43;background:#f8e9e5;color:#79332d}
+.btn{margin:0 0 17px}.score-box{padding:9px 14px;background:var(--pale);border:1px solid var(--line);color:var(--deep);font:italic 17px var(--serif);margin:0 0 16px}
+.sources{font:italic 14px/1.5 var(--serif);color:var(--muted);margin:0}.sources a{color:var(--wine)}
+footer{color:var(--muted);text-align:center;font:italic 15px/1.5 var(--serif);padding:16px;border-top:1px solid var(--line)}
+@media(max-width:700px){.cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}details.flip-card{height:265px}.flip-front .term{font-size:16px}.flip-front .ipa{font-size:15px}.flip-back .ru{font-size:16px}.flip-back .ex{font-size:15px}.wrap{padding:18px 12px 45px}}
+@media(max-width:420px){.cards-grid{grid-template-columns:1fr}details.flip-card{height:210px}.flip-front .term{font-size:19px}.flip-front .ipa{font-size:16px}.student-row{flex-direction:column;align-items:stretch}.student-row button{width:100%}}
+@media(prefers-reduced-motion:reduce){.flip-inner{transition:none}}
+</style></head>
+<body><main class="wrap"><header><div class="eyebrow">We Talk · Vocabulary notebook</div><h1 lang="en">OCD</h1><p class="subtitle">Обсессивно-компульсивное расстройство: навязчивые мысли, компульсии и способы справляться с тревогой</p><div class="divider"></div><div class="badge-row"><span class="badge">B2–C1</span><span class="badge">18 слов и выражений</span><span class="badge">British English</span></div></header>
+<section aria-label="Student name" class="student-panel">
+<label for="studentName">Your name</label>
+<div class="student-row">
+<input autocomplete="given-name" id="studentName" maxlength="100" placeholder="Enter your first name" type="text"/>
+<button id="saveStudentName" type="button">Save name</button>
 </div>
-
-<script>
-const vocab = [
-  {term:"debilitating", key:"debilitating", ipa:"/dɪˈbɪlɪteɪtɪŋ/", ru:"ослабляющий, изнуряющий", ex:"Chronic anxiety can have a debilitating effect on everyday life."},
-  {term:"meticulous", key:"meticulous", ipa:"/məˈtɪkjələs/", ru:"дотошный, скрупулёзный", ex:"He was meticulous about checking every detail twice."},
-  {term:"time-consuming", key:"time-consuming", ipa:"/ˈtaɪm kənˌsjuːmɪŋ/", ru:"отнимающий много времени", ex:"Her morning routine became so time-consuming that she was always late."},
-  {term:"contamination", key:"contamination", ipa:"/kənˌtæmɪˈneɪʃn/", ru:"загрязнение", ex:"He was terrified of contamination every time he touched a door handle."},
-  {term:"to interfere", key:"interfere", ipa:"/ˌɪntəˈfɪə(r)/", ru:"мешать, вмешиваться", ex:"These worries interfere with his ability to focus at work."},
-  {term:"fastidious", key:"fastidious", ipa:"/fæˈstɪdiəs/", ru:"придирчивый, разборчивый", ex:"She was so fastidious that even a crooked picture frame upset her."},
-  {term:"to sap someone's strength", key:"sap her strength", ipa:"/sæp/", ru:"истощать силы", ex:"Constant worrying can really sap your strength over time."},
-  {term:"a reprieve", key:"reprieve", ipa:"/rɪˈpriːv/", ru:"временная передышка, облегчение", ex:"A few quiet minutes gave her a brief reprieve from her anxious thoughts."},
-  {term:"to envision", key:"envision", ipa:"/ɪnˈvɪʒn/", ru:"представлять, живо воображать", ex:"He tried to envision a calm, peaceful place to ease his mind."},
-  {term:"to loosen up", key:"loosen up", ipa:"/ˈluːsn ʌp/", ru:"расслабиться", ex:"Rolling her shoulders helped her loosen up a little."},
-  {term:"an intrusive thought", key:"intrusive thought", ipa:"/ɪnˈtruːsɪv θɔːt/", ru:"навязчивая мысль", ex:"An intrusive thought about losing control crossed her mind."},
-  {term:"obsessive", key:"obsessive", ipa:"/əbˈsesɪv/", ru:"одержимый, навязчивый", ex:"He couldn't shake the obsessive dialogue running through his head."},
-  {term:"to impair", key:"impair", ipa:"/ɪmˈpeə(r)/", ru:"нарушать, ухудшать (функции)", ex:"Severe anxiety can impair a person's ability to concentrate."},
-  {term:"to accomplish", key:"accomplish", ipa:"/əˈkʌmplɪʃ/", ru:"выполнять, достигать", ex:"It took him hours to accomplish even the simplest task."},
-  {term:"to ruin", key:"ruin", ipa:"/ˈruːɪn/", ru:"разрушать, портить", ex:"Left untreated, these patterns can ruin a person's daily life."},
-  {term:"to cope with", key:"cope with", ipa:"/kəʊp wɪð/", ru:"справляться с", ex:"Learning healthy ways to cope with stress takes practice."},
-  {term:"exposure therapy", key:"exposure therapy", ipa:"/ɪkˈspəʊʒə ˈθerəpi/", ru:"терапия с экспозицией", ex:"Exposure therapy is one of the most effective treatments for OCD."},
-  {term:"to savor", key:"savor", ipa:"/ˈseɪvə(r)/", ru:"наслаждаться, смаковать", ex:"Try to savor small, calming moments throughout your day."}
-];
-
-function speak(text){
-  if(!('speechSynthesis' in window)) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'en-US';
-  u.rate = 0.9;
-  window.speechSynthesis.speak(u);
-}
-
-const cardsGrid = document.getElementById('cardsGrid');
-vocab.forEach(v=>{
-  const card = document.createElement('div');
-  card.className='flip-card';
-  card.innerHTML = `
-    <div class="flip-inner">
-      <div class="flip-front">
-        <div class="term">${v.term}</div>
-        <div class="ipa">${v.ipa}</div>
-        <div class="listen-row"><button type="button" class="listen-btn">🔊 слушать</button></div>
-        <div class="hint">нажми карточку, чтобы перевернуть</div>
-      </div>
-      <div class="flip-back">
-        <div class="ru">${v.ru}</div>
-        <div class="ex">${v.ex}</div>
-      </div>
-    </div>`;
-  card.querySelector('.listen-btn').addEventListener('click', (e)=>{
-    e.stopPropagation();
-    speak(v.term.replace(/^(a|an|to)\s+/i,''));
-  });
-  card.addEventListener('click', ()=> card.classList.toggle('flipped'));
-  cardsGrid.appendChild(card);
+<p class="student-reminder">Please use exactly the same name every time you complete a We Talk assignment. Your results will be saved under this name.</p>
+<div aria-live="polite" class="student-status" id="studentStatus"></div>
+</section>
+<div class="note">На лицевой стороне карточки — английское слово и британская транскрипция. Нажми, чтобы увидеть перевод и пример. Нажми ещё раз, чтобы вернуться к слову. Затем выполни задание.</div>
+<section><h2 class="section-title">Словарь урока</h2><p class="section-sub">Нажми на любую сторону карточки, чтобы перевернуть её.</p><div class="cards-grid" id="cardsGrid"><details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">debilitating</span><span class="ipa" lang="en">/dɪˈbɪlɪteɪtɪŋ/</span></span><span class="flip-back"><span class="ru" lang="ru">изнуряющий; серьёзно ограничивающий повседневную деятельность</span><span class="ex" lang="en">For some people, OCD symptoms can be debilitating.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">meticulous</span><span class="ipa" lang="en">/məˈtɪkjələs/</span></span><span class="flip-back"><span class="ru" lang="ru">скрупулёзный; предельно тщательный</span><span class="ex" lang="en">She kept meticulous records of her research.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">time-consuming</span><span class="ipa" lang="en">/ˈtaɪm kənˌsjuːmɪŋ/</span></span><span class="flip-back"><span class="ru" lang="ru">отнимающий много времени</span><span class="ex" lang="en">Repeated checking can become extremely time-consuming.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">contamination</span><span class="ipa" lang="en">/kənˌtæmɪˈneɪʃən/</span></span><span class="flip-back"><span class="ru" lang="ru">загрязнение; заражение (например, микробами)</span><span class="ex" lang="en">Some people with OCD experience intense fears of contamination.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">to interfere</span><span class="ipa" lang="en">/tu ˌɪntəˈfɪə/</span></span><span class="flip-back"><span class="ru" lang="ru">мешать; препятствовать; вмешиваться</span><span class="ex" lang="en">Compulsions can interfere with everyday activities.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">fastidious</span><span class="ipa" lang="en">/fæˈstɪdiəs/</span></span><span class="flip-back"><span class="ru" lang="ru">чрезмерно требовательный к деталям, чистоте или качеству; привередливый</span><span class="ex" lang="en">He is fastidious about table manners.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">to sap someone's strength</span><span class="ipa" lang="en">/tə sæp ˌsʌmwʌnz streŋθ/</span></span><span class="flip-back"><span class="ru" lang="ru">истощать чьи-либо силы; лишать кого-либо сил</span><span class="ex" lang="en">Constant worrying can sap your strength.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">a reprieve</span><span class="ipa" lang="en">/ə rɪˈpriːv/</span></span><span class="flip-back"><span class="ru" lang="ru">временная передышка; кратковременное облегчение</span><span class="ex" lang="en">Checking gave her a brief reprieve from anxiety.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">to envision</span><span class="ipa" lang="en">/tu ɪnˈvɪʒən/</span></span><span class="flip-back"><span class="ru" lang="ru">мысленно представлять; воображать</span><span class="ex" lang="en">She began to envision a future with fewer restrictions.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">to loosen up</span><span class="ipa" lang="en">/tə ˌluːsən ˈʌp/</span></span><span class="flip-back"><span class="ru" lang="ru">расслабиться; стать менее напряжённым или скованным</span><span class="ex" lang="en">He found it easier to loosen up around close friends.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">an intrusive thought</span><span class="ipa" lang="en">/ən ɪnˌtruːsɪv ˈθɔːt/</span></span><span class="flip-back"><span class="ru" lang="ru">нежелательная, навязчиво возникающая мысль</span><span class="ex" lang="en">An intrusive thought does not necessarily reflect someone's intentions.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">obsessive</span><span class="ipa" lang="en">/əbˈsesɪv/</span></span><span class="flip-back"><span class="ru" lang="ru">навязчивый; одержимый (о человеке)</span><span class="ex" lang="en">Obsessive fears can cause considerable distress.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">to impair</span><span class="ipa" lang="en">/tu ɪmˈpeə/</span></span><span class="flip-back"><span class="ru" lang="ru">нарушать; ухудшать (способность или функцию)</span><span class="ex" lang="en">Severe anxiety can impair a person's ability to concentrate.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">to accomplish</span><span class="ipa" lang="en">/tu əˈkʌmplɪʃ/</span></span><span class="flip-back"><span class="ru" lang="ru">выполнять; успешно осуществлять</span><span class="ex" lang="en">She was pleased to accomplish everything she had planned.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">to ruin</span><span class="ipa" lang="en">/tə ˈruːɪn/</span></span><span class="flip-back"><span class="ru" lang="ru">разрушать; портить; губить</span><span class="ex" lang="en">He worried that the argument might ruin their friendship.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">to cope with</span><span class="ipa" lang="en">/tə kəʊp wɪð/</span></span><span class="flip-back"><span class="ru" lang="ru">справляться с; преодолевать трудности, связанные с</span><span class="ex" lang="en">Therapy can help people learn to cope with uncertainty.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">exposure therapy</span><span class="ipa" lang="en">/ɪkˈspəʊʒə ˈθerəpi/</span></span><span class="flip-back"><span class="ru" lang="ru">экспозиционная терапия</span><span class="ex" lang="en">For OCD, exposure therapy is typically combined with response prevention as part of CBT.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">to savour</span><span class="ipa" lang="en">/tə ˈseɪvə/</span></span><span class="flip-back"><span class="ru" lang="ru">наслаждаться; смаковать; с удовольствием проживать момент</span><span class="ex" lang="en">She took a moment to savour the sunshine.</span></span></summary></details></div></section>
+<section><h2 class="section-title">Задание — вставь слова в текст</h2><p class="section-sub">Выбери подходящее слово или выражение для каждого пропуска. История Марии — вымышленный учебный пример.</p><div class="story-box" id="storyBox" lang="en">OCD is not the same as keeping <select class="gap-select" aria-label="Gap 1" data-answer="meticulous"><option value="">— выбери —</option><option value="accomplish">accomplish</option><option value="contamination">contamination</option><option value="cope with">cope with</option><option value="debilitating">debilitating</option><option value="envision">envision</option><option value="exposure therapy">exposure therapy</option><option value="fastidious">fastidious</option><option value="impair">impair</option><option value="interfere">interfere</option><option value="intrusive thought">intrusive thought</option><option value="loosen up">loosen up</option><option value="meticulous">meticulous</option><option value="obsessive">obsessive</option><option value="reprieve">reprieve</option><option value="ruin">ruin</option><option value="sap her strength">sap her strength</option><option value="savour">savour</option><option value="time-consuming">time-consuming</option></select> records or being <select class="gap-select" aria-label="Gap 2" data-answer="fastidious"><option value="">— выбери —</option><option value="accomplish">accomplish</option><option value="contamination">contamination</option><option value="cope with">cope with</option><option value="debilitating">debilitating</option><option value="envision">envision</option><option value="exposure therapy">exposure therapy</option><option value="fastidious">fastidious</option><option value="impair">impair</option><option value="interfere">interfere</option><option value="intrusive thought">intrusive thought</option><option value="loosen up">loosen up</option><option value="meticulous">meticulous</option><option value="obsessive">obsessive</option><option value="reprieve">reprieve</option><option value="ruin">ruin</option><option value="sap her strength">sap her strength</option><option value="savour">savour</option><option value="time-consuming">time-consuming</option></select> about table manners. For Maria, an <select class="gap-select" aria-label="Gap 3" data-answer="intrusive thought"><option value="">— выбери —</option><option value="accomplish">accomplish</option><option value="contamination">contamination</option><option value="cope with">cope with</option><option value="debilitating">debilitating</option><option value="envision">envision</option><option value="exposure therapy">exposure therapy</option><option value="fastidious">fastidious</option><option value="impair">impair</option><option value="interfere">interfere</option><option value="intrusive thought">intrusive thought</option><option value="loosen up">loosen up</option><option value="meticulous">meticulous</option><option value="obsessive">obsessive</option><option value="reprieve">reprieve</option><option value="ruin">ruin</option><option value="sap her strength">sap her strength</option><option value="savour">savour</option><option value="time-consuming">time-consuming</option></select> about <select class="gap-select" aria-label="Gap 4" data-answer="contamination"><option value="">— выбери —</option><option value="accomplish">accomplish</option><option value="contamination">contamination</option><option value="cope with">cope with</option><option value="debilitating">debilitating</option><option value="envision">envision</option><option value="exposure therapy">exposure therapy</option><option value="fastidious">fastidious</option><option value="impair">impair</option><option value="interfere">interfere</option><option value="intrusive thought">intrusive thought</option><option value="loosen up">loosen up</option><option value="meticulous">meticulous</option><option value="obsessive">obsessive</option><option value="reprieve">reprieve</option><option value="ruin">ruin</option><option value="sap her strength">sap her strength</option><option value="savour">savour</option><option value="time-consuming">time-consuming</option></select> may trigger <select class="gap-select" aria-label="Gap 5" data-answer="obsessive"><option value="">— выбери —</option><option value="accomplish">accomplish</option><option value="contamination">contamination</option><option value="cope with">cope with</option><option value="debilitating">debilitating</option><option value="envision">envision</option><option value="exposure therapy">exposure therapy</option><option value="fastidious">fastidious</option><option value="impair">impair</option><option value="interfere">interfere</option><option value="intrusive thought">intrusive thought</option><option value="loosen up">loosen up</option><option value="meticulous">meticulous</option><option value="obsessive">obsessive</option><option value="reprieve">reprieve</option><option value="ruin">ruin</option><option value="sap her strength">sap her strength</option><option value="savour">savour</option><option value="time-consuming">time-consuming</option></select> fears and <select class="gap-select" aria-label="Gap 6" data-answer="time-consuming"><option value="">— выбери —</option><option value="accomplish">accomplish</option><option value="contamination">contamination</option><option value="cope with">cope with</option><option value="debilitating">debilitating</option><option value="envision">envision</option><option value="exposure therapy">exposure therapy</option><option value="fastidious">fastidious</option><option value="impair">impair</option><option value="interfere">interfere</option><option value="intrusive thought">intrusive thought</option><option value="loosen up">loosen up</option><option value="meticulous">meticulous</option><option value="obsessive">obsessive</option><option value="reprieve">reprieve</option><option value="ruin">ruin</option><option value="sap her strength">sap her strength</option><option value="savour">savour</option><option value="time-consuming">time-consuming</option></select> compulsions. Checking offers a temporary <select class="gap-select" aria-label="Gap 7" data-answer="reprieve"><option value="">— выбери —</option><option value="accomplish">accomplish</option><option value="contamination">contamination</option><option value="cope with">cope with</option><option value="debilitating">debilitating</option><option value="envision">envision</option><option value="exposure therapy">exposure therapy</option><option value="fastidious">fastidious</option><option value="impair">impair</option><option value="interfere">interfere</option><option value="intrusive thought">intrusive thought</option><option value="loosen up">loosen up</option><option value="meticulous">meticulous</option><option value="obsessive">obsessive</option><option value="reprieve">reprieve</option><option value="ruin">ruin</option><option value="sap her strength">sap her strength</option><option value="savour">savour</option><option value="time-consuming">time-consuming</option></select>, but rituals can <select class="gap-select" aria-label="Gap 8" data-answer="interfere"><option value="">— выбери —</option><option value="accomplish">accomplish</option><option value="contamination">contamination</option><option value="cope with">cope with</option><option value="debilitating">debilitating</option><option value="envision">envision</option><option value="exposure therapy">exposure therapy</option><option value="fastidious">fastidious</option><option value="impair">impair</option><option value="interfere">interfere</option><option value="intrusive thought">intrusive thought</option><option value="loosen up">loosen up</option><option value="meticulous">meticulous</option><option value="obsessive">obsessive</option><option value="reprieve">reprieve</option><option value="ruin">ruin</option><option value="sap her strength">sap her strength</option><option value="savour">savour</option><option value="time-consuming">time-consuming</option></select> with everyday life, <select class="gap-select" aria-label="Gap 9" data-answer="impair"><option value="">— выбери —</option><option value="accomplish">accomplish</option><option value="contamination">contamination</option><option value="cope with">cope with</option><option value="debilitating">debilitating</option><option value="envision">envision</option><option value="exposure therapy">exposure therapy</option><option value="fastidious">fastidious</option><option value="impair">impair</option><option value="interfere">interfere</option><option value="intrusive thought">intrusive thought</option><option value="loosen up">loosen up</option><option value="meticulous">meticulous</option><option value="obsessive">obsessive</option><option value="reprieve">reprieve</option><option value="ruin">ruin</option><option value="sap her strength">sap her strength</option><option value="savour">savour</option><option value="time-consuming">time-consuming</option></select> concentration and <select class="gap-select" aria-label="Gap 10" data-answer="sap her strength"><option value="">— выбери —</option><option value="accomplish">accomplish</option><option value="contamination">contamination</option><option value="cope with">cope with</option><option value="debilitating">debilitating</option><option value="envision">envision</option><option value="exposure therapy">exposure therapy</option><option value="fastidious">fastidious</option><option value="impair">impair</option><option value="interfere">interfere</option><option value="intrusive thought">intrusive thought</option><option value="loosen up">loosen up</option><option value="meticulous">meticulous</option><option value="obsessive">obsessive</option><option value="reprieve">reprieve</option><option value="ruin">ruin</option><option value="sap her strength">sap her strength</option><option value="savour">savour</option><option value="time-consuming">time-consuming</option></select>. Her symptoms can be <select class="gap-select" aria-label="Gap 11" data-answer="debilitating"><option value="">— выбери —</option><option value="accomplish">accomplish</option><option value="contamination">contamination</option><option value="cope with">cope with</option><option value="debilitating">debilitating</option><option value="envision">envision</option><option value="exposure therapy">exposure therapy</option><option value="fastidious">fastidious</option><option value="impair">impair</option><option value="interfere">interfere</option><option value="intrusive thought">intrusive thought</option><option value="loosen up">loosen up</option><option value="meticulous">meticulous</option><option value="obsessive">obsessive</option><option value="reprieve">reprieve</option><option value="ruin">ruin</option><option value="sap her strength">sap her strength</option><option value="savour">savour</option><option value="time-consuming">time-consuming</option></select>, making it difficult to <select class="gap-select" aria-label="Gap 12" data-answer="accomplish"><option value="">— выбери —</option><option value="accomplish">accomplish</option><option value="contamination">contamination</option><option value="cope with">cope with</option><option value="debilitating">debilitating</option><option value="envision">envision</option><option value="exposure therapy">exposure therapy</option><option value="fastidious">fastidious</option><option value="impair">impair</option><option value="interfere">interfere</option><option value="intrusive thought">intrusive thought</option><option value="loosen up">loosen up</option><option value="meticulous">meticulous</option><option value="obsessive">obsessive</option><option value="reprieve">reprieve</option><option value="ruin">ruin</option><option value="sap her strength">sap her strength</option><option value="savour">savour</option><option value="time-consuming">time-consuming</option></select> ordinary tasks. She worries they could <select class="gap-select" aria-label="Gap 13" data-answer="ruin"><option value="">— выбери —</option><option value="accomplish">accomplish</option><option value="contamination">contamination</option><option value="cope with">cope with</option><option value="debilitating">debilitating</option><option value="envision">envision</option><option value="exposure therapy">exposure therapy</option><option value="fastidious">fastidious</option><option value="impair">impair</option><option value="interfere">interfere</option><option value="intrusive thought">intrusive thought</option><option value="loosen up">loosen up</option><option value="meticulous">meticulous</option><option value="obsessive">obsessive</option><option value="reprieve">reprieve</option><option value="ruin">ruin</option><option value="sap her strength">sap her strength</option><option value="savour">savour</option><option value="time-consuming">time-consuming</option></select> her relationships. A therapist helps her <select class="gap-select" aria-label="Gap 14" data-answer="cope with"><option value="">— выбери —</option><option value="accomplish">accomplish</option><option value="contamination">contamination</option><option value="cope with">cope with</option><option value="debilitating">debilitating</option><option value="envision">envision</option><option value="exposure therapy">exposure therapy</option><option value="fastidious">fastidious</option><option value="impair">impair</option><option value="interfere">interfere</option><option value="intrusive thought">intrusive thought</option><option value="loosen up">loosen up</option><option value="meticulous">meticulous</option><option value="obsessive">obsessive</option><option value="reprieve">reprieve</option><option value="ruin">ruin</option><option value="sap her strength">sap her strength</option><option value="savour">savour</option><option value="time-consuming">time-consuming</option></select> uncertainty through <select class="gap-select" aria-label="Gap 15" data-answer="exposure therapy"><option value="">— выбери —</option><option value="accomplish">accomplish</option><option value="contamination">contamination</option><option value="cope with">cope with</option><option value="debilitating">debilitating</option><option value="envision">envision</option><option value="exposure therapy">exposure therapy</option><option value="fastidious">fastidious</option><option value="impair">impair</option><option value="interfere">interfere</option><option value="intrusive thought">intrusive thought</option><option value="loosen up">loosen up</option><option value="meticulous">meticulous</option><option value="obsessive">obsessive</option><option value="reprieve">reprieve</option><option value="ruin">ruin</option><option value="sap her strength">sap her strength</option><option value="savour">savour</option><option value="time-consuming">time-consuming</option></select> combined with response prevention. Maria hopes to <select class="gap-select" aria-label="Gap 16" data-answer="envision"><option value="">— выбери —</option><option value="accomplish">accomplish</option><option value="contamination">contamination</option><option value="cope with">cope with</option><option value="debilitating">debilitating</option><option value="envision">envision</option><option value="exposure therapy">exposure therapy</option><option value="fastidious">fastidious</option><option value="impair">impair</option><option value="interfere">interfere</option><option value="intrusive thought">intrusive thought</option><option value="loosen up">loosen up</option><option value="meticulous">meticulous</option><option value="obsessive">obsessive</option><option value="reprieve">reprieve</option><option value="ruin">ruin</option><option value="sap her strength">sap her strength</option><option value="savour">savour</option><option value="time-consuming">time-consuming</option></select> a future in which she can <select class="gap-select" aria-label="Gap 17" data-answer="loosen up"><option value="">— выбери —</option><option value="accomplish">accomplish</option><option value="contamination">contamination</option><option value="cope with">cope with</option><option value="debilitating">debilitating</option><option value="envision">envision</option><option value="exposure therapy">exposure therapy</option><option value="fastidious">fastidious</option><option value="impair">impair</option><option value="interfere">interfere</option><option value="intrusive thought">intrusive thought</option><option value="loosen up">loosen up</option><option value="meticulous">meticulous</option><option value="obsessive">obsessive</option><option value="reprieve">reprieve</option><option value="ruin">ruin</option><option value="sap her strength">sap her strength</option><option value="savour">savour</option><option value="time-consuming">time-consuming</option></select> around friends and <select class="gap-select" aria-label="Gap 18" data-answer="savour"><option value="">— выбери —</option><option value="accomplish">accomplish</option><option value="contamination">contamination</option><option value="cope with">cope with</option><option value="debilitating">debilitating</option><option value="envision">envision</option><option value="exposure therapy">exposure therapy</option><option value="fastidious">fastidious</option><option value="impair">impair</option><option value="interfere">interfere</option><option value="intrusive thought">intrusive thought</option><option value="loosen up">loosen up</option><option value="meticulous">meticulous</option><option value="obsessive">obsessive</option><option value="reprieve">reprieve</option><option value="ruin">ruin</option><option value="sap her strength">sap her strength</option><option value="savour">savour</option><option value="time-consuming">time-consuming</option></select> everyday pleasures.</div><button class="btn" type="button" id="checkGaps">Проверить</button><div class="score-box" id="gapScore" aria-live="polite" hidden></div><p class="sources">Информация об ОКР и лечении: <a href="https://www.nhs.uk/mental-health/conditions/obsessive-compulsive-disorder-ocd/overview/" target="_blank" rel="noopener noreferrer">NHS — OCD</a>; <a href="https://www.nhs.uk/mental-health/conditions/obsessive-compulsive-disorder-ocd/treatment/" target="_blank" rel="noopener noreferrer">NHS — Treatment</a>.</p></section>
+<footer>We Talk · B2–C1 · OCD vocabulary</footer></main>
+<script src="shared/results-logger.js"></script><script>(function(){
+"use strict";
+var nameInput=document.getElementById("studentName");
+var nameStatus=document.getElementById("studentStatus");
+var saved="";
+try{saved=localStorage.getItem("wt_student_name")||"";}catch(e){}
+if(saved){nameInput.value=saved;nameStatus.textContent="Saved name: "+saved;}
+function saveName(){var name=nameInput.value.trim();if(!name){nameStatus.textContent="Please enter your name before checking your answers.";nameInput.focus();return;}saved=name;try{localStorage.setItem("wt_student_name",name);}catch(e){}nameStatus.textContent="Your name is saved for your next We Talk assignments.";}
+document.getElementById("saveStudentName").addEventListener("click",saveName);
+nameInput.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();saveName();}});
+document.getElementById("checkGaps").addEventListener("click",function(){
+if(!saved||nameInput.value.trim()!==saved){nameStatus.textContent="Please enter and save your name before checking your answers.";nameInput.focus();return;}
+var correct=0;
+var fields=document.querySelectorAll("#storyBox select.gap-select");
+fields.forEach(function(sel,index){var ok=sel.value===sel.dataset.answer;sel.classList.remove("correct","wrong");sel.classList.add(ok?"correct":"wrong");if(ok)correct++;if(typeof window.logStudentResult==="function"){window.logStudentResult({name:saved,kind:"Vocabulary gap-fill — OCD",phrase:"Gap "+(index+1),chosen:sel.value||"No answer",answer:sel.dataset.answer,correct:ok,page:location.pathname});}});
+var score=document.getElementById("gapScore");score.hidden=false;score.textContent="Результат: "+correct+" / "+fields.length;
 });
-
-const storyParts = [
-  "Maria has always been a ",
-  "GAP:meticulous",
-  " person, but over the past year, a ",
-  "GAP:debilitating",
-  " pattern has taken hold. Every morning, she feels a strange ",
-  "GAP:intrusive thought",
-  " that the stove is still on. Checking the switch becomes a ritual that is so ",
-  "GAP:time-consuming",
-  " it makes her late for work. If she skips a single check, an ",
-  "GAP:obsessive",
-  " worry about ",
-  "GAP:contamination",
-  " starts to ",
-  "GAP:interfere",
-  " with everything else she tries to do. Her fear of germs is so ",
-  "GAP:fastidious",
-  " that she washes her hands until they're raw. These thoughts ",
-  "GAP:impair",
-  " her ability to ",
-  "GAP:accomplish",
-  " even the simplest tasks, and the constant worry can ",
-  "GAP:sap her strength",
-  " completely. Left untreated, Maria is afraid these patterns could ",
-  "GAP:ruin",
-  " her relationships and her career. Learning to ",
-  "GAP:cope with",
-  " these feelings hasn't been easy, but her therapist suggested ",
-  "GAP:exposure therapy",
-  ", slowly facing her fears instead of avoiding them. On good days, she finds small moments of ",
-  "GAP:reprieve",
-  " — a walk outside, rolling her shoulders to ",
-  "GAP:loosen up",
-  ", or trying to ",
-  "GAP:envision",
-  " a calm, quiet place in her mind. She is learning, slowly, to ",
-  "GAP:savor",
-  " these little victories."
-];
-
-const options = vocab.map(v=>v.key);
-function shuffle(arr){ return [...arr].sort(()=>Math.random()-0.5); }
-const optsHtml = ['<option value="">— выбери —</option>'].concat(
-  shuffle(options).map(o=>`<option value="${o}">${o}</option>`)
-).join('');
-
-const storyBox = document.getElementById('storyBox');
-let html = '';
-storyParts.forEach(part=>{
-  if(part.startsWith('GAP:')){
-    const answer = part.slice(4);
-    html += `<select data-answer="${answer}">${optsHtml}</select>`;
-  } else {
-    html += part;
-  }
-});
-storyBox.innerHTML = html;
-
-document.getElementById('checkGaps').addEventListener('click', ()=>{
-  let correct = 0;
-  const selects = storyBox.querySelectorAll('select');
-  selects.forEach(sel=>{
-    sel.classList.remove('correct','wrong');
-    if(sel.value === sel.dataset.answer){
-      sel.classList.add('correct');
-      correct++;
-    } else if(sel.value !== ""){
-      sel.classList.add('wrong');
-    }
-  });
-  const scoreEl = document.getElementById('gapScore');
-  scoreEl.style.display='inline-block';
-  scoreEl.textContent = `Результат: ${correct} / ${selects.length}`;
-});
-</script>
-</body>
-</html>
+})();</script></body></html>
