@@ -1,410 +1,79 @@
-<!doctype html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Death of Privacy — Vocabulary Review</title>
-<style>
-:root{
-  --bg: #e4e6ea;
-  --bg-elev: #eef0f3;
-  --bg-elev2: #f8f9fb;
-  --slate: #4a3fa0;
-  --slate-soft: #9088c9;
-  --ink: #232b36;
-  --ink-dim: #566072;
-  --cream: #eceef2;
-  --teal: #8c3a52;
-  --teal-deep: #682a3e;
-  --indigo: #6b3a8c;
-  --indigo-deep: #4f2a68;
-  --charcoal: #5c5a8c;
-  --charcoal-deep: #44426a;
-  --box-bg: #6b3a52;
-  --box-bg2: #85506c;
-  --correct: #4f6e38;
-  --wrong: #8c3a32;
-  --hair: rgba(46,61,82,0.28);
-  --shadow: 0 8px 22px rgba(35,43,54,0.18), 0 2px 6px rgba(35,43,54,0.12);
-  --radius: 10px;
-}
-*{box-sizing:border-box;}
-html,body{margin:0;padding:0;}
-body{
-  background: radial-gradient(ellipse at top, #f0f1f4 0%, var(--bg) 55%, #d4d8de 100%);
-  color:var(--ink);
-  font-family:'TNR','Times New Roman',serif;
-  font-size:19px;
-  line-height:1.65;
-  min-height:100vh;
-}
-.wrap{max-width:900px; margin:0 auto; padding:48px 26px 100px;}
-
-header{
-  position:relative;
-  background:linear-gradient(180deg, var(--bg-elev) 0%, var(--bg-elev2) 100%);
-  border:1px solid var(--hair);
-  border-radius:var(--radius);
-  padding:36px 34px 28px;
-  box-shadow:var(--shadow);
-  margin-bottom:34px;
-  text-align:center;
-}
-header::before{
-  content:"🔒";
-  display:block;
-  font-size:26px;
-  margin-bottom:10px;
-}
-header h1{
-  font-weight:700;
-  font-size:36px;
-  margin:0 0 12px;
-  color:var(--slate);
-  letter-spacing:.5px;
-}
-header .subtitle{
-  font-style:italic;
-  color:var(--ink-dim);
-  font-size:19px;
-  margin:0 auto 18px;
-  max-width:700px;
-}
-.divider{
-  width:140px; height:1px;
-  background:linear-gradient(90deg, transparent, var(--slate), transparent);
-  margin:0 auto 18px;
-}
-.badge-row{display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
-.badge{
-  font-size:15.5px;
-  padding:6px 18px;
-  border-radius:999px;
-  border:1px solid var(--hair);
-  background:rgba(46,61,82,0.08);
-  color:var(--slate);
-  letter-spacing:.3px;
-}
-
-section{margin-bottom:46px;}
-.section-title{
-  font-weight:700;
-  font-size:29px;
-  color:var(--slate);
-  margin:0 0 6px;
-  display:flex; align-items:center; gap:10px;
-}
-.section-sub{
-  font-style:italic;
-  color:var(--ink-dim);
-  font-size:17px;
-  margin:0 0 20px;
-}
-
-.note{
-  background:var(--bg-elev);
-  border:1px solid var(--hair);
-  border-left:3px solid var(--slate);
-  border-radius:4px;
-  padding:18px 22px;
-  font-style:italic;
-  font-size:18px;
-  color:var(--ink-dim);
-  margin-bottom:28px;
-  max-width:720px;
-}
-
-/* flashcards */
-.cards-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill, minmax(230px,1fr));
-  gap:18px;
-}
-.flip-card{ perspective:1300px; height:170px; cursor:pointer; }
-.flip-inner{
-  position:relative; width:100%; height:100%;
-  transition:transform .5s cubic-bezier(.4,.2,.2,1);
-  transform-style:preserve-3d;
-}
-.flip-card.flipped .flip-inner{transform:rotateY(180deg);}
-.flip-front,.flip-back{
-  position:absolute; inset:0;
-  border-radius:var(--radius);
-  backface-visibility:hidden;
-  padding:18px;
-  display:flex; flex-direction:column; justify-content:center;
-  box-shadow:var(--shadow);
-  border:1px solid var(--hair);
-}
-.flip-front{
-  background:linear-gradient(160deg, var(--charcoal) 0%, var(--charcoal-deep) 100%);
-}
-.flip-card:nth-child(3n+2) .flip-front{
-  background:linear-gradient(160deg, var(--indigo) 0%, var(--indigo-deep) 100%);
-}
-.flip-card:nth-child(3n+3) .flip-front{
-  background:linear-gradient(160deg, var(--teal) 0%, var(--teal-deep) 100%);
-}
-.flip-back{
-  background:var(--bg-elev2);
-  transform:rotateY(180deg);
-  border:1px solid var(--slate-soft);
-}
-.flip-front .term{ font-weight:700; font-size:19px; color:#f4f1fb; line-height:1.3; }
-.flip-front .hint{ font-size:13px; color:rgba(244,241,251,0.65); margin-top:12px; font-style:italic; }
-.flip-back .ru{ font-weight:700; font-size:17px; color:#2e3d52; margin-bottom:9px; }
-.flip-back .ex{ font-size:14.5px; color:#2c3a40; font-style:italic; line-height:1.4; }
-
-/* matching */
-.match-wrap{ display:grid; grid-template-columns:1fr 1fr; gap:34px; }
-@media (max-width:640px){ .match-wrap{grid-template-columns:1fr;} }
-.match-col h4{ font-style:italic; font-size:17px; color:var(--ink-dim); margin:0 0 12px; font-weight:400;}
-.match-item{
-  background:var(--box-bg);
-  border:1px solid rgba(230,234,240,0.3);
-  border-radius:6px;
-  padding:13px 18px;
-  margin-bottom:11px;
-  cursor:pointer;
-  font-size:17px;
-  color:#fbf2f5;
-  transition:all .15s;
-  user-select:none;
-}
-.match-item:hover{ border-color:var(--slate-soft); background:var(--box-bg2); }
-.match-item.selected{ background:#4f2a68; border-color:#cfc5ea; font-weight:700; }
-.match-item.correct{ background:#2f4a30; border-color:var(--correct); color:#d2e3b8; }
-.match-item.wrong{ background:#5a2a24; border-color:var(--wrong); color:#f3d3cc; animation:shake .3s; }
-@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-4px);}75%{transform:translateX(4px);}}
-
-/* gap fill */
-.gap-item{
-  background:var(--box-bg);
-  border:1px solid rgba(230,234,240,0.3);
-  border-radius:6px;
-  padding:17px 20px;
-  margin-bottom:13px;
-  font-size:18px;
-  color:#fbf2f5;
-  line-height:1.6;
-}
-.gap-item .num{ color:#e3c7d4; font-style:italic; margin-right:4px; }
-.gap-item select{
-  font-family:'TNR','Times New Roman',serif;
-  font-size:17px;
-  font-weight:700;
-  padding:5px 12px;
-  border-radius:4px;
-  border:1px solid #f2e4ea;
-  background:#85506c;
-  color:#fff6ef;
-}
-.gap-item.correct{ border-color:var(--correct); background:#2f4a30; }
-.gap-item.correct select{ border-color:var(--correct); color:#d2e3b8; }
-.gap-item.wrong{ border-color:var(--wrong); background:#5a2a24; }
-.gap-item.wrong select{ border-color:var(--wrong); color:#f3d3cc; }
-
-.btn{
-  font-family:'TNR','Times New Roman',serif;
-  font-weight:700;
-  font-size:19px;
-  padding:12px 32px;
-  border-radius:999px;
-  border:1px solid var(--slate-soft);
-  background:var(--box-bg);
-  color:#eceef2;
-  cursor:pointer;
-  box-shadow:var(--shadow);
-  transition:all .15s;
-  letter-spacing:.5px;
-}
-.btn:hover{ background:var(--box-bg2); transform:translateY(-1px); }
-
-.score-box{
-  font-style:italic;
-  font-size:18px;
-  margin-top:16px;
-  padding:11px 20px;
-  border-radius:6px;
-  display:inline-block;
-  border:1px solid rgba(230,234,240,0.3);
-  background:var(--box-bg);
-  color:#e3c7d4;
-}
-
-footer{
-  text-align:center;
-  font-style:italic;
-  color:var(--ink-dim);
-  font-size:15px;
-  margin-top:56px;
-  padding-top:18px;
-  border-top:1px solid var(--hair);
-}
-</style>
-</head>
-<body>
-<div class="wrap">
-
-  <header>
-    <h1>The Death of Privacy</h1>
-    <p class="subtitle">Повторение лексики после урока о цифровой приватности: сколько личных данных мы отдаём ради удобства и к чему это приводит</p>
-    <div class="divider"></div>
-    <div class="badge-row">
-      <span class="badge">Уровень B2–C1</span>
-      <span class="badge">6 слов и выражений</span>
-      <span class="badge">Повторение</span>
-    </div>
-  </header>
-
-  <div class="note">
-    Это не новый материал, а повторение слов из прошлого урока. Сначала переверни карточки, чтобы вспомнить перевод и пример. Затем пройди два упражнения — на сопоставление и fill-the-gap. Результат считается сразу, заходить никуда не нужно.
-  </div>
-
-  <section>
-    <h2 class="section-title">Словарь урока</h2>
-    <p class="section-sub">нажми на карточку, чтобы перевернуть</p>
-    <div class="cards-grid" id="cardsGrid"></div>
-  </section>
-
-  <section>
-    <h2 class="section-title">Задание I — Сопоставление</h2>
-    <p class="section-sub">нажми на выражение слева, затем на подходящий перевод справа</p>
-    <div class="match-wrap">
-      <div class="match-col"><h4>Английский</h4><div id="matchLeft"></div></div>
-      <div class="match-col"><h4>Перевод</h4><div id="matchRight"></div></div>
-    </div>
-    <div class="score-box" id="matchScore">Сопоставлено: 0 / 6</div>
-  </section>
-
-  <section>
-    <h2 class="section-title">Задание II — Fill the gap</h2>
-    <p class="section-sub">выбери подходящее выражение из списка для каждого предложения</p>
-    <div id="gapList"></div>
-    <button class="btn" id="checkGaps">Проверить</button>
-    <div class="score-box" id="gapScore" style="display:none;"></div>
-  </section>
-
-  <footer>We Talk · B2–C1 · повторение лексики урока «The Death of Privacy»</footer>
+<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>The Death of Privacy — Vocabulary Review</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+:root{--wine:#722e34;--deep:#54242a;--green:#415038;--cream:#f4e9d8;--ivory:#fff8eb;--ink:#392d27;--muted:#66594f;--line:#c8ab8d;--sans:'Poppins',Arial,sans-serif;--serif:'Times New Roman',serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font:18px/1.65 var(--serif);background:var(--wine) url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22640%22%20viewBox%3D%220%200%20480%20640%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22grain%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.7%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3C%2Ffilter%3E%3Cg%20id%3D%22leaf%22%3E%3Cpath%20d%3D%22M0%200C-37%20-29%20-63%20-77%20-42%20-143C-22%20-107%2042%20-87%2035%20-44C29%20-12%207%20-8%200%200Z%22%20fill%3D%22%23a79455%22%20stroke%3D%22%23766b3c%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M0%200Q-16%20-57%20-42%20-143%22%20fill%3D%22none%22%20stroke%3D%22%2340503b%22%20stroke-width%3D%222.6%22%2F%3E%3Cg%20stroke%3D%22%2340503b%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.8%22%3E%3Cpath%20d%3D%22M-11.9%20-15l-7%20-5%22%2F%3E%3Cpath%20d%3D%22M1.5550000000000002%20-18.25l7%20-5%22%2F%3E%3Cpath%20d%3D%22M-5.99%20-21.5l-7%20-5%22%2F%3E%3Cpath%20d%3D%22M7.465%20-24.75l7%20-5%22%2F%3E%3Cpath%20d%3D%22M-0.07999999999999963%20-28l-7%20-5%22%2F%3E%3Cpath%20d%3D%22M-7.625%20-31.25l7%20-5%22%2F%3E%3Cpath%20d%3D%22M5.83%20-34.5l-7%20-5%22%2F%3E%3Cpath%20d%3D%22M-1.7149999999999999%20-37.75l7%20-5%22%2F%3E%3Cpath%20d%3D%22M11.74%20-41l-7%20-5%22%2F%3E%3Cpath%20d%3D%22M4.195%20-44.25l7%20-5%22%2F%3E%3Cpath%20d%3D%22M-3.3499999999999996%20-47.5l-7%20-5%22%2F%3E%3Cpath%20d%3D%22M10.105%20-50.75l7%20-5%22%2F%3E%3Cpath%20d%3D%22M2.5600000000000005%20-54l-7%20-5%22%2F%3E%3Cpath%20d%3D%22M-4.984999999999999%20-57.25l7%20-5%22%2F%3E%3Cpath%20d%3D%22M8.47%20-60.5l-7%20-5%22%2F%3E%3Cpath%20d%3D%22M0.9250000000000007%20-63.75l7%20-5%22%2F%3E%3Cpath%20d%3D%22M14.38%20-67l-7%20-5%22%2F%3E%3Cpath%20d%3D%22M6.835000000000001%20-70.25l7%20-5%22%2F%3E%3Cpath%20d%3D%22M-0.7099999999999991%20-73.5l-7%20-5%22%2F%3E%3Cpath%20d%3D%22M12.745000000000001%20-76.75l7%20-5%22%2F%3E%3Cpath%20d%3D%22M5.200000000000001%20-80l-7%20-5%22%2F%3E%3Cpath%20d%3D%22M-2.344999999999999%20-83.25l7%20-5%22%2F%3E%3Cpath%20d%3D%22M11.110000000000001%20-86.5l-7%20-5%22%2F%3E%3Cpath%20d%3D%22M3.5650000000000013%20-89.75l7%20-5%22%2F%3E%3Cpath%20d%3D%22M17.020000000000003%20-93l-7%20-5%22%2F%3E%3Cpath%20d%3D%22M9.475000000000001%20-96.25l7%20-5%22%2F%3E%3Cpath%20d%3D%22M1.9300000000000015%20-99.5l-7%20-5%22%2F%3E%3Cpath%20d%3D%22M15.385000000000002%20-102.75l7%20-5%22%2F%3E%3Cpath%20d%3D%22M7.840000000000002%20-106l-7%20-5%22%2F%3E%3Cpath%20d%3D%22M21.295%20-109.25l7%20-5%22%2F%3E%3Cpath%20d%3D%22M13.750000000000002%20-112.5l-7%20-5%22%2F%3E%3Cpath%20d%3D%22M6.205000000000002%20-115.75l7%20-5%22%2F%3E%3Cpath%20d%3D%22M19.66%20-119l-7%20-5%22%2F%3E%3Cpath%20d%3D%22M12.115000000000002%20-122.25l7%20-5%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20id%3D%22petal%22%3E%3Cpath%20d%3D%22M0%200C-18%20-14%20-39%20-37%20-31%20-66C-21%20-87%20-8%20-104%200%20-134C11%20-101%2036%20-90%2039%20-66C40%20-38%2016%20-14%200%200Z%22%20fill%3D%22%23e1b5a0%22%20stroke%3D%22%2372353b%22%20stroke-width%3D%221.5%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%239d5a50%22%20stroke-width%3D%221.25%22%3E%3Cpath%20d%3D%22M0%200Q-31%20-53%200%20-134M0%200Q-10%20-66%200%20-134M0%200Q19%20-66%200%20-134M0%200Q43%20-56%200%20-134%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20id%3D%22bloom%22%3E%3Cuse%20href%3D%22%23petal%22%20transform%3D%22rotate(-69)%20scale(.8)%22%2F%3E%3Cuse%20href%3D%22%23petal%22%20transform%3D%22rotate(-12)%20scale(.78)%22%2F%3E%3Cuse%20href%3D%22%23petal%22%20transform%3D%22rotate(58)%20scale(.82)%22%2F%3E%3Cuse%20href%3D%22%23petal%22%20transform%3D%22rotate(133)%20scale(.75)%22%2F%3E%3Cuse%20href%3D%22%23petal%22%20transform%3D%22rotate(211)%20scale(.85)%22%2F%3E%3Ccircle%20r%3D%228%22%20fill%3D%22%23b9a057%22%2F%3E%3Ccircle%20r%3D%223%22%20fill%3D%22%236c292e%22%2F%3E%3C%2Fg%3E%3Cg%20id%3D%22bell%22%3E%3Cpath%20d%3D%22M0%200C-45%2019%20-37%2062%20-13%20100Q-2%2082%200%2072Q7%2098%2018%20105C43%2063%2040%2022%200%200Z%22%20fill%3D%22%23e1b5a0%22%20stroke%3D%22%23823c41%22%20stroke-width%3D%221.4%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%239d5a50%22%20stroke-width%3D%221.4%22%3E%3Cpath%20d%3D%22M0%200Q-32%2031%20-13%20100M0%200Q-12%2042%200%2072M0%200Q22%2052%2018%20105M0%200Q45%2050%2018%20105%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M-9%2075Q-7%2091%205%20113Q15%20101%209%2077%22%20fill%3D%22%23bba35c%22%2F%3E%3C%2Fg%3E%3C%2Fdefs%3E%3Crect%20width%3D%22480%22%20height%3D%22640%22%20fill%3D%22%23722e34%22%2F%3E%3Crect%20width%3D%22480%22%20height%3D%22640%22%20filter%3D%22url(%23grain)%22%20opacity%3D%22.10%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%233b513e%22%20stroke-width%3D%225%22%3E%3Cpath%20d%3D%22M-9%20235Q30%2011%20124%2055Q149%2063%20158%2089M480%20272Q399%20166%20410%2079Q418%2020%20452%2038M-8%20637Q-12%20365%2071%20350Q95%20345%20112%20377M480%20649Q375%20558%20416%20417Q430%20385%20476%20408%22%2F%3E%3C%2Fg%3E%3Cuse%20href%3D%22%23leaf%22%20transform%3D%22translate(20%20180)%20rotate(-35)%20scale(1.05)%22%2F%3E%3Cuse%20href%3D%22%23leaf%22%20transform%3D%22translate(42%2093)%20rotate(60)%20scale(.78)%22%2F%3E%3Cuse%20href%3D%22%23leaf%22%20transform%3D%22translate(238%2011)%20rotate(105)%20scale(.95)%22%2F%3E%3Cuse%20href%3D%22%23leaf%22%20transform%3D%22translate(467%20289)%20rotate(-78)%20scale(1.2)%22%2F%3E%3Cuse%20href%3D%22%23leaf%22%20transform%3D%22translate(41%20637)%20rotate(5)%20scale(1.15)%22%2F%3E%3Cuse%20href%3D%22%23leaf%22%20transform%3D%22translate(470%20640)%20rotate(-49)%20scale(1.25)%22%2F%3E%3Cuse%20href%3D%22%23leaf%22%20transform%3D%22translate(283%20620)%20rotate(-100)%20scale(.95)%22%2F%3E%3Cuse%20href%3D%22%23bell%22%20transform%3D%22translate(124%2055)%20rotate(-23)%20scale(.95)%22%2F%3E%3Cuse%20href%3D%22%23bloom%22%20transform%3D%22translate(410%2079)%20rotate(16)%20scale(.72)%22%2F%3E%3Cuse%20href%3D%22%23bell%22%20transform%3D%22translate(71%20350)%20rotate(-14)%20scale(.95)%22%2F%3E%3Cuse%20href%3D%22%23bloom%22%20transform%3D%22translate(416%20417)%20rotate(43)%20scale(.68)%22%2F%3E%3Cuse%20href%3D%22%23bell%22%20transform%3D%22translate(466%20487)%20rotate(20)%20scale(.63)%22%2F%3E%3C%2Fsvg%3E") center top/480px 640px repeat}
+.wrap{max-width:970px;margin:auto;padding:35px 20px 55px}
+header{background:var(--cream);position:relative;text-align:center;padding:35px 22px 30px;margin:0 0 18px;border:1px solid var(--line);box-shadow:0 6px 24px #32141a55}
+header:before{content:"";position:absolute;inset:8px;border:1px solid #b39c6c;pointer-events:none}
+header>*{position:relative}.eyebrow{font:500 11px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--wine)}
+h1{font:600 clamp(28px,5vw,47px)/1.15 var(--sans);letter-spacing:-.03em;color:var(--wine);margin:12px 0}
+.subtitle{font:italic 18px/1.5 var(--serif);color:var(--muted);max-width:650px;margin:0 auto 15px}
+.badge-row{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.badge{background:var(--ivory);color:var(--wine);border:1px solid var(--line);padding:6px 10px;font:500 11px/1.4 var(--sans)}
+.student-panel,.note,.stage,footer{background:var(--cream);border:1px solid var(--line);margin:0 0 20px;box-shadow:0 4px 16px #30171b38}
+.student-panel{padding:18px 20px}.student-panel label{display:block;color:var(--wine);font:600 12px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px}
+.student-row{display:flex;gap:9px;align-items:center}.student-row input{min-width:0;flex:1;min-height:44px;background:var(--ivory);border:1px solid var(--line);padding:10px;font:16px var(--serif)}
+.student-row button,.btn{min-height:44px;padding:9px 14px;background:#e6cfb8;border:1px solid #a68b73;color:var(--deep);cursor:pointer;font:600 12px/1.4 var(--sans)}
+.student-row button:hover,.btn:hover{background:#d9bda4}.student-reminder{font:italic 14px/1.5 var(--serif);margin:10px 0 0;color:var(--muted)}.student-status{min-height:16px;margin-top:8px;font:12px var(--sans);color:var(--green)}
+.note{padding:15px 18px;font:italic 17px/1.5 var(--serif)}.stage{padding:24px clamp(13px,3vw,28px)}
+#cards{background:#e5d4ba}.section-title{font:600 clamp(21px,4vw,30px)/1.25 var(--sans);color:var(--wine);margin:0 0 6px}.section-sub{font:italic 16px/1.5 var(--serif);color:var(--muted);margin:0 0 18px}
+.cards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.flip-card{height:240px;min-width:0;position:relative;perspective:1200px;margin:0}
+.flip-inner{position:relative;width:100%;height:100%;display:block;cursor:pointer;list-style:none;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .42s ease;outline-offset:3px}
+.flip-inner::-webkit-details-marker{display:none}.flip-inner::marker{content:""}.flip-card[open] .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;inset:0;background:var(--ivory) url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22270%22%20height%3D%22220%22%20viewBox%3D%220%200%20270%20220%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23415038%22%20stroke-width%3D%221.7%22%20opacity%3D%22.8%22%3E%3Cpath%20d%3D%22M0%2052Q26%2048%2032%206M270%20165Q244%20178%20239%20220M0%20174Q15%20182%2018%20207M270%2025Q251%2016%20243%200%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23a79455%22%20stroke%3D%22%2365734a%22%20stroke-width%3D%22.6%22%3E%3Cpath%20d%3D%22M18%2029Q4%2017%2010%205Q28%209%2018%2029M28%2017Q35%204%2048%205Q45%2019%2028%2017M252%20186Q269%20198%20263%20215Q245%20207%20252%20186M242%20199Q234%20213%20222%20215Q226%20201%20242%20199%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23d7a58d%22%20stroke%3D%22%23823c41%22%20stroke-width%3D%22.8%22%3E%3Cpath%20d%3D%22M32%206Q15%2012%2023%2030Q31%2039%2036%2022Q43%2030%2045%2013Q39%203%2032%206M239%20220Q222%20217%20224%20202Q229%20187%20237%20202Q245%20192%20250%20208Q247%20217%20239%20220%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/100% 100% no-repeat;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:3px;padding:26px 19px;border:1px solid #b39c6c;box-shadow:0 3px 9px #54242a20;overflow:hidden}
+.flip-front .term{font:600 clamp(15px,2vw,20px)/1.25 var(--sans);color:var(--wine);margin:0;overflow-wrap:anywhere}
+.flip-front .ipa{font:italic 16px/1.25 var(--serif);color:var(--muted);margin:0;overflow-wrap:anywhere}
+.flip-back{transform:rotateY(180deg);gap:8px}.flip-back .ru{font:600 17px/1.25 var(--serif);color:var(--wine)}.flip-back .ex{font:italic 16px/1.35 var(--serif);color:var(--ink)}
+.flip-card:not([open]) .flip-back{visibility:hidden}.flip-card[open] .flip-front{visibility:hidden}.flip-card[open] .flip-back{visibility:visible}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.match-col{min-width:0;display:flex;flex-direction:column;gap:8px}
+.match-item{width:100%;min-height:48px;text-align:left;background:var(--ivory);color:var(--ink);border:1px solid var(--line);padding:10px;font:16px/1.35 var(--serif);cursor:pointer;overflow-wrap:anywhere}
+.match-item.selected{background:#e5dac0;border-color:var(--green)}.match-item.correct,.gap-select.correct{background:#e1eadc;color:#29452c;border-color:#557449}.match-item.wrong,.gap-select.wrong{background:#f5dddd;color:#782b2b;border-color:#9c4a43}
+.match-status{margin:12px 0;font:500 13px var(--sans);color:var(--green)}
+.gap-item{background:var(--ivory);padding:12px 14px;border:1px solid var(--line);margin:0 0 10px}.gap-num{font:600 13px var(--sans);color:var(--wine)}
+.story-box{background:var(--ivory);border:1px solid var(--line);padding:18px;font:19px/2.1 var(--serif);margin:0 0 14px;overflow-wrap:break-word}
+.gap-select{max-width:100%;padding:6px 8px;margin:2px;border:1px solid #9b806d;color:var(--ink);background:#f1e4d2;font:16px var(--serif);vertical-align:baseline}
+.score-box{background:#e9dfc9;border:1px solid var(--line);padding:8px 12px;margin:12px 0 0}
+footer{text-align:center;padding:16px;color:var(--wine);font:italic 15px var(--serif)}
+@media(max-width:720px){.wrap{padding:18px 12px 40px}.cards-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.flip-card{height:270px}.flip-front .term{font-size:16px}.flip-front .ipa{font-size:15px}.flip-back .ru{font-size:16px}.flip-back .ex{font-size:15px}}
+@media(max-width:440px){.cards-grid{grid-template-columns:1fr}.flip-card{height:225px}.flip-front .term{font-size:19px}.flip-front .ipa{font-size:16px}.student-row{flex-direction:column;align-items:stretch}.match-grid{gap:7px}.match-item{font-size:14px;padding:9px 7px}.stage{padding:14px}}
+@media(prefers-reduced-motion:reduce){.flip-inner{transition:none}}
+</style></head><body><main class="wrap"><header><div class="eyebrow">We Talk · Vocabulary notebook</div><h1 lang="en">The Death of Privacy</h1><p class="subtitle">Повторение лексики после урока о цифровой приватности: сколько личных данных мы отдаём ради удобства и к чему это приводит</p><div class="badge-row"><span class="badge">B2–C1</span><span class="badge">6 слов и выражений</span><span class="badge">British English</span></div></header>
+<section aria-label="Student name" class="student-panel">
+<label for="studentName">Your name</label>
+<div class="student-row">
+<input autocomplete="given-name" id="studentName" maxlength="100" placeholder="Enter your first name" type="text"/>
+<button id="saveStudentName" type="button">Save name</button>
 </div>
+<p class="student-reminder">Please use exactly the same name every time you complete a We Talk assignment. Your results will be saved under this name.</p>
+<div aria-live="polite" class="student-status" id="studentStatus"></div>
+</section>
+<div class="note">Это повторение слов из прошлого урока. Изучи карточки, выполни сопоставление и два задания с пропусками.</div>
+<section class="stage" id="cards"><h2 class="section-title">Словарь урока</h2><p class="section-sub">Нажми на любую сторону карточки, чтобы перевернуть её.</p><div class="cards-grid" id="cardsGrid"><details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">a trade-off</span><span class="ipa" lang="en">/ə ˈtreɪd ɒf/</span></span><span class="flip-back"><span class="ru" lang="ru">компромисс, при котором приходится жертвовать одним ради другого</span><span class="ex" lang="en">Choosing a job with better pay but less free time is a classic trade-off.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">a fair exchange</span><span class="ipa" lang="en">/ə feər ɪksˈtʃeɪndʒ/</span></span><span class="flip-back"><span class="ru" lang="ru">справедливый, равноценный обмен</span><span class="ex" lang="en">She felt that getting useful recommendations in exchange for her shopping data was a fair exchange.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">to surrender</span><span class="ipa" lang="en">/tə səˈrendə/</span></span><span class="flip-back"><span class="ru" lang="ru">отдавать; отказываться от чего-либо; уступать (часто вынужденно)</span><span class="ex" lang="en">Passengers were asked to surrender their phones before entering the secure area.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">third parties</span><span class="ipa" lang="en">/ˌθɜːd ˈpɑːtiz/</span></span><span class="flip-back"><span class="ru" lang="ru">третьи лица; сторонние организации</span><span class="ex" lang="en">The company promised not to share customer data with third parties.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">to be misused</span><span class="ipa" lang="en">/tə biː ˌmɪsˈjuːzd/</span></span><span class="flip-back"><span class="ru" lang="ru">быть использованным ненадлежащим образом; быть использованным во вред</span><span class="ex" lang="en">Personal photos uploaded to the app could be misused if the servers were hacked.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">consequences become clear</span><span class="ipa" lang="en">/ˈkɒnsɪkwənsɪz bɪˌkʌm ˈklɪə/</span></span><span class="flip-back"><span class="ru" lang="ru">последствия становятся ясными, очевидными</span><span class="ex" lang="en">The consequences of ignoring the warning only became clear months later, when the system failed completely.</span></span></summary></details></div></section>
+<section class="stage"><h2 class="section-title">Задание I — Сопоставление</h2><p class="section-sub">Выбери английское выражение и соответствующий русский перевод.</p><div class="match-grid" id="matchwordsGrid"><div class="match-col"><button type="button" class="match-item" data-side="left" data-index="0" aria-pressed="false" lang="en">a trade-off</button><button type="button" class="match-item" data-side="left" data-index="1" aria-pressed="false" lang="en">a fair exchange</button><button type="button" class="match-item" data-side="left" data-index="2" aria-pressed="false" lang="en">to surrender</button><button type="button" class="match-item" data-side="left" data-index="3" aria-pressed="false" lang="en">third parties</button><button type="button" class="match-item" data-side="left" data-index="4" aria-pressed="false" lang="en">to be misused</button><button type="button" class="match-item" data-side="left" data-index="5" aria-pressed="false" lang="en">consequences become clear</button></div><div class="match-col"><button type="button" class="match-item" data-side="right" data-index="3" aria-pressed="false" lang="ru">третьи лица; сторонние организации</button><button type="button" class="match-item" data-side="right" data-index="5" aria-pressed="false" lang="ru">последствия становятся ясными, очевидными</button><button type="button" class="match-item" data-side="right" data-index="0" aria-pressed="false" lang="ru">компромисс, при котором приходится жертвовать одним ради другого</button><button type="button" class="match-item" data-side="right" data-index="4" aria-pressed="false" lang="ru">быть использованным ненадлежащим образом; быть использованным во вред</button><button type="button" class="match-item" data-side="right" data-index="1" aria-pressed="false" lang="ru">справедливый, равноценный обмен</button><button type="button" class="match-item" data-side="right" data-index="2" aria-pressed="false" lang="ru">отдавать; отказываться от чего-либо; уступать (часто вынужденно)</button></div></div><p class="match-status" id="matchwordsGridStatus" aria-live="polite">Сопоставлено: 0 / 6</p><button class="btn" type="button" data-reset="matchwordsGrid">Начать заново</button></section>
+<section class="stage"><h2 class="section-title">Задание II — Fill in the gaps</h2><p class="section-sub">Выбери подходящее выражение для каждого предложения.</p><div id="gapList"><p class="gap-item" lang="en"><span class="gap-num">1.</span> Choosing to live in the city centre instead of a quiet suburb often involves <select class="gap-select" data-answer="a trade-off" aria-label="Sentence 1"><option value="">— выбери —</option><option value="a fair exchange">a fair exchange</option><option value="a trade-off">a trade-off</option><option value="be misused">be misused</option><option value="consequences become clear">consequences become clear</option><option value="surrender">surrender</option><option value="third parties">third parties</option></select> between convenience and peace.</p><p class="gap-item" lang="en"><span class="gap-num">2.</span> Getting free software in return for seeing adverts can feel like <select class="gap-select" data-answer="a fair exchange" aria-label="Sentence 2"><option value="">— выбери —</option><option value="a fair exchange">a fair exchange</option><option value="a trade-off">a trade-off</option><option value="be misused">be misused</option><option value="consequences become clear">consequences become clear</option><option value="surrender">surrender</option><option value="third parties">third parties</option></select>.</p><p class="gap-item" lang="en"><span class="gap-num">3.</span> Visitors to a secure facility may be required to <select class="gap-select" data-answer="surrender" aria-label="Sentence 3"><option value="">— выбери —</option><option value="a fair exchange">a fair exchange</option><option value="a trade-off">a trade-off</option><option value="be misused">be misused</option><option value="consequences become clear">consequences become clear</option><option value="surrender">surrender</option><option value="third parties">third parties</option></select> their phones before entering.</p><p class="gap-item" lang="en"><span class="gap-num">4.</span> Before signing up, always check whether your data will be shared with <select class="gap-select" data-answer="third parties" aria-label="Sentence 4"><option value="">— выбери —</option><option value="a fair exchange">a fair exchange</option><option value="a trade-off">a trade-off</option><option value="be misused">be misused</option><option value="consequences become clear">consequences become clear</option><option value="surrender">surrender</option><option value="third parties">third parties</option></select>.</p><p class="gap-item" lang="en"><span class="gap-num">5.</span> Without strong security, customer records could easily <select class="gap-select" data-answer="be misused" aria-label="Sentence 5"><option value="">— выбери —</option><option value="a fair exchange">a fair exchange</option><option value="a trade-off">a trade-off</option><option value="be misused">be misused</option><option value="consequences become clear">consequences become clear</option><option value="surrender">surrender</option><option value="third parties">third parties</option></select>.</p><p class="gap-item" lang="en"><span class="gap-num">6.</span> Some people do not reconsider their privacy choices until the <select class="gap-select" data-answer="consequences become clear" aria-label="Sentence 6"><option value="">— выбери —</option><option value="a fair exchange">a fair exchange</option><option value="a trade-off">a trade-off</option><option value="be misused">be misused</option><option value="consequences become clear">consequences become clear</option><option value="surrender">surrender</option><option value="third parties">third parties</option></select> months or years later.</p></div><button class="btn" type="button" id="checkGaps">Проверить</button><div class="score-box" id="gapScore" aria-live="polite" hidden></div></section>
+<section class="stage"><h2 class="section-title">Задание III — Vocabulary in context</h2><p class="section-sub">Прочитай текст и подставь все шесть выражений в пропуски.</p><div class="story-box" id="storyBox" lang="en">When we download a free app, we may face <select class="gap-select" data-answer="a trade-off" aria-label="Gap 1"><option value="">— выбери —</option><option value="a fair exchange">a fair exchange</option><option value="a trade-off">a trade-off</option><option value="be misused">be misused</option><option value="consequences become clear">consequences become clear</option><option value="surrender">surrender</option><option value="third parties">third parties</option></select> between convenience and privacy. Some users consider personalised recommendations in return for limited data <select class="gap-select" data-answer="a fair exchange" aria-label="Gap 2"><option value="">— выбери —</option><option value="a fair exchange">a fair exchange</option><option value="a trade-off">a trade-off</option><option value="be misused">be misused</option><option value="consequences become clear">consequences become clear</option><option value="surrender">surrender</option><option value="third parties">third parties</option></select>. Others are reluctant to <select class="gap-select" data-answer="surrender" aria-label="Gap 3"><option value="">— выбери —</option><option value="a fair exchange">a fair exchange</option><option value="a trade-off">a trade-off</option><option value="be misused">be misused</option><option value="consequences become clear">consequences become clear</option><option value="surrender">surrender</option><option value="third parties">third parties</option></select> control over their personal information, especially when it might be shared with <select class="gap-select" data-answer="third parties" aria-label="Gap 4"><option value="">— выбери —</option><option value="a fair exchange">a fair exchange</option><option value="a trade-off">a trade-off</option><option value="be misused">be misused</option><option value="consequences become clear">consequences become clear</option><option value="surrender">surrender</option><option value="third parties">third parties</option></select>. A company may collect data for one purpose, but that information could later <select class="gap-select" data-answer="be misused" aria-label="Gap 5"><option value="">— выбери —</option><option value="a fair exchange">a fair exchange</option><option value="a trade-off">a trade-off</option><option value="be misused">be misused</option><option value="consequences become clear">consequences become clear</option><option value="surrender">surrender</option><option value="third parties">third parties</option></select>. Even seemingly harmless details can reveal sensitive patterns when combined. Sometimes the <select class="gap-select" data-answer="consequences become clear" aria-label="Gap 6"><option value="">— выбери —</option><option value="a fair exchange">a fair exchange</option><option value="a trade-off">a trade-off</option><option value="be misused">be misused</option><option value="consequences become clear">consequences become clear</option><option value="surrender">surrender</option><option value="third parties">third parties</option></select> only after a data breach or an unexpected disclosure. Reading privacy notices and reviewing app permissions can help users make more informed decisions.</div><button class="btn" type="button" id="checkStory">Проверить</button><div class="score-box" id="storyScore" aria-live="polite" hidden></div></section>
+<footer>We Talk · B2–C1 · The Death of Privacy</footer></main><script src="shared/results-logger.js"></script><script>(function(){"use strict";
+var input=document.getElementById("studentName"),status=document.getElementById("studentStatus"),saved="";
+try{saved=localStorage.getItem("wt_student_name")||"";}catch(e){}
+if(saved){input.value=saved;status.textContent="Saved name: "+saved;}
+function save(){var n=input.value.trim();if(!n){status.textContent="Please enter your name.";input.focus();return;}saved=n;try{localStorage.setItem("wt_student_name",n);}catch(e){}status.textContent="Your name is saved for your next We Talk assignments.";}
+document.getElementById("saveStudentName").addEventListener("click",save);
+input.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();save();}});
+function ready(){if(saved&&input.value.trim()===saved)return true;status.textContent="Please enter and save your name before checking your answers.";input.focus();return false;}
+function report(kind,phrase,chosen,answer,correct){if(typeof window.logStudentResult==="function")window.logStudentResult({name:saved,kind:kind,phrase:phrase,chosen:chosen||"No answer",answer:answer,correct:correct,page:location.pathname});}
+function setupMatch(id,kind){
+var grid=document.getElementById(id),items=Array.from(grid.querySelectorAll(".match-item")),out=document.getElementById(id+"Status"),total=items.length/2,count=0,left=null,right=null;
+function resetSelection(){items.forEach(function(el){el.classList.remove("selected","wrong");el.setAttribute("aria-pressed","false");});left=null;right=null;}
+items.forEach(function(el){el.addEventListener("click",function(){if(el.disabled||!ready())return;if(el.dataset.side==="left"){if(left)left.classList.remove("selected");left=el;}else{if(right)right.classList.remove("selected");right=el;}el.classList.remove("wrong");el.classList.add("selected");el.setAttribute("aria-pressed","true");if(!left||!right)return;var l=left,r=right,ok=l.dataset.index===r.dataset.index,answer=items.find(function(x){return x.dataset.side==="right"&&x.dataset.index===l.dataset.index;});resetSelection();report(kind,l.textContent,r.textContent,answer.textContent,ok);l.classList.add(ok?"correct":"wrong");r.classList.add(ok?"correct":"wrong");if(ok){l.disabled=true;r.disabled=true;count++;out.textContent="Сопоставлено: "+count+" / "+total;}else{window.setTimeout(function(){l.classList.remove("wrong");r.classList.remove("wrong");},600);}});});
+document.querySelector('[data-reset="'+id+'"]').addEventListener("click",function(){resetSelection();items.forEach(function(el){el.disabled=false;el.classList.remove("correct");});count=0;out.textContent="Сопоставлено: 0 / "+total;});
+}
 
-<script>
-const vocab = [
-  {term:"a trade-off", ru:"компромисс (жертвуешь одним ради другого)", ex:"Choosing a job with better pay but less free time is a classic trade-off."},
-  {term:"a fair exchange", ru:"честный, взаимовыгодный обмен", ex:"She felt that getting useful recommendations in exchange for her shopping data was a fair exchange."},
-  {term:"to surrender", ru:"уступать, отдавать (особенно против желания)", ex:"Passengers were asked to surrender their phones before entering the secure area."},
-  {term:"third parties", ru:"третьи лица, сторонние компании", ex:"The company promised not to share customer data with third parties."},
-  {term:"to be misused", ru:"быть использованным не по назначению, во вред", ex:"Personal photos uploaded to the app could easily be misused if the servers were ever hacked."},
-  {term:"consequences become clear", ru:"последствия становятся очевидны (со временем)", ex:"The consequences of ignoring the warning only became clear months later, when the system failed completely."}
-];
-
-const cardsGrid = document.getElementById('cardsGrid');
-vocab.forEach(v=>{
-  const card = document.createElement('div');
-  card.className='flip-card';
-  card.innerHTML = `
-    <div class="flip-inner">
-      <div class="flip-front">
-        <div class="term">${v.term}</div>
-        <div class="hint">нажми, чтобы перевернуть</div>
-      </div>
-      <div class="flip-back">
-        <div class="ru">${v.ru}</div>
-        <div class="ex">${v.ex}</div>
-      </div>
-    </div>`;
-  card.addEventListener('click', ()=> card.classList.toggle('flipped'));
-  cardsGrid.appendChild(card);
-});
-
-function shuffle(arr){ return [...arr].sort(()=>Math.random()-0.5); }
-const leftOrder = shuffle(vocab);
-const rightOrder = shuffle(vocab);
-
-const matchLeft = document.getElementById('matchLeft');
-const matchRight = document.getElementById('matchRight');
-let selectedLeft = null;
-let matchedCount = 0;
-const matchScoreEl = document.getElementById('matchScore');
-
-leftOrder.forEach(v=>{
-  const el = document.createElement('div');
-  el.className='match-item';
-  el.textContent = v.term;
-  el.dataset.term = v.term;
-  el.addEventListener('click', ()=>{
-    if(el.classList.contains('correct')) return;
-    document.querySelectorAll('#matchLeft .match-item').forEach(i=>i.classList.remove('selected'));
-    el.classList.add('selected');
-    selectedLeft = el;
-  });
-  matchLeft.appendChild(el);
-});
-
-rightOrder.forEach(v=>{
-  const el = document.createElement('div');
-  el.className='match-item';
-  el.textContent = v.ru;
-  el.dataset.term = v.term;
-  el.addEventListener('click', ()=>{
-    if(!selectedLeft || el.classList.contains('correct')) return;
-    if(selectedLeft.dataset.term === el.dataset.term){
-      selectedLeft.classList.add('correct');
-      el.classList.add('correct');
-      matchedCount++;
-      matchScoreEl.textContent = `Сопоставлено: ${matchedCount} / 6`;
-      selectedLeft = null;
-    } else {
-      el.classList.add('wrong');
-      selectedLeft.classList.add('wrong');
-      setTimeout(()=>{
-        el.classList.remove('wrong');
-        selectedLeft.classList.remove('wrong','selected');
-        selectedLeft = null;
-      },500);
-    }
-  });
-  matchRight.appendChild(el);
-});
-
-const gaps = [
-  {before:"Choosing to live in the city centre instead of a quiet suburb is often a", after:"between convenience and peace.", answer:"a trade-off"},
-  {before:"Getting free software in return for seeing adverts can feel like", after:".", answer:"a fair exchange"},
-  {before:"At airport security, travellers sometimes have to", after:"liquids over 100ml.", answer:"surrender"},
-  {before:"Before signing up, always check whether your data will be shared with", after:".", answer:"third parties"},
-  {before:"Without strong security, customer records could easily", after:"by hackers.", answer:"be misused"},
-  {before:"Many people don't think about privacy risks until the", after:"months or years later.", answer:"consequences become clear"}
-];
-const options = ["a trade-off","a fair exchange","surrender","third parties","be misused","consequences become clear"];
-
-const gapList = document.getElementById('gapList');
-gaps.forEach((g,i)=>{
-  const div = document.createElement('div');
-  div.className='gap-item';
-  div.dataset.answer = g.answer;
-  const opts = ['<option value="">— выбери —</option>'].concat(
-    options.map(o=>`<option value="${o}">${o}</option>`)
-  ).join('');
-  div.innerHTML = `<span class="num">${i+1}.</span> ${g.before} <select>${opts}</select> ${g.after}`;
-  gapList.appendChild(div);
-});
-
-document.getElementById('checkGaps').addEventListener('click', ()=>{
-  let correct = 0;
-  document.querySelectorAll('.gap-item').forEach(item=>{
-    const select = item.querySelector('select');
-    item.classList.remove('correct','wrong');
-    if(select.value === item.dataset.answer){
-      item.classList.add('correct');
-      correct++;
-    } else if(select.value !== ""){
-      item.classList.add('wrong');
-    }
-  });
-  const scoreEl = document.getElementById('gapScore');
-  scoreEl.style.display='inline-block';
-  scoreEl.textContent = `Результат: ${correct} / ${gaps.length}`;
-});
-</script>
-</body>
-</html>
+setupMatch("matchwordsGrid","Match words");
+function checkGroup(boxId,buttonId,scoreId,kind){document.getElementById(buttonId).addEventListener("click",function(){if(!ready())return;var fields=document.querySelectorAll("#"+boxId+" select"),count=0;fields.forEach(function(field,i){var ok=field.value===field.dataset.answer;field.classList.remove("correct","wrong");field.classList.add(ok?"correct":"wrong");if(ok)count++;report(kind,"Gap "+(i+1),field.value,field.dataset.answer,ok);});var score=document.getElementById(scoreId);score.hidden=false;score.textContent="Результат: "+count+" / "+fields.length;});}
+checkGroup("gapList","checkGaps","gapScore","Sentence gap-fill — privacy");
+checkGroup("storyBox","checkStory","storyScore","Text gap-fill — privacy");
+})();</script></body></html>
