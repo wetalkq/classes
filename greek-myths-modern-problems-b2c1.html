@@ -30,7 +30,7 @@ section:not(.student-panel){margin:0 0 20px;padding:23px clamp(13px,3vw,29px) 25
 .cards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
 .flip-card{position:relative;height:235px;perspective:1200px;cursor:pointer;outline-offset:3px;-webkit-tap-highlight-color:transparent}
 .flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .45s ease}
-.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-card[open] .flip-inner{transform:rotateY(180deg)}
 .flip-front,.flip-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:1px solid var(--line);box-shadow:0 3px 9px rgba(23,62,88,.12)}
 .flip-front{background:linear-gradient(180deg,var(--sea) 0%,var(--sea) 52%,var(--sky) 52%,var(--pale) 100%);text-align:center}
 .flip-front .term{position:absolute;inset:0 0 48%;display:flex;align-items:center;justify-content:center;padding:9px 10px;color:#fffdf7;font:600 clamp(14px,1.8vw,20px)/1.26 var(--sans);overflow-wrap:anywhere}
@@ -45,6 +45,16 @@ footer{text-align:center;border-top:1px solid var(--line);padding-top:16px;color
 @media(max-width:700px){.cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.flip-card{height:265px}.flip-front .term{font-size:16px}.flip-front .ipa{font-size:14px}.flip-back .ru{font-size:16px}.flip-back .ex{font-size:15px}.wrap{padding:18px 12px 45px}}
 @media(max-width:420px){.cards-grid{grid-template-columns:1fr}.flip-card{height:200px}.flip-front .term{font-size:19px}.flip-front .ipa{font-size:16px}.student-row{flex-direction:column;align-items:stretch}.student-row button{width:100%}}
 @media(prefers-reduced-motion:reduce){.flip-inner{transition:none}}
+
+/* Native disclosure cards: both faces remain inside the clickable summary. */
+details.flip-card{margin:0;padding:0;min-width:0}
+details.flip-card > summary{display:block;list-style:none;cursor:pointer;outline-offset:3px}
+details.flip-card > summary::-webkit-details-marker{display:none}
+details.flip-card > summary::marker{content:""}
+details.flip-card:not([open]) .flip-back{visibility:hidden}
+details.flip-card[open] .flip-front{visibility:hidden}
+details.flip-card[open] .flip-back{visibility:visible}
+.flip-front,.flip-back{box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -79,10 +89,34 @@ footer{text-align:center;border-top:1px solid var(--line);padding-top:16px;color
     <p class="section-sub">Нажми на любую сторону карточки, чтобы перевернуть её.</p>
 
     <div class="group-label">Общие выражения и идиомы</div>
-    <div class="cards-grid" id="cardsGridIdioms"></div>
+    <div class="cards-grid" id="cardsGridIdioms">
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">worth doing</span><span class="ipa" lang="en">/ˌwɜːθ ˈduːɪŋ/</span></span><span class="flip-back"><span class="ru" lang="ru">стоящий того, чтобы сделать; стоящий усилий</span><span class="ex" lang="en">Learning to sail is hard work, but it's definitely worth doing.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">sooner or later</span><span class="ipa" lang="en">/ˌsuːnər ɔː ˈleɪtə/</span></span><span class="flip-back"><span class="ru" lang="ru">рано или поздно</span><span class="ex" lang="en">You can avoid the problem for now, but sooner or later you'll have to face it.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">doomed to fail</span><span class="ipa" lang="en">/duːmd tə feɪl/</span></span><span class="flip-back"><span class="ru" lang="ru">обречённый на провал; обречённый потерпеть неудачу</span><span class="ex" lang="en">Without major changes, the old business model was doomed to fail.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">seize the opportunity</span><span class="ipa" lang="en">/siːz ði ˌɒpəˈtjuːnəti/</span></span><span class="flip-back"><span class="ru" lang="ru">воспользоваться возможностью</span><span class="ex" lang="en">When the position opened up, she decided to seize the opportunity.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">game the system</span><span class="ipa" lang="en">/ɡeɪm ðə ˈsɪstəm/</span></span><span class="flip-back"><span class="ru" lang="ru">манипулировать системой в свою пользу; обходить правила ради выгоды</span><span class="ex" lang="en">He found a clever way to game the system and avoid paying full price.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">in any way, shape, or form</span><span class="ipa" lang="en">/ɪn ˈeni weɪ ʃeɪp ɔː fɔːm/</span></span><span class="flip-back"><span class="ru" lang="ru">каким бы то ни было образом (при отрицании — ни в какой форме)</span><span class="ex" lang="en">She wasn't involved in the decision in any way, shape, or form.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">Achilles' heel</span><span class="ipa" lang="en">/əˈkɪliːz hiːl/</span></span><span class="flip-back"><span class="ru" lang="ru">ахиллесова пята, слабое место</span><span class="ex" lang="en">Public speaking has always been his Achilles' heel.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">opening Pandora's box</span><span class="ipa" lang="en">/ˈəʊpənɪŋ pænˈdɔːrəz bɒks/</span></span><span class="flip-back"><span class="ru" lang="ru">открытие ящика Пандоры (действие, вызывающее множество непредвиденных проблем)</span><span class="ex" lang="en">Changing that one rule was like opening Pandora's box.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">a Herculean task</span><span class="ipa" lang="en">/ə ˌhɜːkjəˈliːən tɑːsk/</span></span><span class="flip-back"><span class="ru" lang="ru">задача, требующая колоссальных усилий; титанический труд</span><span class="ex" lang="en">Cleaning the entire house in a single day felt like a Herculean task.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">caught between a rock and a hard place</span><span class="ipa" lang="en">/kɔːt bɪˈtwiːn ə rɒk ənd ə hɑːd pleɪs/</span></span><span class="flip-back"><span class="ru" lang="ru">оказаться между молотом и наковальней; оказаться перед выбором из двух плохих вариантов</span><span class="ex" lang="en">He was caught between a rock and a hard place, unable to please both sides.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">a Trojan horse</span><span class="ipa" lang="en">/ə ˈtrəʊdʒən hɔːs/</span></span><span class="flip-back"><span class="ru" lang="ru">троянский конь (скрытая угроза)</span><span class="ex" lang="en">The free software update turned out to be a Trojan horse designed to steal personal data.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">a siren song</span><span class="ipa" lang="en">/ə ˈsaɪrən sɒŋ/</span></span><span class="flip-back"><span class="ru" lang="ru">зов сирен; заманчивое, но опасное предложение или перспектива</span><span class="ex" lang="en">The promise of easy money was a siren song that led him into debt.</span></span></summary></details>
+</div>
 
     <div class="group-label">Лексика из видео об истории Греции</div>
-    <div class="cards-grid" id="cardsGridHistory"></div>
+    <div class="cards-grid" id="cardsGridHistory">
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">to conquer</span><span class="ipa" lang="en">/tə ˈkɒŋkə/</span></span><span class="flip-back"><span class="ru" lang="ru">завоёвывать</span><span class="ex" lang="en">Alexander the Great conquered vast stretches of territory across three continents.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">to immigrate</span><span class="ipa" lang="en">/tu ˈɪmɪɡreɪt/</span></span><span class="flip-back"><span class="ru" lang="ru">иммигрировать (в другую страну)</span><span class="ex" lang="en">Many families immigrated to Britain in search of a better life.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">to maintain</span><span class="ipa" lang="en">/tə meɪnˈteɪn/</span></span><span class="flip-back"><span class="ru" lang="ru">поддерживать в должном состоянии</span><span class="ex" lang="en">The old library slowly fell apart because nobody properly maintained it.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">valuable</span><span class="ipa" lang="en">/ˈvæljuəbl/</span></span><span class="flip-back"><span class="ru" lang="ru">ценный</span><span class="ex" lang="en">The collection contained thousands of valuable manuscripts.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">a tutor</span><span class="ipa" lang="en">/ə ˈtjuːtə/</span></span><span class="flip-back"><span class="ru" lang="ru">наставник, репетитор</span><span class="ex" lang="en">The philosopher worked as a tutor to the young prince for several years.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">to dominate</span><span class="ipa" lang="en">/tə ˈdɒmɪneɪt/</span></span><span class="flip-back"><span class="ru" lang="ru">доминировать, господствовать</span><span class="ex" lang="en">Wealthy families continued to dominate the government for generations.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">enslaved</span><span class="ipa" lang="en">/ɪnˈsleɪvd/</span></span><span class="flip-back"><span class="ru" lang="ru">порабощённый, обращённый в рабство</span><span class="ex" lang="en">Enslaved people were given no voice in the political system.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">a sanctuary</span><span class="ipa" lang="en">/ə ˈsæŋktʃuəri/</span></span><span class="flip-back"><span class="ru" lang="ru">святилище, место поклонения</span><span class="ex" lang="en">The ancient site was a sanctuary dedicated to one of the gods.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">sacred</span><span class="ipa" lang="en">/ˈseɪkrɪd/</span></span><span class="flip-back"><span class="ru" lang="ru">священный</span><span class="ex" lang="en">Winners were crowned with a branch cut from a sacred tree.</span></span></summary></details>
+<details class="flip-card"><summary class="flip-inner"><span class="flip-front"><span class="term" lang="en">to elect</span><span class="ipa" lang="en">/tu ɪˈlekt/</span></span><span class="flip-back"><span class="ru" lang="ru">избирать</span><span class="ex" lang="en">In ancient Athens, citizens could elect military commanders.</span></span></summary></details>
+</div>
   </section>
 
   <section>
@@ -90,12 +124,12 @@ footer{text-align:center;border-top:1px solid var(--line);padding-top:16px;color
     <p class="section-sub">выбери подходящее слово или выражение из списка для каждого пропуска</p>
 
     <div class="group-label">Текст 1 — выражения и идиомы</div>
-    <div class="story-box" id="storyBox1"></div>
+    <div class="story-box" id="storyBox1" lang="en">At work, Nina often feels that extra training is <select class="gap-select" aria-label="Gap 1" data-answer="worth doing"><option value="">— выбери —</option><option value="a Herculean task">a Herculean task</option><option value="a siren song">a siren song</option><option value="a Trojan horse">a Trojan horse</option><option value="Achilles' heel">Achilles' heel</option><option value="caught between a rock and a hard place">caught between a rock and a hard place</option><option value="doomed to fail">doomed to fail</option><option value="game the system">game the system</option><option value="in any way, shape, or form">in any way, shape, or form</option><option value="opening Pandora's box">opening Pandora's box</option><option value="seize the opportunity">seize the opportunity</option><option value="sooner or later">sooner or later</option><option value="worth doing">worth doing</option></select>, even when she doesn't have much free time. She knows that <select class="gap-select" aria-label="Gap 2" data-answer="sooner or later"><option value="">— выбери —</option><option value="a Herculean task">a Herculean task</option><option value="a siren song">a siren song</option><option value="a Trojan horse">a Trojan horse</option><option value="Achilles' heel">Achilles' heel</option><option value="caught between a rock and a hard place">caught between a rock and a hard place</option><option value="doomed to fail">doomed to fail</option><option value="game the system">game the system</option><option value="in any way, shape, or form">in any way, shape, or form</option><option value="opening Pandora's box">opening Pandora's box</option><option value="seize the opportunity">seize the opportunity</option><option value="sooner or later">sooner or later</option><option value="worth doing">worth doing</option></select>, her manager will notice her efforts. Still, she worries that without better results, the whole project might be <select class="gap-select" aria-label="Gap 3" data-answer="doomed to fail"><option value="">— выбери —</option><option value="a Herculean task">a Herculean task</option><option value="a siren song">a siren song</option><option value="a Trojan horse">a Trojan horse</option><option value="Achilles' heel">Achilles' heel</option><option value="caught between a rock and a hard place">caught between a rock and a hard place</option><option value="doomed to fail">doomed to fail</option><option value="game the system">game the system</option><option value="in any way, shape, or form">in any way, shape, or form</option><option value="opening Pandora's box">opening Pandora's box</option><option value="seize the opportunity">seize the opportunity</option><option value="sooner or later">sooner or later</option><option value="worth doing">worth doing</option></select>. When a position unexpectedly became available on another team, she decided to <select class="gap-select" aria-label="Gap 4" data-answer="seize the opportunity"><option value="">— выбери —</option><option value="a Herculean task">a Herculean task</option><option value="a siren song">a siren song</option><option value="a Trojan horse">a Trojan horse</option><option value="Achilles' heel">Achilles' heel</option><option value="caught between a rock and a hard place">caught between a rock and a hard place</option><option value="doomed to fail">doomed to fail</option><option value="game the system">game the system</option><option value="in any way, shape, or form">in any way, shape, or form</option><option value="opening Pandora's box">opening Pandora's box</option><option value="seize the opportunity">seize the opportunity</option><option value="sooner or later">sooner or later</option><option value="worth doing">worth doing</option></select> and apply straight away. Meanwhile, one colleague keeps trying to <select class="gap-select" aria-label="Gap 5" data-answer="game the system"><option value="">— выбери —</option><option value="a Herculean task">a Herculean task</option><option value="a siren song">a siren song</option><option value="a Trojan horse">a Trojan horse</option><option value="Achilles' heel">Achilles' heel</option><option value="caught between a rock and a hard place">caught between a rock and a hard place</option><option value="doomed to fail">doomed to fail</option><option value="game the system">game the system</option><option value="in any way, shape, or form">in any way, shape, or form</option><option value="opening Pandora's box">opening Pandora's box</option><option value="seize the opportunity">seize the opportunity</option><option value="sooner or later">sooner or later</option><option value="worth doing">worth doing</option></select> by claiming credit for work he didn't do. Nina wasn't involved in his scheme <select class="gap-select" aria-label="Gap 6" data-answer="in any way, shape, or form"><option value="">— выбери —</option><option value="a Herculean task">a Herculean task</option><option value="a siren song">a siren song</option><option value="a Trojan horse">a Trojan horse</option><option value="Achilles' heel">Achilles' heel</option><option value="caught between a rock and a hard place">caught between a rock and a hard place</option><option value="doomed to fail">doomed to fail</option><option value="game the system">game the system</option><option value="in any way, shape, or form">in any way, shape, or form</option><option value="opening Pandora's box">opening Pandora's box</option><option value="seize the opportunity">seize the opportunity</option><option value="sooner or later">sooner or later</option><option value="worth doing">worth doing</option></select>, but it still makes her uncomfortable. Public speaking has always been her <select class="gap-select" aria-label="Gap 7" data-answer="Achilles' heel"><option value="">— выбери —</option><option value="a Herculean task">a Herculean task</option><option value="a siren song">a siren song</option><option value="a Trojan horse">a Trojan horse</option><option value="Achilles' heel">Achilles' heel</option><option value="caught between a rock and a hard place">caught between a rock and a hard place</option><option value="doomed to fail">doomed to fail</option><option value="game the system">game the system</option><option value="in any way, shape, or form">in any way, shape, or form</option><option value="opening Pandora's box">opening Pandora's box</option><option value="seize the opportunity">seize the opportunity</option><option value="sooner or later">sooner or later</option><option value="worth doing">worth doing</option></select>, even though she handles everything else with confidence. When she agreed to take on one more small task, it felt like <select class="gap-select" aria-label="Gap 8" data-answer="opening Pandora's box"><option value="">— выбери —</option><option value="a Herculean task">a Herculean task</option><option value="a siren song">a siren song</option><option value="a Trojan horse">a Trojan horse</option><option value="Achilles' heel">Achilles' heel</option><option value="caught between a rock and a hard place">caught between a rock and a hard place</option><option value="doomed to fail">doomed to fail</option><option value="game the system">game the system</option><option value="in any way, shape, or form">in any way, shape, or form</option><option value="opening Pandora's box">opening Pandora's box</option><option value="seize the opportunity">seize the opportunity</option><option value="sooner or later">sooner or later</option><option value="worth doing">worth doing</option></select> — suddenly everyone wanted her help with something. Organising the entire company conference in two weeks seemed like <select class="gap-select" aria-label="Gap 9" data-answer="a Herculean task"><option value="">— выбери —</option><option value="a Herculean task">a Herculean task</option><option value="a siren song">a siren song</option><option value="a Trojan horse">a Trojan horse</option><option value="Achilles' heel">Achilles' heel</option><option value="caught between a rock and a hard place">caught between a rock and a hard place</option><option value="doomed to fail">doomed to fail</option><option value="game the system">game the system</option><option value="in any way, shape, or form">in any way, shape, or form</option><option value="opening Pandora's box">opening Pandora's box</option><option value="seize the opportunity">seize the opportunity</option><option value="sooner or later">sooner or later</option><option value="worth doing">worth doing</option></select>. She felt <select class="gap-select" aria-label="Gap 10" data-answer="caught between a rock and a hard place"><option value="">— выбери —</option><option value="a Herculean task">a Herculean task</option><option value="a siren song">a siren song</option><option value="a Trojan horse">a Trojan horse</option><option value="Achilles' heel">Achilles' heel</option><option value="caught between a rock and a hard place">caught between a rock and a hard place</option><option value="doomed to fail">doomed to fail</option><option value="game the system">game the system</option><option value="in any way, shape, or form">in any way, shape, or form</option><option value="opening Pandora's box">opening Pandora's box</option><option value="seize the opportunity">seize the opportunity</option><option value="sooner or later">sooner or later</option><option value="worth doing">worth doing</option></select>, unsure whether to disappoint her boss or her team. The supposedly harmless software her colleague recommended turned out to be <select class="gap-select" aria-label="Gap 11" data-answer="a Trojan horse"><option value="">— выбери —</option><option value="a Herculean task">a Herculean task</option><option value="a siren song">a siren song</option><option value="a Trojan horse">a Trojan horse</option><option value="Achilles' heel">Achilles' heel</option><option value="caught between a rock and a hard place">caught between a rock and a hard place</option><option value="doomed to fail">doomed to fail</option><option value="game the system">game the system</option><option value="in any way, shape, or form">in any way, shape, or form</option><option value="opening Pandora's box">opening Pandora's box</option><option value="seize the opportunity">seize the opportunity</option><option value="sooner or later">sooner or later</option><option value="worth doing">worth doing</option></select>, designed to steal confidential company data. And the promise of an easy promotion with no real responsibility sounded like <select class="gap-select" aria-label="Gap 12" data-answer="a siren song"><option value="">— выбери —</option><option value="a Herculean task">a Herculean task</option><option value="a siren song">a siren song</option><option value="a Trojan horse">a Trojan horse</option><option value="Achilles' heel">Achilles' heel</option><option value="caught between a rock and a hard place">caught between a rock and a hard place</option><option value="doomed to fail">doomed to fail</option><option value="game the system">game the system</option><option value="in any way, shape, or form">in any way, shape, or form</option><option value="opening Pandora's box">opening Pandora's box</option><option value="seize the opportunity">seize the opportunity</option><option value="sooner or later">sooner or later</option><option value="worth doing">worth doing</option></select> she knew she should resist.</div>
     <button class="btn" id="checkGaps1">Проверить</button>
     <div class="score-box" id="gapScore1" style="display:none;"></div>
 
     <div class="group-label">Текст 2 — история Древней Греции</div>
-    <div class="story-box" id="storyBox2"></div>
+    <div class="story-box" id="storyBox2" lang="en">Ancient Greek history is full of fascinating details. Alexander the Great managed to <select class="gap-select" aria-label="Gap 1" data-answer="conquer"><option value="">— выбери —</option><option value="conquer">conquer</option><option value="dominate">dominate</option><option value="elect">elect</option><option value="enslaved">enslaved</option><option value="immigrate">immigrate</option><option value="maintain">maintain</option><option value="sacred">sacred</option><option value="sanctuary">sanctuary</option><option value="tutor">tutor</option><option value="valuable">valuable</option></select> vast territories across three continents. In the following centuries, Greek settlers travelled far from their homelands, and some chose to <select class="gap-select" aria-label="Gap 2" data-answer="immigrate"><option value="">— выбери —</option><option value="conquer">conquer</option><option value="dominate">dominate</option><option value="elect">elect</option><option value="enslaved">enslaved</option><option value="immigrate">immigrate</option><option value="maintain">maintain</option><option value="sacred">sacred</option><option value="sanctuary">sanctuary</option><option value="tutor">tutor</option><option value="valuable">valuable</option></select> to Egypt. Alexandria became famous for its library. Buildings of this kind required considerable resources to <select class="gap-select" aria-label="Gap 3" data-answer="maintain"><option value="">— выбери —</option><option value="conquer">conquer</option><option value="dominate">dominate</option><option value="elect">elect</option><option value="enslaved">enslaved</option><option value="immigrate">immigrate</option><option value="maintain">maintain</option><option value="sacred">sacred</option><option value="sanctuary">sanctuary</option><option value="tutor">tutor</option><option value="valuable">valuable</option></select> properly. The library was renowned for its collection of incredibly <select class="gap-select" aria-label="Gap 4" data-answer="valuable"><option value="">— выбери —</option><option value="conquer">conquer</option><option value="dominate">dominate</option><option value="elect">elect</option><option value="enslaved">enslaved</option><option value="immigrate">immigrate</option><option value="maintain">maintain</option><option value="sacred">sacred</option><option value="sanctuary">sanctuary</option><option value="tutor">tutor</option><option value="valuable">valuable</option></select> scrolls. Aristotle, one of the greatest thinkers of his time, worked as a <select class="gap-select" aria-label="Gap 5" data-answer="tutor"><option value="">— выбери —</option><option value="conquer">conquer</option><option value="dominate">dominate</option><option value="elect">elect</option><option value="enslaved">enslaved</option><option value="immigrate">immigrate</option><option value="maintain">maintain</option><option value="sacred">sacred</option><option value="sanctuary">sanctuary</option><option value="tutor">tutor</option><option value="valuable">valuable</option></select> to the young Alexander. In ancient Athens, wealthy families often tried to <select class="gap-select" aria-label="Gap 6" data-answer="dominate"><option value="">— выбери —</option><option value="conquer">conquer</option><option value="dominate">dominate</option><option value="elect">elect</option><option value="enslaved">enslaved</option><option value="immigrate">immigrate</option><option value="maintain">maintain</option><option value="sacred">sacred</option><option value="sanctuary">sanctuary</option><option value="tutor">tutor</option><option value="valuable">valuable</option></select> political life. Many public officials were selected by lot, although citizens could <select class="gap-select" aria-label="Gap 7" data-answer="elect"><option value="">— выбери —</option><option value="conquer">conquer</option><option value="dominate">dominate</option><option value="elect">elect</option><option value="enslaved">enslaved</option><option value="immigrate">immigrate</option><option value="maintain">maintain</option><option value="sacred">sacred</option><option value="sanctuary">sanctuary</option><option value="tutor">tutor</option><option value="valuable">valuable</option></select> certain officials, such as generals. Ancient Greek society also included a large number of <select class="gap-select" aria-label="Gap 8" data-answer="enslaved"><option value="">— выбери —</option><option value="conquer">conquer</option><option value="dominate">dominate</option><option value="elect">elect</option><option value="enslaved">enslaved</option><option value="immigrate">immigrate</option><option value="maintain">maintain</option><option value="sacred">sacred</option><option value="sanctuary">sanctuary</option><option value="tutor">tutor</option><option value="valuable">valuable</option></select> people who had no political rights. Meanwhile, the site of Olympia functioned as a <select class="gap-select" aria-label="Gap 9" data-answer="sanctuary"><option value="">— выбери —</option><option value="conquer">conquer</option><option value="dominate">dominate</option><option value="elect">elect</option><option value="enslaved">enslaved</option><option value="immigrate">immigrate</option><option value="maintain">maintain</option><option value="sacred">sacred</option><option value="sanctuary">sanctuary</option><option value="tutor">tutor</option><option value="valuable">valuable</option></select> dedicated to Zeus, and the olive tree associated with the Olympic victory wreath was considered <select class="gap-select" aria-label="Gap 10" data-answer="sacred"><option value="">— выбери —</option><option value="conquer">conquer</option><option value="dominate">dominate</option><option value="elect">elect</option><option value="enslaved">enslaved</option><option value="immigrate">immigrate</option><option value="maintain">maintain</option><option value="sacred">sacred</option><option value="sanctuary">sanctuary</option><option value="tutor">tutor</option><option value="valuable">valuable</option></select>.</div>
     <button class="btn" id="checkGaps2">Проверить</button>
     <div class="score-box" id="gapScore2" style="display:none;"></div>
   </section>
@@ -120,144 +154,6 @@ document.getElementById("saveStudentName").addEventListener("click", () => {
   nameStatus.textContent = "Your name is saved for your next We Talk assignments.";
 });
 nameInput.addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("saveStudentName").click(); });
-
-const vocabIdioms = [
-  {term:"worth doing", key:"worth doing", ipa:"/wɜːθ ˈduːɪŋ/", ru:"стоит сделать; стоит затраченных усилий", ex:"Learning to sail is hard work, but it's definitely worth doing."},
-  {term:"sooner or later", key:"sooner or later", ipa:"/ˈsuːnər ɔː ˈleɪtə/", ru:"рано или поздно", ex:"You can avoid the problem for now, but sooner or later you'll have to face it."},
-  {term:"doomed to fail", key:"doomed to fail", ipa:"/duːmd tə feɪl/", ru:"обречённый на провал", ex:"Without major changes, the old business model was doomed to fail."},
-  {term:"seize the opportunity", key:"seize the opportunity", ipa:"/siːz ði ˌɒpəˈtjuːnəti/", ru:"воспользоваться возможностью", ex:"When the position opened up, she decided to seize the opportunity."},
-  {term:"game the system", key:"game the system", ipa:"/ɡeɪm ðə ˈsɪstəm/", ru:"обходить систему, хитрить с правилами", ex:"He found a clever way to game the system and avoid paying full price."},
-  {term:"in any way, shape, or form", key:"in any way, shape, or form", ipa:"/ɪn ˈeni weɪ ʃeɪp ɔː fɔːm/", ru:"каким бы то ни было образом (при отрицании — ни в какой форме)", ex:"She wasn't involved in the decision in any way, shape, or form."},
-  {term:"Achilles' heel", key:"Achilles' heel", ipa:"/əˈkɪliːz hiːl/", ru:"ахиллесова пята, слабое место", ex:"Public speaking has always been his Achilles' heel."},
-  {term:"opening Pandora's box", key:"opening Pandora's box", ipa:"/ˈəʊpənɪŋ pænˈdɔːrəz bɒks/", ru:"открытие ящика Пандоры; запуск цепочки непредвиденных проблем", ex:"Changing that one rule was like opening Pandora's box."},
-  {term:"a Herculean task", key:"a Herculean task", ipa:"/ə ˌhɜːkjəˈliːən tɑːsk/", ru:"титанический труд, геркулесова задача", ex:"Cleaning the entire house in a single day felt like a Herculean task."},
-  {term:"caught between a rock and a hard place", key:"caught between a rock and a hard place", ipa:"/kɔːt bɪˈtwiːn ə rɒk ənd ə hɑːd pleɪs/", ru:"между молотом и наковальней", ex:"He was caught between a rock and a hard place, unable to please both sides."},
-  {term:"a Trojan horse", key:"a Trojan horse", ipa:"/ə ˈtrəʊdʒən hɔːs/", ru:"троянский конь (скрытая угроза)", ex:"The free software update turned out to be a Trojan horse designed to steal personal data."},
-  {term:"a siren song", key:"a siren song", ipa:"/ə ˈsaɪrən sɒŋ/", ru:"зов сирен (соблазнительное, но опасное искушение)", ex:"The promise of easy money was a siren song that led him into debt."}
-];
-
-const vocabHistory = [
-  {term:"to conquer", key:"conquer", ipa:"/tə ˈkɒŋkə/", ru:"завоёвывать", ex:"Alexander the Great conquered vast stretches of territory across three continents."},
-  {term:"to immigrate", key:"immigrate", ipa:"/tu ˈɪmɪɡreɪt/", ru:"иммигрировать, переселяться", ex:"Thousands of people immigrated to the new cultural centre in search of opportunity."},
-  {term:"to maintain", key:"maintain", ipa:"/tə meɪnˈteɪn/", ru:"поддерживать в должном состоянии", ex:"The old library slowly fell apart because nobody properly maintained it."},
-  {term:"valuable", key:"valuable", ipa:"/ˈvæljuəbl/", ru:"ценный", ex:"The collection contained thousands of valuable manuscripts."},
-  {term:"a tutor", key:"tutor", ipa:"/ə ˈtjuːtə/", ru:"наставник, репетитор", ex:"The philosopher worked as a tutor to the young prince for several years."},
-  {term:"to dominate", key:"dominate", ipa:"/tə ˈdɒmɪneɪt/", ru:"доминировать, господствовать", ex:"Wealthy families continued to dominate the government for generations."},
-  {term:"enslaved", key:"enslaved", ipa:"/ɪnˈsleɪvd/", ru:"порабощённый, обращённый в рабство", ex:"Enslaved people were given no voice in the political system."},
-  {term:"a sanctuary", key:"sanctuary", ipa:"/ə ˈsæŋktʃuəri/", ru:"святилище, место поклонения", ex:"The ancient site was a sanctuary dedicated to one of the gods."},
-  {term:"sacred", key:"sacred", ipa:"/ˈseɪkrɪd/", ru:"священный", ex:"Winners were crowned with a branch cut from a sacred tree."},
-  {term:"to elect", key:"elect", ipa:"/tu ɪˈlekt/", ru:"избирать", ex:"In ancient Athens, citizens could elect military commanders."}
-];
-
-function buildCards(list, gridId){
-  const grid = document.getElementById(gridId);
-  list.forEach(v=>{
-    const card = document.createElement('div');
-    card.className='flip-card';
-    card.innerHTML = `
-      <div class="flip-inner">
-        <div class="flip-front">
-          <div class="term">${v.term}</div>
-          <div class="ipa">${v.ipa}</div>
-        </div>
-        <div class="flip-back">
-          <div class="ru">${v.ru}</div>
-          <div class="ex">${v.ex}</div>
-        </div>
-      </div>`;
-    card.tabIndex = 0;
-    card.setAttribute('role','button');
-    card.setAttribute('aria-pressed','false');
-    card.setAttribute('aria-label',v.term + ', ' + v.ipa);
-    const flip = () => {
-      const open = card.classList.toggle('flipped');
-      card.setAttribute('aria-pressed',String(open));
-      card.setAttribute('aria-label',open ? v.ru + '. ' + v.ex : v.term + ', ' + v.ipa);
-      card.querySelector('.flip-front').setAttribute('aria-hidden',String(open));
-      card.querySelector('.flip-back').setAttribute('aria-hidden',String(!open));
-    };
-    card.querySelector('.flip-back').setAttribute('aria-hidden','true');
-    card.addEventListener('click',flip);
-    card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}});
-    grid.appendChild(card);
-  });
-}
-buildCards(vocabIdioms, 'cardsGridIdioms');
-buildCards(vocabHistory, 'cardsGridHistory');
-
-const storyParts1 = [
-  "At work, Nina often feels that extra training is ",
-  "GAP:worth doing",
-  ", even when she doesn't have much free time. She knows that ",
-  "GAP:sooner or later",
-  ", her manager will notice her effort. Still, she worries that without stronger results, the whole project might be ",
-  "GAP:doomed to fail",
-  ". When a sudden opening came up on another team, she decided to ",
-  "GAP:seize the opportunity",
-  " and apply straight away. Meanwhile, one colleague keeps trying to ",
-  "GAP:game the system",
-  " by claiming credit for work he didn't do. Nina wasn't involved in his scheme ",
-  "GAP:in any way, shape, or form",
-  ", but it still makes her uncomfortable. Public speaking has always been her ",
-  "GAP:Achilles' heel",
-  ", even though she handles everything else with confidence. When she agreed to take on one more small task, it felt like ",
-  "GAP:opening Pandora's box",
-  " — suddenly everyone wanted her help with something. Organising the entire company conference in two weeks seemed like ",
-  "GAP:a Herculean task",
-  ". She felt ",
-  "GAP:caught between a rock and a hard place",
-  ", unsure whether to disappoint her boss or her team. The \"quick fix\" software her colleague recommended turned out to be ",
-  "GAP:a Trojan horse",
-  ", designed to steal confidential company data. And the offer of an easy promotion with no real responsibility sounded like ",
-  "GAP:a siren song",
-  " she knew she should resist."
-];
-
-const storyParts2 = [
-  "Ancient Greek history is full of fascinating details. Alexander the Great managed to ",
-  "GAP:conquer",
-  " huge stretches of land across three continents, and many Greeks later chose to ",
-  "GAP:immigrate",
-  " to the new cities that were built there. One of these cities, Alexandria, became famous for its library. Buildings of this kind required considerable resources to ",
-  "GAP:maintain",
-  " properly. The library was renowned for its collection of incredibly ",
-  "GAP:valuable",
-  " scrolls and books. Aristotle, one of the greatest thinkers of his time, worked as a ",
-  "GAP:tutor",
-  " to the young Alexander. In Athens, rich families often tried to ",
-  "GAP:dominate",
-  " political life. In Athens, many public officials were selected by lot, although citizens could ",
-  "GAP:elect",
-  " certain officials, such as generals. Ancient Greek society also included a large number of "
-  "GAP:enslaved",
-  " people who had absolutely no political rights. Meanwhile, the site of Olympia functioned as a ",
-  "GAP:sanctuary",
-  " dedicated to the god Zeus, and the olive trees that grew there were considered ",
-  "GAP:sacred",
-  "."
-];
-
-function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-
-function renderStory(storyParts, options, boxId){
-  const optsHtml = ['<option value="">— выбери —</option>'].concat(
-    shuffle(options).map(o=>`<option value="${o}">${o}</option>`)
-  ).join('');
-  const box = document.getElementById(boxId);
-  let html = '';
-  storyParts.forEach(part=>{
-    if(part.startsWith('GAP:')){
-      const answer = part.slice(4);
-      html += `<select class="gap-select" aria-label="Choose the missing expression" data-answer="${answer}">${optsHtml}</select>`;
-    } else {
-      html += part;
-    }
-  });
-  box.innerHTML = html;
-}
-
-renderStory(storyParts1, vocabIdioms.map(v=>v.key), 'storyBox1');
-renderStory(storyParts2, vocabHistory.map(v=>v.key), 'storyBox2');
 
 function wireCheck(boxId, buttonId, scoreId){
   document.getElementById(buttonId).addEventListener('click', ()=>{
