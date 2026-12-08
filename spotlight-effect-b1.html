@@ -1,264 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vocabulary: The Spotlight Effect (B1)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#183c48"><title>Vocabulary: The Spotlight Effect (B1)</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#FAFAF8;
-    --card:#FFFFFF;
-    --accent:#4A3FB5;
-    --accent-bg:#ECEAFB;
-    --good:#2C6B2C;
-    --good-bg:#E7F4E7;
-    --bad:#C84B4B;
-    --bad-bg:#FCEBEB;
-    --ink:#23262B;
-    --sub:#6B7178;
-    --line:#E7E5DD;
-    --card-back:#F1EFFB;
-    --font-display:"Fraunces", serif;
-    --font-body:"Work Sans", sans-serif;
-  }
-  *{box-sizing:border-box;}
-  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-body); line-height:1.55;}
-  h1,h2,h3{font-family:var(--font-display); font-weight:600; margin:0 0 .4em;}
-  .wrap{max-width:900px; margin:0 auto; padding:0 20px 80px;}
-  header.hero{padding:48px 20px 28px; text-align:center; border-bottom:1px solid var(--line);}
-  header.hero h1{font-size:2.1rem; color:var(--accent);}
-  header.hero p{color:var(--sub); max-width:580px; margin:0 auto; font-size:1.05rem;}
-  nav.stagebar{
-    position:sticky; top:0; z-index:50; background:rgba(250,250,248,0.95); backdrop-filter:blur(6px);
-    border-bottom:1px solid var(--line); display:flex; gap:6px; flex-wrap:wrap; justify-content:center; padding:10px 12px;
-  }
-  nav.stagebar a{font-size:.82rem; font-weight:600; color:var(--accent); text-decoration:none; padding:7px 13px; border-radius:999px; background:var(--accent-bg); white-space:nowrap;}
-  section{padding:46px 0; border-bottom:1px solid var(--line);}
-  section:last-of-type{border-bottom:none;}
-  .tag{display:inline-block; font-size:.75rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--accent); background:var(--accent-bg); padding:4px 10px; border-radius:6px; margin-bottom:10px;}
-  .sub{color:var(--sub); margin-bottom:22px; max-width:640px;}
-
-  .cardgrid{display:grid; grid-template-columns:repeat(auto-fill, minmax(190px,1fr)); gap:16px;}
-  .flip{perspective:1000px; height:190px; cursor:pointer;}
-  .flip-inner{position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d;}
-  .flip.flipped .flip-inner{transform:rotateY(180deg);}
-  .flip-face{position:absolute; inset:0; backface-visibility:hidden; border-radius:14px; border:2px solid var(--accent); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:14px; text-align:center;}
-  .flip-front{background:var(--card); color:var(--accent); font-family:var(--font-display); font-weight:600; font-size:1.12rem;}
-  .flip-front small{display:block; margin-top:8px; font-family:var(--font-body); font-weight:500; color:var(--sub); font-size:.78rem;}
-  .flip-back{background:var(--card-back); transform:rotateY(180deg); font-size:.84rem;}
-  .flip-back .ru{font-family:var(--font-display); font-weight:600; color:var(--accent); font-size:1rem;}
-  .flip-back .ex{font-size:.78rem; color:var(--ink); margin-top:6px; font-style:italic;}
-
-  .matchwrap{display:grid; grid-template-columns:1fr 1fr; gap:14px; max-width:680px; margin:0 auto;}
-  .matchcol{display:flex; flex-direction:column; gap:10px;}
-  .matchitem{padding:12px 14px; border:2px solid var(--line); border-radius:10px; background:var(--card); cursor:pointer; font-weight:600; text-align:center; transition:all .15s;}
-  .matchitem.selected{border-color:var(--accent); background:var(--accent-bg);}
-  .matchitem.correct{border-color:var(--good); background:var(--good-bg); color:var(--good); cursor:default;}
-  .matchitem.wrong{border-color:var(--bad); background:var(--bad-bg); animation:shake .3s;}
-  @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-4px);}75%{transform:translateX(4px);}}
-
-  .gaprow{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; font-size:1.02rem;}
-  .gaprow .num{font-weight:700; color:var(--accent); min-width:22px;}
-  .gap-input{border:2px solid var(--line); border-radius:8px; padding:6px 10px; font-family:var(--font-body); font-size:1rem; width:190px;}
-  .gap-input.correct{border-color:var(--good); background:var(--good-bg);}
-  .gap-input.wrong{border-color:var(--bad); background:var(--bad-bg);}
-  .checkbtn{border:none; background:var(--accent); color:#fff; padding:6px 14px; border-radius:8px; font-weight:600; cursor:pointer; font-family:var(--font-body);}
-  .wordbank{background:var(--accent-bg); border-radius:10px; padding:14px 18px; margin-bottom:22px; font-size:.9rem; color:var(--accent); font-weight:600;}
-
-  .quizrow{margin-bottom:18px; padding:14px 16px; background:var(--card); border:2px solid var(--line); border-radius:12px;}
-  .quizrow p{margin:0 0 10px; font-size:1.02rem;}
-  .quizopts{display:flex; gap:10px; flex-wrap:wrap;}
-  .quizopts button{
-    border:2px solid var(--accent); background:var(--card); color:var(--accent); font-weight:600;
-    padding:8px 16px; border-radius:999px; cursor:pointer; font-family:var(--font-body); font-size:.92rem;
-  }
-  .quizopts button.correct{background:var(--good-bg); border-color:var(--good); color:var(--good);}
-  .quizopts button.wrong{background:var(--bad-bg); border-color:var(--bad); color:var(--bad);}
-
-  footer{text-align:center; padding:30px 20px; color:var(--sub); font-size:.85rem;}
-</style>
-</head>
-<body>
-
-<header class="hero">
-  <h1>The Spotlight Effect — Vocabulary</h1>
-  <p>Phrasal verbs, idioms, and the difference between <em>see / watch / look at</em>. Level B1.</p>
-</header>
-
-<nav class="stagebar">
-  <a href="#cards">Flip cards</a>
-  <a href="#match">Match the words</a>
-  <a href="#gapfill">Fill the gaps</a>
-  <a href="#seewatch">See / Watch / Look at</a>
-</nav>
-
-<div class="wrap">
-
-<section id="cards">
-  <span class="tag">Step 1</span>
-  <h2>Flip cards</h2>
-  <p class="sub">Tap a card to see the translation and an example sentence.</p>
-  <div class="cardgrid" id="cardGrid"></div>
-</section>
-
-<section id="match">
-  <span class="tag">Step 2</span>
-  <h2>Match the words</h2>
-  <p class="sub">Click a word or phrase, then click its meaning.</p>
-  <div class="matchwrap">
-    <div class="matchcol" id="matchLeft"></div>
-    <div class="matchcol" id="matchRight"></div>
-  </div>
-</section>
-
-<section id="gapfill">
-  <span class="tag">Step 3</span>
-  <h2>Fill in the gaps</h2>
-  <p class="sub">Use the correct word or phrase from the word bank.</p>
-  <div class="wordbank">trip over · zoom in on · be hard on yourself · feel embarrassed · awkward · overthink · notice · nervous · mistake · silly</div>
-  <div id="gapList"></div>
-</section>
-
-<section id="seewatch">
-  <span class="tag">Step 4</span>
-  <h2>See / Watch / Look at</h2>
-  <p class="sub"><strong>See</strong> — notice something without trying (it just happens). <strong>Watch</strong> — pay attention to something moving or changing for a period of time. <strong>Look at</strong> — turn your eyes toward something on purpose, usually for a moment.</p>
-  <div id="quizList"></div>
-</section>
-
-</div>
-
-<footer>Made for a 1:1 lesson · We Talk</footer>
-
-<script>
-const words = [
-  {en:"trip over", ru:"споткнуться обо что-то", ex:"She tripped over a toy and nearly fell on the stairs."},
-  {en:"zoom in on", ru:"сосредоточиться на, приблизить", ex:"The article zooms in on why we feel so watched in public."},
-  {en:"be hard on yourself", ru:"быть слишком строгим к себе", ex:"Don't be so hard on yourself — everyone makes mistakes."},
-  {en:"feel embarrassed", ru:"чувствовать неловкость, смущение", ex:"I felt embarrassed when my phone rang during the meeting."},
-  {en:"awkward", ru:"неловкий, неудобный", ex:"There was an awkward silence after he forgot her name."},
-  {en:"overthink", ru:"слишком много думать, зацикливаться", ex:"He overthinks every small mistake he makes at work."},
-  {en:"notice", ru:"замечать", ex:"Nobody even noticed the stain on my shirt."},
-  {en:"nervous", ru:"нервный, взволнованный", ex:"She felt nervous before giving the presentation."},
-  {en:"mistake", ru:"ошибка", ex:"Everyone makes mistakes — it's part of learning."},
-  {en:"silly", ru:"глупый, смешной", ex:"It felt silly to worry about such a small thing."},
-  {en:"the spotlight effect", ru:"эффект прожектора (ощущение, что все на тебя смотрят)", ex:"The spotlight effect makes us think people notice our mistakes much more than they really do."}
-];
-
-function shuffle(arr){const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a;}
-
-const cardGrid = document.getElementById('cardGrid');
-words.forEach(w=>{
-  const el=document.createElement('div'); el.className='flip';
-  el.innerHTML=`<div class="flip-inner">
-    <div class="flip-face flip-front">${w.en}<small>tap to flip</small></div>
-    <div class="flip-face flip-back"><div class="ru">${w.ru}</div><div class="ex">${w.ex}</div></div>
-  </div>`;
-  el.addEventListener('click',()=>el.classList.toggle('flipped'));
-  cardGrid.appendChild(el);
-});
-
-const matchPairs = [
-  {en:"trip over", def:"fall because you hit something with your foot"},
-  {en:"zoom in on", def:"focus closely on"},
-  {en:"be hard on yourself", def:"criticize yourself too much"},
-  {en:"feel embarrassed", def:"to feel shy or uncomfortable because you think you did something silly"},
-  {en:"awkward moment", def:"a situation that feels uncomfortable or a little embarrassing"},
-  {en:"overthink", def:"to think about something too much, often worrying without a reason"},
-  {en:"the spotlight effect", def:"the feeling that other people notice and judge you much more than they really do"}
-];
-const matchLeft=document.getElementById('matchLeft');
-const matchRight=document.getElementById('matchRight');
-const leftOrder=shuffle(matchPairs);
-const rightOrder=shuffle(matchPairs);
-let selLeft=null, selRight=null;
-leftOrder.forEach(p=>{
-  const d=document.createElement('div'); d.className='matchitem'; d.textContent=p.en; d.dataset.en=p.en;
-  d.addEventListener('click',()=>onMatchClick(d,'left'));
-  matchLeft.appendChild(d);
-});
-rightOrder.forEach(p=>{
-  const d=document.createElement('div'); d.className='matchitem'; d.textContent=p.def; d.dataset.en=p.en;
-  d.addEventListener('click',()=>onMatchClick(d,'right'));
-  matchRight.appendChild(d);
-});
-function onMatchClick(el, side){
-  if(el.classList.contains('correct')) return;
-  if(side==='left'){ if(selLeft) selLeft.classList.remove('selected'); selLeft=el; el.classList.add('selected'); }
-  else { if(selRight) selRight.classList.remove('selected'); selRight=el; el.classList.add('selected'); }
-  if(selLeft && selRight){
-    if(selLeft.dataset.en===selRight.dataset.en){
-      selLeft.classList.remove('selected'); selRight.classList.remove('selected');
-      selLeft.classList.add('correct'); selRight.classList.add('correct');
-    } else {
-      selLeft.classList.add('wrong'); selRight.classList.add('wrong');
-      setTimeout(()=>{ selLeft.classList.remove('selected','wrong'); selRight.classList.remove('selected','wrong'); },600);
-    }
-    selLeft=null; selRight=null;
-  }
-}
-
-const gaps = [
-  {text:"Be careful not to ___ the box on the floor.", ans:"trip over"},
-  {text:"Let's ___ what causes the spotlight effect.", ans:"zoom in on"},
-  {text:"Try not to ___ after a small mistake — it happens to everyone.", ans:"be hard on yourself"},
-  {text:"I always ___ when I mispronounce a word in class.", ans:"feel embarrassed"},
-  {text:"There was an ___ pause when his phone rang in the quiet room.", ans:"awkward"},
-  {text:"She tends to ___ every message before she sends it.", ans:"overthink"},
-  {text:"Did anyone ___ that I was wearing different shoes today?", ans:"notice"},
-  {text:"He felt ___ before his first lesson with a new student.", ans:"nervous"},
-  {text:"Liking an old photo by accident is a harmless ___.", ans:"mistake"},
-  {text:"It sounds ___, but I was sure everyone was staring at me.", ans:"silly"}
-];
-const gapList=document.getElementById('gapList');
-gaps.forEach((g,i)=>{
-  const [before, after] = g.text.split('___');
-  const row=document.createElement('div'); row.className='gaprow';
-  row.innerHTML=`<span class="num">${i+1}.</span><span>${before}</span>
-    <input class="gap-input" type="text" data-ans="${g.ans}"><span>${after}</span>
-    <button class="checkbtn">Check</button>`;
-  const input=row.querySelector('input'); const btn=row.querySelector('button');
-  btn.addEventListener('click',()=>{
-    const val=input.value.trim().toLowerCase();
-    if(val===g.ans.toLowerCase()){ input.classList.remove('wrong'); input.classList.add('correct'); }
-    else { input.classList.remove('correct'); input.classList.add('wrong'); }
-  });
-  gapList.appendChild(row);
-});
-
-const quiz = [
-  {text:"I ___ a strange car outside the house when I came home.", options:["saw","watched","looked at"], ans:"saw"},
-  {text:"We ___ a really good film last night.", options:["saw","watched","looked at"], ans:"watched"},
-  {text:"Can you ___ this photo and tell me what's wrong with it?", options:["see","watch","look at"], ans:"look at"},
-  {text:"I ___ him cross the street without even looking.", options:["saw","watched","looked at"], ans:"saw"},
-  {text:"She loves to ___ the sunset every evening from her balcony.", options:["see","watch","look at"], ans:"watch"},
-  {text:"He ___ at his phone for a few seconds before answering.", options:["saw","watched","looked"], ans:"looked"},
-  {text:"Did you ___ the match yesterday? It lasted three hours.", options:["see","watch","look at"], ans:"watch"},
-  {text:"I didn't ___ the mistake until my teacher pointed it out.", options:["see","watch","look at"], ans:"see"},
-  {text:"Please ___ this sentence carefully before you answer.", options:["see","watch","look at"], ans:"look at"},
-  {text:"We ___ the kids play in the park for an hour.", options:["saw","watched","looked at"], ans:"watched"}
-];
-const quizList=document.getElementById('quizList');
-quiz.forEach((q,i)=>{
-  const row=document.createElement('div'); row.className='quizrow';
-  const opts=shuffle(q.options);
-  row.innerHTML=`<p>${i+1}. ${q.text}</p><div class="quizopts"></div>`;
-  const optsDiv=row.querySelector('.quizopts');
-  opts.forEach(o=>{
-    const b=document.createElement('button'); b.textContent=o;
-    b.addEventListener('click',()=>{
-      if(optsDiv.querySelector('.correct')) return;
-      if(o===q.ans){ b.classList.add('correct'); }
-      else { b.classList.add('wrong'); setTimeout(()=>b.classList.remove('wrong'),600); }
-    });
-    optsDiv.appendChild(b);
-  });
-  quizList.appendChild(row);
-});
-</script>
-
-</body>
-</html>
+:root{--ink:#203b43;--deep:#193c49;--sea:#38616a;--cream:#f6eee0;--paper:#fbf8ef;--gold:#ab875d;--line:#c3b9a3;--muted:#52605e;--font:'Poppins',Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#d9dfdb;color:var(--ink);font:400 15px/1.75 var(--font);overflow-wrap:break-word}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #a87b42;outline-offset:3px}main{max-width:1120px;padding:24px clamp(15px,4vw,48px) 48px;margin:auto}.brand{display:flex;justify-content:space-between;align-items:center;color:var(--deep);font-size:12px;letter-spacing:.15em;font-weight:600;margin-bottom:16px;text-transform:uppercase}.brand span:last-child{font-size:10px;font-weight:500}.hero{position:relative;overflow:hidden;padding:clamp(28px,6vw,65px);padding-bottom:105px;background:#d5c7ac;color:#1b3943;border:1px solid #aab8ad;min-height:340px;isolation:isolate}.hero:after{content:'';position:absolute;inset:10px;border:1px solid #fff4d8a0;pointer-events:none}.hero-art{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}.hero-copy{max-width:700px;position:relative}.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin:0 0 12px}.hero h1{font-size:clamp(36px,6.6vw,76px);line-height:1.04;font-weight:600;letter-spacing:-.055em;margin:0 0 16px}.hero p:last-child{max-width:480px;margin:0;color:#2e494d;font-size:14px;font-weight:500}.student{margin:23px 0 42px;padding:clamp(17px,3vw,26px);background:var(--paper);border:1px solid var(--line)}.student label{display:block;font-size:13px;font-weight:600;margin-bottom:8px}.name-row{display:flex;gap:10px}.name-row input{min-width:0;flex:1;background:#fffdf6;border:1px solid #a8b2a7;padding:11px 14px;font-size:16px;color:var(--ink);border-radius:2px}.btn{min-height:44px;background:var(--deep);border:1px solid var(--deep);color:#fff;padding:10px 20px;font-size:13px;font-weight:500;border-radius:2px}.memo,.status{font-size:12px;color:var(--muted);margin:10px 0 0;line-height:1.8}.status:empty{display:none}.head{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:14px}.head .eyebrow,.reading .eyebrow{color:#78583a;margin:0 0 5px}h2{font-size:clamp(26px,4vw,38px);line-height:1.16;font-weight:600;letter-spacing:-.045em;margin:0;color:var(--deep)}.count{font-size:12px;color:var(--muted);white-space:nowrap}.intro{font-size:13px;color:var(--muted);margin:0 0 13px}.collocations{font-size:12px;background:#e8e4d7;border-left:2px solid #a28559;padding:12px 15px;margin:0 0 21px;color:#3e504b}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.flip{height:275px;width:100%;min-width:0;padding:0;border:0;background:transparent;perspective:1300px;touch-action:manipulation;color:inherit;text-align:center}.inner{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s ease}.flip[aria-pressed=true] .inner{transform:rotateY(180deg)}.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:1px solid #728c89;border-radius:3px;padding:38px 18px;box-shadow:0 5px 13px #243a3c18}.front{background:linear-gradient(160deg,#315662,#173c49);color:#fff7e6}.flip:nth-child(3n+2) .front{background:linear-gradient(155deg,#537d7a,#2e575c);color:#fff8e9}.flip:nth-child(3n+3) .front{background:linear-gradient(150deg,#f0dec0,#c6bda8);color:#24434b;border-color:#b3a78c}.front:before{content:'';position:absolute;inset:9px;border:1px solid currentColor;opacity:.22;pointer-events:none}.number,.turn{position:absolute;font-size:10px;letter-spacing:.06em;opacity:.9}.number{top:15px;left:15px}.turn{bottom:15px;right:15px}.word{font-size:clamp(20px,2.7vw,27px);font-weight:600;letter-spacing:-.035em;line-height:1.28;max-width:100%;overflow-wrap:anywhere}.ipa{font:20px/1.35 'Times New Roman',serif;margin-top:12px;max-width:100%}.back{transform:rotateY(180deg);background:var(--paper);color:#24434b;border-color:#b9b8a4}.translation{font-size:16px;font-weight:600;line-height:1.4}.example{font-size:13px;line-height:1.55;border-top:1px solid #c9c6b1;margin-top:12px;padding-top:12px}.reading{margin:42px 0 0;padding:clamp(20px,5vw,52px);background:var(--paper);border:1px solid var(--line)}.reading h2{margin-bottom:13px}.instruction{font-size:13px;color:var(--muted);margin:0 0 25px}.reading-body{max-width:780px;margin:auto;font-size:16px;line-height:2}.reading-body p{margin:0 0 20px}.gap-wrap{display:inline;white-space:normal}.gap{font:500 15px/1.5 var(--font);width:var(--gap-width);max-width:100%;min-height:38px;vertical-align:baseline;padding:5px 9px;margin:3px 1px;border:1px solid #a6b0a7;border-bottom:2px solid #527a79;background:#fffdf7;color:var(--ink);border-radius:2px}.gap.correct{border-color:#527650;background:#e3edde}.gap.incorrect{border-color:#a36858;background:#f7e9e2}.feedback{font-size:12px;color:#874c3b;margin:0 4px;overflow-wrap:anywhere}.feedback:empty{display:none}.actions{display:flex;flex-wrap:wrap;gap:10px;max-width:780px;margin:24px auto 0}.secondary{background:transparent;color:var(--deep)}#score{width:100%;font-size:15px;font-weight:600;margin:0;color:var(--deep)}#score:empty{display:none}footer{text-align:center;font-size:11px;color:var(--muted);letter-spacing:.1em;margin-top:26px;text-transform:uppercase}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){main{padding-top:16px}.hero{min-height:300px;padding-bottom:110px}.hero h1{font-size:clamp(37px,9vw,54px)}.grid{grid-template-columns:1fr;gap:12px}.flip{height:270px}.word{font-size:25px}.name-row{flex-wrap:wrap}.name-row input,.name-row button{flex:auto;width:100%}.reading-body{font-size:15px}.head{align-items:flex-start}}@media(prefers-reduced-motion:reduce){.inner{transition:none}}
+</style></head><body><main>
+<div class="brand"><span>WeTalk.Ru</span><span>English · B1</span></div>
+<header class="hero"><svg class="hero-art" viewBox="0 0 1100 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#b6c4c4"/><stop offset=".43" stop-color="#f8e9ce"/><stop offset=".72" stop-color="#efd6b1"/><stop offset="1" stop-color="#8ba9a5"/></linearGradient><radialGradient id="light"><stop stop-color="#fff5d5" stop-opacity=".95"/><stop offset="1" stop-color="#fff5d5" stop-opacity="0"/></radialGradient><linearGradient id="sea" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#779f99"/><stop offset=".4" stop-color="#376f76"/><stop offset="1" stop-color="#143c4b"/></linearGradient><linearGradient id="wave" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#95c7ba"/><stop offset=".42" stop-color="#518d88"/><stop offset="1" stop-color="#173d4d"/></linearGradient><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><filter id="soft"><feGaussianBlur stdDeviation="9"/></filter></defs>
+<rect width="1100" height="420" fill="url(#sky)"/><ellipse cx="820" cy="147" rx="220" ry="155" fill="url(#light)"/><circle cx="820" cy="170" r="26" fill="#fff2cb" opacity=".8"/><g fill="#e1dfce" opacity=".56" filter="url(#soft)"><path d="M0 50Q145 12 300 48T640 35Q496 79 340 78T0 75Z"/><path d="M620 108Q790 78 1100 100V131Q881 114 620 136Z"/></g><path d="M0 223Q220 218 430 226T820 221T1100 224V420H0Z" fill="url(#sea)"/><g stroke="#f6dbac" fill="none" opacity=".48"><path d="M755 238Q821 229 881 239M720 250Q817 243 907 251M710 265Q815 251 941 267M675 284Q824 271 971 282" stroke-width="2"/><path d="M42 246Q186 236 300 246T560 247M85 269Q216 257 325 270T580 270" stroke-width="1.5"/></g>
+<path d="M0 332Q170 278 337 319T648 302Q810 256 939 289Q1030 307 1100 294V420H0Z" fill="url(#wave)"/><path d="M0 333Q170 278 337 319T648 302Q810 256 939 289Q1030 307 1100 294" fill="none" stroke="#d8e6d4" stroke-width="3.5" opacity=".7"/><path d="M0 390Q126 352 251 372T510 355Q670 310 799 344Q936 383 1100 334V420H0Z" fill="#214d5c"/><path d="M0 390Q126 352 251 372T510 355Q670 310 799 344Q936 383 1100 334" fill="none" stroke="#b1d5c8" stroke-width="4" opacity=".65"/><path d="M0 416Q170 380 333 405T650 385Q849 353 1100 391V420H0Z" fill="#183c49"/>
+<rect width="1100" height="420" filter="url(#grain)" opacity=".065" style="mix-blend-mode:multiply"/></svg><div class="hero-copy"><p class="eyebrow">Vocabulary · Psychology</p><h1>The Spotlight<br>Effect</h1><p>Why we feel as though everyone is watching us.</p></div></header>
+<section class="student" lang="ru"><form id="nameForm"><label for="studentName">Имя</label><div class="name-row"><input id="studentName" autocomplete="given-name" maxlength="80" placeholder="Имя" required><button class="btn" type="submit">Сохранить</button></div><p class="memo">Пожалуйста, введи своё имя. Вводи его всегда точно так же, как в первый раз. Это важно для отслеживания твоих результатов. Ты можешь проходить этот материал сколько угодно раз.</p><p class="status" id="status" role="status"></p></form></section>
+<section id="cards" aria-labelledby="cardHeading"><div class="head"><div><p class="eyebrow">01 / Vocabulary</p><h2 id="cardHeading">Words &amp; expressions</h2></div><span class="count" id="progress" aria-live="polite">0 / 11</span></div><p class="intro">Tap each card to reveal its translation and example.</p><p class="collocations" lang="ru"><strong>Collocations — коллокации.</strong> Мы не разделяем устойчивые словосочетания на отдельные слова: учим их целиком.</p><div class="grid"><button class="flip" type="button" aria-pressed="false" aria-label="trip over — показать перевод" data-term="trip over"><span class="inner"><span class="face front"><span class="number">01 / 11</span><span class="word">trip over</span><span class="ipa">/trɪp ˈəʊvə/</span><span class="turn" aria-hidden="true">Перевернуть ↻</span></span><span class="face back" aria-hidden="true"><span class="number">01 / 11</span><span class="translation" lang="ru">споткнуться обо что-то</span><span class="example">She tripped over a toy and nearly fell on the stairs.</span><span class="turn" aria-hidden="true">Вернуться ↻</span></span></span></button>
+<button class="flip" type="button" aria-pressed="false" aria-label="zoom in on — показать перевод" data-term="zoom in on"><span class="inner"><span class="face front"><span class="number">02 / 11</span><span class="word">zoom in on</span><span class="ipa">/zuːm ɪn ɒn/</span><span class="turn" aria-hidden="true">Перевернуть ↻</span></span><span class="face back" aria-hidden="true"><span class="number">02 / 11</span><span class="translation" lang="ru">приблизить изображение чего-либо; сосредоточиться на чём-либо</span><span class="example">The article zooms in on why we feel so watched in public.</span><span class="turn" aria-hidden="true">Вернуться ↻</span></span></span></button>
+<button class="flip" type="button" aria-pressed="false" aria-label="be hard on yourself — показать перевод" data-term="be hard on yourself"><span class="inner"><span class="face front"><span class="number">03 / 11</span><span class="word">be hard on yourself</span><span class="ipa">/biː hɑːd ɒn jəˈself/</span><span class="turn" aria-hidden="true">Перевернуть ↻</span></span><span class="face back" aria-hidden="true"><span class="number">03 / 11</span><span class="translation" lang="ru">быть слишком строгим к себе</span><span class="example">Don't be so hard on yourself — everyone makes mistakes.</span><span class="turn" aria-hidden="true">Вернуться ↻</span></span></span></button>
+<button class="flip" type="button" aria-pressed="false" aria-label="feel embarrassed — показать перевод" data-term="feel embarrassed"><span class="inner"><span class="face front"><span class="number">04 / 11</span><span class="word">feel embarrassed</span><span class="ipa">/fiːl ɪmˈbærəst/</span><span class="turn" aria-hidden="true">Перевернуть ↻</span></span><span class="face back" aria-hidden="true"><span class="number">04 / 11</span><span class="translation" lang="ru">чувствовать неловкость, смущение</span><span class="example">I felt embarrassed when my phone rang during the meeting.</span><span class="turn" aria-hidden="true">Вернуться ↻</span></span></span></button>
+<button class="flip" type="button" aria-pressed="false" aria-label="awkward — показать перевод" data-term="awkward"><span class="inner"><span class="face front"><span class="number">05 / 11</span><span class="word">awkward</span><span class="ipa">/ˈɔːkwəd/</span><span class="turn" aria-hidden="true">Перевернуть ↻</span></span><span class="face back" aria-hidden="true"><span class="number">05 / 11</span><span class="translation" lang="ru">неловкий, неудобный</span><span class="example">There was an awkward silence after he forgot her name.</span><span class="turn" aria-hidden="true">Вернуться ↻</span></span></span></button>
+<button class="flip" type="button" aria-pressed="false" aria-label="overthink — показать перевод" data-term="overthink"><span class="inner"><span class="face front"><span class="number">06 / 11</span><span class="word">overthink</span><span class="ipa">/ˌəʊvəˈθɪŋk/</span><span class="turn" aria-hidden="true">Перевернуть ↻</span></span><span class="face back" aria-hidden="true"><span class="number">06 / 11</span><span class="translation" lang="ru">слишком много думать, зацикливаться</span><span class="example">He overthinks every small mistake he makes at work.</span><span class="turn" aria-hidden="true">Вернуться ↻</span></span></span></button>
+<button class="flip" type="button" aria-pressed="false" aria-label="notice — показать перевод" data-term="notice"><span class="inner"><span class="face front"><span class="number">07 / 11</span><span class="word">notice</span><span class="ipa">/ˈnəʊtɪs/</span><span class="turn" aria-hidden="true">Перевернуть ↻</span></span><span class="face back" aria-hidden="true"><span class="number">07 / 11</span><span class="translation" lang="ru">замечать</span><span class="example">Nobody even noticed the stain on my shirt.</span><span class="turn" aria-hidden="true">Вернуться ↻</span></span></span></button>
+<button class="flip" type="button" aria-pressed="false" aria-label="nervous — показать перевод" data-term="nervous"><span class="inner"><span class="face front"><span class="number">08 / 11</span><span class="word">nervous</span><span class="ipa">/ˈnɜːvəs/</span><span class="turn" aria-hidden="true">Перевернуть ↻</span></span><span class="face back" aria-hidden="true"><span class="number">08 / 11</span><span class="translation" lang="ru">нервничающий, взволнованный</span><span class="example">She felt nervous before giving the presentation.</span><span class="turn" aria-hidden="true">Вернуться ↻</span></span></span></button>
+<button class="flip" type="button" aria-pressed="false" aria-label="mistake — показать перевод" data-term="mistake"><span class="inner"><span class="face front"><span class="number">09 / 11</span><span class="word">mistake</span><span class="ipa">/mɪˈsteɪk/</span><span class="turn" aria-hidden="true">Перевернуть ↻</span></span><span class="face back" aria-hidden="true"><span class="number">09 / 11</span><span class="translation" lang="ru">ошибка</span><span class="example">Everyone makes mistakes — it's part of learning.</span><span class="turn" aria-hidden="true">Вернуться ↻</span></span></span></button>
+<button class="flip" type="button" aria-pressed="false" aria-label="silly — показать перевод" data-term="silly"><span class="inner"><span class="face front"><span class="number">10 / 11</span><span class="word">silly</span><span class="ipa">/ˈsɪli/</span><span class="turn" aria-hidden="true">Перевернуть ↻</span></span><span class="face back" aria-hidden="true"><span class="number">10 / 11</span><span class="translation" lang="ru">глупый, нелепый</span><span class="example">It felt silly to worry about such a small thing.</span><span class="turn" aria-hidden="true">Вернуться ↻</span></span></span></button>
+<button class="flip" type="button" aria-pressed="false" aria-label="the spotlight effect — показать перевод" data-term="the spotlight effect"><span class="inner"><span class="face front"><span class="number">11 / 11</span><span class="word">the spotlight effect</span><span class="ipa">/ðə ˈspɒtlaɪt ɪˈfekt/</span><span class="turn" aria-hidden="true">Перевернуть ↻</span></span><span class="face back" aria-hidden="true"><span class="number">11 / 11</span><span class="translation" lang="ru">эффект прожектора (склонность переоценивать, насколько окружающие обращают на нас внимание)</span><span class="example">The spotlight effect makes us think people notice our mistakes much more than they really do.</span><span class="turn" aria-hidden="true">Вернуться ↻</span></span></span></button></div></section>
+<section id="reading" class="reading" aria-labelledby="readingHeading"><p class="eyebrow">02 / Vocabulary in context</p><h2 id="readingHeading">An afternoon by the sea</h2><p class="instruction">Complete the text by typing the correct words or expressions from the flashcards. Write each expression in full.</p><div class="reading-body"><p>Last Friday, I went to an art gallery by the sea with a friend. I had agreed to give a short talk about my favourite painting, but speaking in front of strangers always made me feel <span class="gap-wrap"><input type="text" class="gap" aria-label="Gap 1" data-answer="nervous" placeholder="1 · …" autocapitalize="off" autocomplete="off" spellcheck="false" style="--gap-width:14ch"><span class="feedback" aria-live="polite"></span></span>. I was so worried about the talk that I managed to <span class="gap-wrap"><input type="text" class="gap" aria-label="Gap 2" data-answer="trip over" placeholder="2 · …" autocapitalize="off" autocomplete="off" spellcheck="false" style="--gap-width:14ch"><span class="feedback" aria-live="polite"></span></span> a bag someone had left on the floor. I didn't fall, but I immediately began to <span class="gap-wrap"><input type="text" class="gap" aria-label="Gap 3" data-answer="feel embarrassed" placeholder="3 · …" autocapitalize="off" autocomplete="off" spellcheck="false" style="--gap-width:14.4ch"><span class="feedback" aria-live="polite"></span></span>.</p>
+<p>When I stood up to speak, I forgot the artist's name for a moment. There was an <span class="gap-wrap"><input type="text" class="gap" aria-label="Gap 4" data-answer="awkward" placeholder="4 · …" autocapitalize="off" autocomplete="off" spellcheck="false" style="--gap-width:14ch"><span class="feedback" aria-live="polite"></span></span> silence before I remembered it. I was sure everyone would <span class="gap-wrap"><input type="text" class="gap" aria-label="Gap 5" data-answer="notice" placeholder="5 · …" autocapitalize="off" autocomplete="off" spellcheck="false" style="--gap-width:14ch"><span class="feedback" aria-live="polite"></span></span> every little thing I did wrong. After the talk, I started to <span class="gap-wrap"><input type="text" class="gap" aria-label="Gap 6" data-answer="overthink" placeholder="6 · …" autocapitalize="off" autocomplete="off" spellcheck="false" style="--gap-width:14ch"><span class="feedback" aria-live="polite"></span></span> what had happened, going over each moment in my mind.</p>
+<p>My friend smiled and said, “Don't <span class="gap-wrap"><input type="text" class="gap" aria-label="Gap 7" data-answer="be hard on yourself" placeholder="7 · …" autocapitalize="off" autocomplete="off" spellcheck="false" style="--gap-width:16.35ch"><span class="feedback" aria-live="polite"></span></span>. Making a <span class="gap-wrap"><input type="text" class="gap" aria-label="Gap 8" data-answer="mistake" placeholder="8 · …" autocapitalize="off" autocomplete="off" spellcheck="false" style="--gap-width:14ch"><span class="feedback" aria-live="polite"></span></span> is perfectly normal. Most people were simply enjoying the paintings.” She told me about a psychological phenomenon called <span class="gap-wrap"><input type="text" class="gap" aria-label="Gap 9" data-answer="the spotlight effect" placeholder="9 · …" autocapitalize="off" autocomplete="off" spellcheck="false" style="--gap-width:17ch"><span class="feedback" aria-live="polite"></span></span>: we often think people pay more attention to us than they actually do.</p>
+<p>On the way home, we stopped by the sea and took some photographs. When I used my phone to <span class="gap-wrap"><input type="text" class="gap" aria-label="Gap 10" data-answer="zoom in on" placeholder="10 · …" autocapitalize="off" autocomplete="off" spellcheck="false" style="--gap-width:14ch"><span class="feedback" aria-live="polite"></span></span> a small boat in the distance, I thought about how easy it is to focus too much on one tiny detail. Suddenly, my fear of being judged seemed rather <span class="gap-wrap"><input type="text" class="gap" aria-label="Gap 11" data-answer="silly" placeholder="11 · …" autocapitalize="off" autocomplete="off" spellcheck="false" style="--gap-width:14ch"><span class="feedback" aria-live="polite"></span></span>. It had been a lovely afternoon after all.</p></div><div class="actions"><button type="button" class="btn" id="check">Check answers</button><button type="button" class="btn secondary" id="reset">Try again</button><p id="score" role="status"></p></div></section><footer>WeTalk.Ru · The Spotlight Effect · B1</footer></main>
+<script src="shared/results-logger.js"></script><script>
+(function(){'use strict';const input=document.getElementById('studentName'),status=document.getElementById('status'),cards=Array.from(document.querySelectorAll('.flip')),gaps=Array.from(document.querySelectorAll('.gap')),progress=document.getElementById('progress'),score=document.getElementById('score');let name='',seen=new Set();try{input.value=localStorage.getItem('wt_student_name')||'';}catch(e){}
+function setFace(card,back){card.setAttribute('aria-pressed',String(back));card.querySelector('.front').setAttribute('aria-hidden',String(back));card.querySelector('.back').setAttribute('aria-hidden',String(!back));card.setAttribute('aria-label',card.dataset.term+(back?' — '+card.querySelector('.translation').textContent+'. '+card.querySelector('.example').textContent+' — вернуться':' — показать перевод'));}
+function save(){const value=input.value.trim();if(!value){status.textContent='Пожалуйста, введи своё имя.';input.focus();return false;}if(value!==name){name=value;seen=new Set();cards.forEach(c=>setFace(c,false));progress.textContent='0 / '+cards.length;}try{localStorage.setItem('wt_student_name',name);}catch(e){}status.textContent='Имя сохранено: '+name;return true;}
+document.getElementById('nameForm').addEventListener('submit',e=>{e.preventDefault();save();});cards.forEach(card=>card.addEventListener('click',()=>{if(!name||input.value.trim()!==name){if(!save())return;}const back=card.getAttribute('aria-pressed')!=='true';setFace(card,back);if(back){seen.add(card.dataset.term);progress.textContent=seen.size+' / '+cards.length;}}));
+function norm(value){return value.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');}
+function clear(field){field.classList.remove('correct','incorrect');field.nextElementSibling.textContent='';field.removeAttribute('aria-invalid');}
+gaps.forEach(field=>field.addEventListener('input',()=>{clear(field);score.textContent='';}));document.getElementById('check').addEventListener('click',()=>{if(!save())return;let count=0;gaps.forEach((field,i)=>{const chosen=field.value.trim(),answer=field.dataset.answer,ok=norm(chosen)===norm(answer);clear(field);field.classList.add(ok?'correct':'incorrect');field.setAttribute('aria-invalid',String(!ok));if(ok)count++;else field.nextElementSibling.textContent='[Correct: '+answer+']';if(typeof window.logStudentResult==='function')window.logStudentResult({name,kind:'Text gap-fill — The Spotlight Effect',phrase:'Gap '+(i+1),chosen:chosen||'No answer',answer,correct:ok,page:location.pathname});});score.textContent=count+' / '+gaps.length+' correct';if(typeof window.logStudentResult!=='function')status.textContent='Сервис отправки результатов недоступен.';});document.getElementById('reset').addEventListener('click',()=>{gaps.forEach(field=>{field.value='';clear(field);});score.textContent='';gaps[0].focus();});
+})();
+</script></body></html>
