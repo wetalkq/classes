@@ -71,10 +71,11 @@ audio{width:100%;margin-top:8px}
 <div class="top"><b>WeTalk</b><span>Отчёт для преподавателя</span></div>
 <main id="app"></main>
 <script src="../test/data.js"></script>
+<script src="../test/data-v2.js"></script>
 <script>
 (function(){
 var LV=["A1","A2","B1","B2","C1"],LVN={A1:"Начальный",A2:"Элементарный",B1:"Средний",B2:"Выше среднего",C1:"Продвинутый"};
-var BAND={low:"простой",mid:"средний",high:"сложный"};
+var BAND={low:"простой",mid:"средний",high:"сложный",advanced:"продвинутый"};
 var app=document.getElementById("app");
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fail(m){app.innerHTML='<div class="err"><h1>Отчёт не открылся</h1><p>'+m+'</p></div>'}
@@ -83,11 +84,24 @@ try{var h=location.hash.slice(1).replace(/-/g,"+").replace(/_/g,"/");while(h.len
 catch(e){return fail("Ссылка повреждена или неполная. Откройте её из письма целиком.")}
 if(!d||!d.g)return fail("В ссылке нет данных теста.");
 
-var g=d.g.map(function(x){var L=LV[x[0]],q=BANK[L]&&BANK[L][x[1]];if(!q)return null;var ok=x[2]===0;
+var v2=d.v===2?WT_TEST_V2:null;
+var questionBank=v2?v2.bank:BANK,readBank=v2?v2.read:READ,listenBank=v2?v2.listen:LISTEN;
+var g=d.g.map(function(x){var L=LV[x[0]],q=questionBank[L]&&questionBank[L][x[1]];if(!q)return null;var ok=x[2]===0;
  return {lv:L,q:q[0],right:q[1][0],me:x[2]<0?null:q[1][x[2]],ok:ok,topic:q[2]}}).filter(Boolean);
 var gOk=g.filter(function(x){return x.ok}).length;
 function rl(src,arr){return (src&&src.q||[]).map(function(q,k){var oi=arr[k];return {q:q[0],right:q[1][0],me:oi==null||oi<0?null:q[1][oi],ok:oi===0}})}
-var R=READ[d.rb],Lt=LISTEN[d.lb],rr=rl(R,d.r||[]),ll=rl(Lt,d.l||[]);
+var R=readBank[d.rb],Lt=listenBank[d.lb];
+var R2=v2&&d.r&&d.r.length===6?v2.readFollow[d.rb]:null;
+var L2=v2&&d.l&&d.l.length===6?v2.listenFollow[d.lb]:null;
+var rr=rl(R,d.r||[]),ll=rl(Lt,d.l||[]);
+var rr2=R2?rl(R2,d.r.slice(4)):[],ll2=L2?rl(L2,d.l.slice(4)):[];
+function scoreAnswers(answers){return answers.filter(function(x){return x.ok}).length}
+function followUpReport(item,answers,transcript){
+ if(!item)return "";
+ var content=transcript?item.lines.map(function(line){return '<p>'+esc(line[1])+'</p>'}).join(""):item.text;
+ return '<h3>Дополнительная проверка · '+esc(item.title)+'</h3><details><summary>Показать материал</summary><div class="src" lang="en">'+content+'</div></details>'+
+  answers.map(function(x,i){return qcard(x,i+4,true)}).join("");
+}
 var rOk=rr.filter(function(x){return x.ok}).length,lOk=ll.filter(function(x){return x.ok}).length;
 var dt=d.t?new Date(d.t):null;
 
@@ -104,7 +118,7 @@ var h='';
 h+='<section class="card"><div class="head"><div><span class="k">Тест уровня · '+(dt?dt.toLocaleString("ru-RU",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"}):"")+'</span><h1>'+esc(d.n||"Без имени")+'</h1><p class="meta">'+(d.a?esc(d.a)+' лет':'')+(d.fm?' · '+esc(d.fm):'')+'</p>'+
  (d.ph?'<a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+esc(String(d.ph).replace(/\D/g,""))+'">WhatsApp: '+esc(d.ph)+'</a>':'')+'</div>'+
  '<div class="lvl">'+esc(d.lv)+'<small>'+esc(LVN[d.lv]||"")+' · ориентировочно</small></div></div>'+
- '<div class="score"><div><b>'+gOk+' / '+g.length+'</b><span>грамматика и лексика</span></div><div><b>'+rOk+' / '+rr.length+'</b><span>чтение</span></div><div><b>'+lOk+' / '+ll.length+'</b><span>аудирование</span></div></div>';
+ '<div class="score"><div><b>'+gOk+' / '+g.length+'</b><span>грамматика и лексика</span></div><div><b>'+(rOk+scoreAnswers(rr2))+' / '+(rr.length+rr2.length)+'</b><span>чтение</span></div><div><b>'+(lOk+scoreAnswers(ll2))+' / '+(ll.length+ll2.length)+'</b><span>аудирование</span></div></div>';
 var blocks=[];for(var i=0;i<g.length;i+=6){var b=g.slice(i,i+6);blocks.push(b[0].lv+' '+b.filter(function(x){return x.ok}).length+'/6')}
 h+='<div class="path">Путь по уровням: '+blocks.map(function(t){return '<i>'+t+'</i>'}).join("→ ")+' · грамматика на уровне <b>'+esc(d.G||"")+'</b></div></section>';
 /* анкета */
@@ -117,9 +131,9 @@ h+='<section class="card" id="gr"><h2>Грамматика и лексика <sm
 for(var b2=0;b2<g.length;b2+=6){var bl=g.slice(b2,b2+6);h+='<div class="blk"><span>Блок '+(b2/6+1)+' · '+bl[0].lv+'</span><span>'+bl.filter(function(x){return x.ok}).length+' / '+bl.length+'</span></div>'+bl.map(function(x,j){return qcard(x,b2+j,false)}).join("")}
 h+='</div></section>';
 /* чтение */
-if(R){h+='<section class="card"><h2>Чтение <small>'+esc(R.title)+' · '+BAND[d.rb]+' текст · '+rOk+' / '+rr.length+'</small></h2><details><summary>Показать текст</summary><div class="src" lang="en">'+R.text+'</div></details>'+rr.map(function(x,i){return qcard(x,i,true)}).join("")+'</section>'}
+if(R){h+='<section class="card"><h2>Чтение <small>'+esc(R.title)+' · '+BAND[d.rb]+' текст · '+rOk+' / '+rr.length+'</small></h2><details><summary>Показать текст</summary><div class="src" lang="en">'+R.text+'</div></details>'+rr.map(function(x,i){return qcard(x,i,true)}).join("")+followUpReport(R2,rr2,false)+'</section>'}
 /* аудирование */
-if(Lt){h+='<section class="card"><h2>Аудирование <small>'+esc(Lt.title)+' · '+BAND[d.lb]+' запись · '+lOk+' / '+ll.length+'</small></h2><details><summary>Послушать и прочитать запись</summary><audio controls preload="none" src="../test/audio/listen-'+d.lb+'.mp3"></audio><div class="src" lang="en">'+Lt.lines.map(function(l){return '<div class="ln"><b>'+(l[0]=="T"?"Tom":"Rachel")+':</b> '+esc(l[1])+'</div>'}).join("")+'</div></details>'+ll.map(function(x,i){return qcard(x,i,true)}).join("")+'</section>'}
+if(Lt){h+='<section class="card"><h2>Аудирование <small>'+esc(Lt.title)+' · '+BAND[d.lb]+' запись · '+lOk+' / '+ll.length+'</small></h2><details><summary>Показать текст диалога</summary>'+(!v2||d.lb==="low"?'<audio controls preload="none" src="../test/audio/listen-'+d.lb+'.mp3"></audio>':'')+'<div class="src" lang="en">'+Lt.lines.map(function(l){return '<div class="ln"><b>'+(l[0]=="T"?"Tom":"Rachel")+':</b> '+esc(l[1])+'</div>'}).join("")+'</div></details>'+ll.map(function(x,i){return qcard(x,i,true)}).join("")+followUpReport(L2,ll2,true)+'</section>'}
 app.innerHTML=h;
 document.querySelector(".flt").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call(this.children,function(x){x.setAttribute("aria-pressed",x===b)});document.getElementById("gl").classList.toggle("hidden-ok",b.dataset.f==="bad")});
 document.title="Отчёт: "+(d.n||"")+" — "+d.lv;

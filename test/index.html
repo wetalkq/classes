@@ -121,19 +121,26 @@ body{padding-bottom:20px}
 ul.list{list-style:none;padding-left:0;counter-reset:li}
 ul.list li{position:relative;padding-left:30px;counter-increment:li}
 ul.list li::before{content:counter(li);position:absolute;left:2px;top:-.1em;font-style:italic;font-weight:300;font-size:1.35em;line-height:1.3;color:var(--muted);opacity:.75}
+
+.wa-notice{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.wa-notice p{margin:0 0 14px}
+.wa-notice strong{display:inline-block;margin-bottom:8px}
+.wa-emphasis{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px;font-weight:700}
+.wa-notice .btn{display:inline-flex;background:#d2cec3;color:#415038;border-color:#415038}
 </style>
 </head>
 <body>
 <div class="top"><a href="../">← Вернуться на сайт</a><span class="brand">WeTalk</span></div>
 <main class="card" id="app" aria-live="polite"></main>
 
-<script src="data.js"></script>
+<script src="data-v2.js"></script>
 <script>
 (function(){
-var ACCESS_KEY="7ab21201-72f8-4e0e-b5c1-0ac6622506fb";
+var BANK=WT_TEST_V2.bank,READ=WT_TEST_V2.read,LISTEN=WT_TEST_V2.listen;
+var READ_FOLLOW_UP=WT_TEST_V2.readFollow,LISTEN_FOLLOW_UP=WT_TEST_V2.listenFollow;
 var WA="79911186796";
 /* аудио-файлы для аудирования: если положить mp3 в папку audio/, они заменят встроенный голос */
-var AUDIO={low:"audio/listen-low.mp3",mid:"audio/listen-mid.mp3",high:"audio/listen-high.mp3"};
+var AUDIO={low:"audio/listen-low.mp3"};
 var LV=["A1","A2","B1","B2","C1"];
 var LVNAME={A1:"Начальный",A2:"Элементарный",B1:"Средний",B2:"Выше среднего",C1:"Продвинутый"};
 var LVDESC={
@@ -154,14 +161,14 @@ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 var STEPS=["Анкета","Грамматика и лексика","Чтение","Аудирование","Результат"];
 function steps(n){return '<ul class="steps">'+STEPS.map(function(s,i){return '<li class="'+(i==n?"on":i<n?"done":"")+'">'+s+'</li>'}).join("")+'</ul>'}
-function render(h){app.innerHTML='<div class="fade">'+h+'</div>';window.scrollTo({top:0,behavior:"smooth"})}
+function render(h){app.innerHTML='<div class="fade">'+(PREVIEW?'<p class="muted">Демонстрация. Ответы не отправляются.</p>':'')+h+'</div>';window.scrollTo({top:0,behavior:"smooth"})}
 
 /* ---------- 0. вступление ---------- */
 function intro(){
 render('<span class="kicker">We Talk · перед пробным занятием</span><h1>Тест уровня английского</h1>'+
-'<p>Пожалуйста, ответьте на несколько вопросов о себе и пройдите короткий тест. Так преподаватель заранее узнает ваш уровень и цели и подготовит пробное занятие именно для вас.</p>'+
+'<p>Пожалуйста, ответьте на несколько вопросов о себе и пройдите короткий тест. После теста вы увидите свой ориентировочный уровень английского.</p>'+
 '<div class="facts"><div><b>≈ 20</b>минут</div><div><b>A1–C1</b>все уровни</div><div><b>4</b>части</div><div><b>Сразу</b>результат</div></div>'+
-'<div class="note">Тест подстраивается под вас: если отвечаете уверенно, задания становятся сложнее, если трудно — проще. Не переживайте, если что-то не знаете: просто выбирайте вариант, который кажется верным. Здесь вы получите ориентировочный результат по грамматике, лексике, чтению и аудированию. Говорение и письмо оценит преподаватель на пробном занятии.</div>'+
+'<div class="note">Тест подстраивается под ваши ответы. Чтобы подтвердить более высокий результат, понадобится справиться и с чтением, и с аудированием. Не переживайте, если что-то не знаете: просто выбирайте вариант, который кажется верным. Здесь вы получите ориентировочный результат по грамматике, лексике, чтению и аудированию. Говорение и письмо оценит преподаватель на пробном занятии.</div>'+
 '<p class="muted">Регистрация не нужна. Для аудирования включите звук.</p>'+
 '<div class="nav"><span></span><button class="btn" id="go">Начать</button></div>');
 document.getElementById("go").onclick=survey;}
@@ -169,7 +176,8 @@ document.getElementById("go").onclick=survey;}
 /* ---------- 1. анкета ---------- */
 function survey(){
 var f=S.form;
-render(steps(0)+'<span class="kicker">Часть 1 из 4</span><h2>Немного о вас</h2>'+
+render(steps(0)+'<span class="kicker">Часть 1 из 4</span><h2>Немного о вас</h2>'+ 
+ '<div class="note"><p>После теста мы получим вашу анкету и результат.</p>'+whatsappNotice()+'</div>'+
 '<label class="f" for="nm">Ваше имя</label><input type="text" id="nm" autocomplete="given-name" value="'+esc(f.name||"")+'">'+
 '<label class="f" for="ag">Возраст</label><input type="number" id="ag" inputmode="numeric" min="5" max="99" value="'+esc(f.age||"")+'">'+
 '<label class="f">В каком формате вы хотели бы заниматься?</label><div class="opts">'+FMT.map(function(e){return '<label class="opt"><input type="radio" name="fmt" value="'+esc(e)+'"'+(f.fmt===e?" checked":"")+'><span>'+e+'</span></label>'}).join("")+'</div>'+
@@ -201,8 +209,12 @@ function pickStage(lv){ /* 6 случайных вопросов уровня: �
  return out}
 function nextStage(){
  var lv=LV[S.L],idx=pickStage(lv);
- if(idx.length<PER){var alt=[S.L+1,S.L-1].filter(function(k){return k>=0&&k<5&&pickStage(LV[k]).length>=PER})[0];
-   if(alt===undefined)return startReading();S.L=alt;lv=LV[S.L];idx=pickStage(lv)}
+ if(idx.length<PER){
+  var lower=S.L-1;
+  while(lower>=0&&pickStage(LV[lower]).length<PER)lower--;
+  if(lower<0)return startReading();
+  S.L=lower;lv=LV[lower];idx=pickStage(lv);
+ }
  idx.forEach(function(i){S.seen[lv][i]=1});
  S.stageQs=idx.map(function(i){var q=BANK[lv][i];return {q:q[0],ok:q[1][0],opts:shuffle(q[1]),topic:q[2],lv:lv,bi:i}});
  S.qi=0;question()}
@@ -220,22 +232,46 @@ function question(){
   var ans=v<0?"(не знаю)":it.opts[v];S.answers.push({lv:it.lv,q:it.q,ans:ans,ok:ans===it.ok,right:it.ok,topic:it.topic,bi:it.bi,oi:v<0?-1:BANK[it.lv][it.bi][1].indexOf(ans)});
   S.qi++;if(S.qi<PER)return question();
   var sc=S.answers.slice(-PER).filter(function(a){return a.ok}).length;S.stages.push({lv:LV[S.L],score:sc});
-  if(sc>=5&&S.L<4)S.L++;else if(sc<=2&&S.L>0)S.L--;
+  S.L=nextGrammarLevel(S.L,sc);
   S.stage++;if(S.stage<STAGES)nextStage();else startReading()}}
+function nextGrammarLevel(level,score){
+ if(score>=5)return Math.min(4,level+1);
+ if(score<=3)return Math.max(0,level-1);
+ return level;
+}
 function grammarLevel(){
  var by={};S.answers.forEach(function(a){by[a.lv]=by[a.lv]||[0,0];by[a.lv][1]++;if(a.ok)by[a.lv][0]++});
- var g=0;for(var i=0;i<5;i++){var b=by[LV[i]];if(b&&b[0]/b[1]>=.6)g=i}
- var low=by.A1&&by.A1[0]/by.A1[1]<.5;return {g:g,by:by,low:!!low}}
-function band(g){return g<=1?"low":g==2?"mid":"high"}
+ var g=0,thresholds=[4,4,5,5,5];
+ for(var i=1;i<LV.length;i++){
+  var b=by[LV[i]], minimum=i===4?12:6;
+  if(b&&b[1]>=minimum&&b[0]*6>=thresholds[i]*b[1])g=i;
+ }
+ return {g:g,by:by};
+}
+function band(g){return ["low","low","mid","high","advanced"][g]}
+function correctCount(answers){return answers.filter(function(answer){return answer.ok}).length}
+function needsFollowUp(level,answers){
+ var score=correctCount(answers);
+ return level>=3&&answers.length===4&&(score===2||score===3);
+}
+function meetsSkillThreshold(answers){
+ return correctCount(answers)>=(answers.length===6?4:3);
+}
+function estimateLevel(g,readingAnswers,listeningAnswers){
+ if(g>=2&&(!meetsSkillThreshold(readingAnswers)||!meetsSkillThreshold(listeningAnswers)))return g-1;
+ return g;
+}
 
 /* ---------- 3. чтение ---------- */
-function startReading(){S.gl=grammarLevel();S.read=band(S.gl.g);S.rAns=[];reading()}
+function startReading(){S.gl=grammarLevel();S.read=band(S.gl.g);S.rAns=[];reading()} 
 function qblock(qs,name){return qs.map(function(q,k){var o=shuffle(q[1]);q._o=o;return '<div class="rq"><p>'+(k+1)+'. '+esc(q[0])+'</p><div class="opts">'+o.map(function(x,i){return '<label class="opt"><input type="radio" name="'+name+k+'" value="'+i+'"><span>'+esc(x)+'</span></label>'}).join("")+'</div></div>'}).join("")}
 function collect(qs,name){var out=[];for(var k=0;k<qs.length;k++){var c=document.querySelector('input[name='+name+k+']:checked');if(!c){if(!PREVIEW)return null;out.push({q:qs[k][0],ans:qs[k]._o[0],ok:qs[k]._o[0]===qs[k][1][0],right:qs[k][1][0],oi:qs[k][1].indexOf(qs[k]._o[0])});continue}var a=qs[k]._o[+c.value];out.push({q:qs[k][0],ans:a,ok:a===qs[k][1][0],right:qs[k][1][0],oi:qs[k][1].indexOf(a)})}return out}
-function reading(){var R=READ[S.read];
- render(steps(2)+'<span class="kicker">Часть 3 из 4 · чтение</span><h2>'+R.title+'</h2><p class="muted">Прочитайте текст и ответьте на вопросы.</p><div class="text" lang="en">'+R.text+'</div>'+qblock(R.q,"r")+
+function reading(followUp){var R=(followUp?READ_FOLLOW_UP:READ)[S.read];
+ render(steps(2)+'<span class="kicker">Часть 3 из 4 · чтение'+(followUp?' · дополнительная проверка':'')+'</span><h2>'+R.title+'</h2><p class="muted">Прочитайте текст и ответьте на вопросы.</p><div class="text" lang="en">'+R.text+'</div>'+qblock(R.q,"r")+
  '<div class="err" id="err"></div><div class="nav"><span></span><button class="btn" id="next">Далее</button></div>');
- document.getElementById("next").onclick=function(){var a=collect(R.q,"r");if(!a){document.getElementById("err").textContent="Пожалуйста, ответьте на все вопросы.";return}S.rAns=a;startListening()}}
+ document.getElementById("next").onclick=function(){var a=collect(R.q,"r");if(!a){document.getElementById("err").textContent="Пожалуйста, ответьте на все вопросы.";return}S.rAns=S.rAns.concat(a);
+  if(!followUp&&needsFollowUp(S.gl.g,S.rAns))return reading(true);
+  startListening()}}
 
 /* ---------- 4. аудирование ---------- */
 var voices=[];function loadV(){voices=window.speechSynthesis?speechSynthesis.getVoices():[]}
@@ -244,13 +280,12 @@ function pick(male){var en=voices.filter(function(v){return /^en(-|_)/i.test(v.l
  var M=/male|daniel|arthur|oliver|george|ryan|thomas|fred|alex|aaron|guy/i,F=/female|serena|kate|martha|libby|sonia|samantha|karen|moira|tessa|victoria|susan|emma|zira|hazel/i;
  var r=pool.filter(function(v){return male?(M.test(v.name)&&!/female/i.test(v.name)):F.test(v.name)});return r[0]||pool[male?0:pool.length-1]||null}
 var MAXPLAYS=2;
-function startListening(){var rs=S.rAns.filter(function(a){return a.ok}).length;
- S.listen=band(S.gl.g);S.lAns=[];S.plays=0;listening()}
-function listening(){var L=LISTEN[S.listen];
- render(steps(3)+'<span class="kicker">Часть 4 из 4 · аудирование</span><h2>'+L.title+'</h2><p class="muted">Нажмите ▶ и послушайте разговор. Его можно прослушать два раза. Затем ответьте на вопросы.</p>'+
- '<div class="player"><button class="play" id="play" aria-label="Слушать">▶</button><div><b id="pst">Прослушиваний: 0 из '+MAXPLAYS+'</b><small>Говорят Tom и Rachel</small></div><audio id="au" preload="auto" src="'+AUDIO[S.listen]+'"></audio></div>'+qblock(L.q,"l")+
+function startListening(){S.listen=band(S.gl.g);S.lAns=[];S.plays=0;listening()}
+function listening(followUp){var L=(followUp?LISTEN_FOLLOW_UP:LISTEN)[S.listen];
+ render(steps(3)+'<span class="kicker">Часть 4 из 4 · аудирование'+(followUp?' · дополнительная проверка':'')+'</span><h2>'+L.title+'</h2><p class="muted">Нажмите ▶ и послушайте разговор. Его можно прослушать два раза. Затем ответьте на вопросы.</p>'+
+ '<div class="player"><button class="play" id="play" aria-label="Слушать">▶</button><div><b id="pst">Прослушиваний: 0 из '+MAXPLAYS+'</b><small>Говорят Tom и Rachel</small></div><audio id="au" preload="auto" '+(S.listen==="low"?' src="'+AUDIO.low+'"':"")+'></audio></div>'+qblock(L.q,"l")+
  '<div class="err" id="err"></div><div class="nav"><span></span><button class="btn" id="next">Узнать результат</button></div>');
- var au=document.getElementById("au"),pb=document.getElementById("play"),pst=document.getElementById("pst"),hasFile=true;
+ var au=document.getElementById("au"),pb=document.getElementById("play"),pst=document.getElementById("pst"),hasFile=S.listen==="low";
  au.addEventListener("error",function(){hasFile=false});
  au.onended=function(){pb.textContent="▶";upd()};
  function upd(){pst.textContent="Прослушиваний: "+S.plays+" из "+MAXPLAYS;if(S.plays>=MAXPLAYS)pb.disabled=true}
@@ -262,89 +297,97 @@ function listening(){var L=LISTEN[S.listen];
   L.lines.forEach(function(ln,i){var u=new SpeechSynthesisUtterance(ln[1]);var v=ln[0]=="T"?tv:rv;if(v){u.voice=v;u.lang=v.lang}else u.lang="en-GB";
    u.rate=L.rate;u.pitch=ln[0]=="T"?(tv===rv?.8:1):(tv===rv?1.25:1);if(i==L.lines.length-1)u.onend=function(){pb.textContent="▶";upd()};speechSynthesis.speak(u)})};
  document.getElementById("next").onclick=function(){var a=collect(L.q,"l");if(!a){document.getElementById("err").textContent="Пожалуйста, ответьте на все вопросы.";return}
-  if(window.speechSynthesis)speechSynthesis.cancel();au.pause();S.lAns=a;result()}}
+  if(window.speechSynthesis)speechSynthesis.cancel();au.pause();S.lAns=S.lAns.concat(a);
+  if(!followUp&&needsFollowUp(S.gl.g,S.lAns)){S.plays=0;return listening(true)}
+  result()}}
 
 /* ---------- 5. результат ---------- */
-function skill(b,sc){var base={low:.5,mid:2,high:3.5}[b];return Math.max(0,Math.min(4,base+(sc-2.5)*.6))}
 function result(){
  var G=S.gl.g,rs=S.rAns.filter(function(a){return a.ok}).length,ls=S.lAns.filter(function(a){return a.ok}).length;
- var Rk=skill(S.read,rs),Lk=skill(S.listen,ls);var fin=Math.round((2*G+Rk+Lk)/4);fin=Math.max(0,Math.min(4,fin));
+ var fin=estimateLevel(G,S.rAns,S.lAns);
  var lv=LV[fin],gOk=S.answers.filter(function(a){return a.ok}).length;
  var wrong={},right={};S.answers.forEach(function(a){if(a.ok){if(LV.indexOf(a.lv)<=fin+1)right[a.topic]=1}else wrong[a.topic]=1});
  var weakT=S.answers.filter(function(a){return !a.ok}).sort(function(x,y){return LV.indexOf(x.lv)-LV.indexOf(y.lv)}).map(function(a){return a.topic}).filter(function(t,i,arr){return arr.indexOf(t)===i}),strongT=Object.keys(right).filter(function(t){return !wrong[t]});
  var plus=[],minus=[];
  if(strongT.length)plus.push("Уверенно: "+strongT.slice(0,6).join(", "));
- if(rs>=3)plus.push("Хорошо понимаете письменный текст своего уровня");else minus.push("Понимание текста: стоит больше читать адаптированные тексты своего уровня");
- if(ls>=3)plus.push("Хорошо воспринимаете речь на слух");else minus.push("Аудирование: полезно регулярно слушать английскую речь в своём темпе");
+ if(meetsSkillThreshold(S.rAns))plus.push("Уверенно справились с текстом из теста");else minus.push("Понимание текста: потренируйтесь находить главную мысль и обосновывать выводы деталями");
+ if(meetsSkillThreshold(S.lAns))plus.push("Хорошо воспринимаете речь на слух");else minus.push("Аудирование: полезно регулярно слушать английскую речь в своём темпе");
  if(weakT.length)minus.unshift("Грамматика и лексика: "+weakT.slice(0,8).join(", "));
  if(!plus.length)plus.push("Вы уже сделали первый шаг — прошли тест до конца. С этого и начнём!");
  S.res={lv:lv,G:LV[G],gOk:gOk,gN:S.answers.length,rs:rs,ls:ls,plus:plus,minus:minus};
  render(steps(4)+'<span class="kicker">Ваш ориентировочный результат</span><h2>'+esc(S.form.name)+', спасибо, что прошли тест!</h2>'+
  '<div class="lvl">'+lv+'</div><p><b>'+LVNAME[lv]+' уровень</b></p><p>'+LVDESC[lv]+'</p>'+
- '<div class="res-grid"><div><b>'+gOk+' / '+S.answers.length+'</b><span>грамматика и лексика</span></div><div><b>'+rs+' / 4</b><span>чтение</span></div><div><b>'+ls+' / 4</b><span>аудирование</span></div></div>'+
+ '<div class="res-grid"><div><b>'+gOk+' / '+S.answers.length+'</b><span>грамматика и лексика</span></div><div><b>'+rs+' / '+S.rAns.length+'</b><span>чтение</span></div><div><b>'+ls+' / '+S.lAns.length+'</b><span>аудирование</span></div></div>'+
  '<h3 style="font-weight:400;font-style:italic;color:var(--orange);font-size:22px;margin:22px 0 4px">Ваши сильные стороны</h3><ul class="list">'+plus.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>'+
  (minus.length?'<h3 style="font-weight:400;font-style:italic;color:var(--orange);font-size:22px;margin:18px 0 4px">Над чем стоит поработать</h3><ul class="list">'+minus.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>':'')+
- '<div class="note">Это ориентировочный результат по грамматике, лексике, чтению и аудированию. Говорение и письмо оценит преподаватель на пробном занятии. Помните: подтвердить ваш уровень могут только наши преподаватели-лингвисты.</div>'+
+ ((S.rAns.length===6||S.lAns.length===6)?'<p class="muted">Уровень уточнён по дополнительным заданиям'+(S.rAns.length===6&&S.lAns.length===6?' по чтению и аудированию':S.rAns.length===6?' по чтению':' по аудированию')+'.</p>':'')+
+ '<div class="note">Это ориентировочный результат по грамматике, лексике, чтению и аудированию. Говорение и письмо оценит преподаватель на пробном занятии. Результат показывает, как вы справились с заданиями этого теста. Это не сертификат Cambridge English.</div>'+
  
- '<div class="mgr" id="mgr"><p class="mt">Чтобы наш менеджер связался с вами, оставьте номер WhatsApp:</p><form id="phf" class="phf"><label for="ph" class="sr">Номер WhatsApp</label><input type="tel" id="ph" inputmode="tel" autocomplete="tel" placeholder="+1 555 123 4567"><button class="btn mg" type="submit">Отправить</button></form><div class="err" id="pherr"></div></div>'+
- '<div class="nav"><a class="btn o" href="../">На главную</a><a class="btn" href="https://wa.me/'+WA+'" target="_blank" rel="noopener">Записаться на пробное занятие</a></div>');
- bindPhone()}
-function reportLink(phone){var f=S.form,r=S.res;
- var d={v:1,t:Date.now(),n:f.name,a:f.age,fm:f.fmt||"",ex:f.exp||[],wh:f.when||"",wk:(f.weak||[]).concat(f.weako?[f.weako]:[]),st:f.str||"",go:f.goal||"",xp:f.expect||"",ph:phone||"",
+ '<div class="mgr"><p class="mt" id="report-status" role="status">Отправляем вашу анкету и результат…</p>'+whatsappNotice()+'<button class="btn mg" id="retry-report" type="button" hidden>Повторить отправку</button></div>'+
+ '<div class="nav"><a class="btn o" href="../">На главную</a></div>');
+ var retry=document.getElementById("retry-report");
+ retry.onclick=sendReport;
+ sendReport();
+}
+function whatsappNotice(){
+ return '<div class="wa-notice"><p><strong>ВАЖНО</strong><br><span class="wa-emphasis">Мы не сможем связаться с вами первыми.</span></p>'+
+ '<p>Чтобы получить консультацию или записаться на бесплатное пробное занятие, свяжитесь с нами первыми — напишите нам в WhatsApp.</p>'+
+ '<a class="btn" href="https://wa.me/'+WA+'" target="_blank" rel="noopener">Написать в WhatsApp</a></div>';
+}
+function reportLink(){var f=S.form,r=S.res;
+ var d={v:2,t:Date.now(),n:f.name,a:f.age,fm:f.fmt||"",ex:f.exp||[],wh:f.when||"",wk:(f.weak||[]).concat(f.weako?[f.weako]:[]),st:f.str||"",go:f.goal||"",xp:f.expect||"",
   lv:r.lv,G:r.G,g:S.answers.map(function(x){return [LV.indexOf(x.lv),x.bi,x.oi]}),rb:S.read,r:S.rAns.map(function(x){return x.oi}),lb:S.listen,l:S.lAns.map(function(x){return x.oi})};
  var b=btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
  return "https://we-talk.ru/report/#"+b}
 var FB={key:"AIzaSyBEanHZ8htwiHQEBwflUwbmIfRAtezEseo",pid:"wetalk-ba8d5"};
-function shortLink(phone,cb,tries){tries=tries||0;var long=reportLink(phone),b=long.split("#")[1];
+function shortLink(cb,tries){tries=tries||0;var long=reportLink(),b=long.split("#")[1];
  var A="abcdefghjkmnpqrstuvwxyz23456789",id="";for(var i=0;i<6;i++)id+=A[Math.floor(Math.random()*A.length)];
  var done=false,fin=function(v){if(!done){done=true;cb(v)}};setTimeout(function(){fin(long)},6000);
  fetch("https://firestore.googleapis.com/v1/projects/"+FB.pid+"/databases/(default)/documents/reports?documentId="+id+"&key="+FB.key,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{d:{stringValue:b},t:{integerValue:String(Date.now())}}})})
- .then(function(x){if(x.ok)fin("https://we-talk.ru/r/?"+id);else if(x.status===409&&tries<3)shortLink(phone,fin,tries+1);else fin(long)}).catch(function(){fin(long)})}
+ .then(function(x){if(x.ok)fin("https://we-talk.ru/r/?"+id);else if(x.status===409&&tries<3)shortLink(fin,tries+1);else fin(long)}).catch(function(){fin(long)})}
 function report(){var f=S.form,r=S.res;
- var lines=["Имя: "+f.name,"Возраст: "+f.age,"Формат обучения: "+(f.fmt||"—"),"WhatsApp: "+(f.phone||"—"),"Опыт: "+(f.exp.join("; ")||"—"),"Как давно: "+(f.when||"—"),"Слабые стороны: "+(f.weak.concat(f.weako?[f.weako]:[]).join("; ")||"—"),"Сильные стороны: "+(f.str||"—"),"Что подтянуть: "+(f.goal||"—"),"Ожидания: "+(f.expect||"—"),"",
-  "ОРИЕНТИРОВОЧНЫЙ УРОВЕНЬ: "+r.lv+" ("+LVNAME[r.lv]+")","Грамматика и лексика: "+r.gOk+"/"+r.gN+" (уровень по грамматике: "+r.G+")","Чтение: "+r.rs+"/4 (текст "+S.read+")","Аудирование: "+r.ls+"/4 (запись "+S.listen+")","Блоки теста: "+S.stages.map(function(s){return s.lv+" "+s.score+"/6"}).join(", "),"",
+ var lines=["Имя: "+f.name,"Возраст: "+f.age,"Формат обучения: "+(f.fmt||"—"),"Опыт: "+(f.exp.join("; ")||"—"),"Как давно: "+(f.when||"—"),"Слабые стороны: "+(f.weak.concat(f.weako?[f.weako]:[]).join("; ")||"—"),"Сильные стороны: "+(f.str||"—"),"Что подтянуть: "+(f.goal||"—"),"Ожидания: "+(f.expect||"—"),"",
+  "ОРИЕНТИРОВОЧНЫЙ УРОВЕНЬ: "+r.lv+" ("+LVNAME[r.lv]+")","Грамматика и лексика: "+r.gOk+"/"+r.gN+" (уровень по грамматике: "+r.G+")","Чтение: "+r.rs+"/"+S.rAns.length+" (текст "+S.read+")","Аудирование: "+r.ls+"/"+S.lAns.length+" (запись "+S.listen+")","Блоки теста: "+S.stages.map(function(s){return s.lv+" "+s.score+"/6"}).join(", "),"",
   "Сильные: "+r.plus.join(" | "),"Поработать: "+(r.minus.join(" | ")||"—"),"","ОШИБКИ В ГРАММАТИКЕ:"];
  S.answers.filter(function(a){return !a.ok}).forEach(function(a){lines.push("["+a.lv+"] "+a.q+" — ответ: "+a.ans+"; верно: "+a.right)});
  S.rAns.concat(S.lAns).filter(function(a){return !a.ok}).forEach(function(a,i){if(!i)lines.push("","ОШИБКИ В ЧТЕНИИ/АУДИРОВАНИИ:");lines.push(a.q+" — ответ: "+a.ans+"; верно: "+a.right)});
  return lines.join("\n")}
 
-var SENT=false,AUTO=null;
-function mail(link,phone){var f=S.form,r=S.res;f.phone=phone||"";var txt=report();
- return {access_key:ACCESS_KEY,subject:"Тест We Talk: "+f.name+", "+f.age+" — "+r.lv+(phone?" · WhatsApp "+phone:" · без номера"),from_name:"We Talk — тест уровня",botcheck:"",
-  "Открыть подробный отчёт":link,"Имя":f.name,"Возраст":f.age,"WhatsApp":phone||"не оставила","Формат":f.fmt||"—","Уровень":r.lv+" ("+LVNAME[r.lv]+")","Отчёт (текстом)":txt}}
-function sendAll(phone,ui){if(SENT)return;SENT=true;clearTimeout(AUTO);
- var box=document.getElementById("mgr"),okmsg=function(){if(!box)return;box.innerHTML='<p class="ok">✓ Ваши ответы успешно отправлены.'+(phone?' Мы напишем вам в WhatsApp: '+esc(phone):'')+'</p>'};
- if(PREVIEW){okmsg();return}
- if(ui)box.querySelector("button").disabled=true;
- shortLink(phone,function(link){
-  fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(mail(link,phone))})
-  .then(function(x){return x.json()}).then(function(j){if(j&&j.success){if(ui)okmsg()}else throw 0})
-  .catch(function(){SENT=false;if(!ui)return;var er=document.getElementById("pherr");box.querySelector("button").disabled=false;
-   er.innerHTML='Не получилось отправить. Попробуйте ещё раз или <a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">напишите нам в WhatsApp</a>.'})})}
-function bindPhone(){var f=document.getElementById("phf");if(!f)return;
- f.onsubmit=function(e){e.preventDefault();var v=document.getElementById("ph").value.trim(),er=document.getElementById("pherr");
-  if((v.match(/\d/g)||[]).length<7){er.textContent="Пожалуйста, введите номер полностью, с кодом страны.";return}er.textContent="";sendAll(v,true)};
- var sk=document.getElementById("skip");if(sk)sk.onclick=function(){sendAll("",true)};
- if(PREVIEW)return;
- /* если номер так и не оставили — отправить без него */
- AUTO=setTimeout(function(){sendAll("",false)},180000);
- addEventListener("pagehide",function(){if(SENT)return;SENT=true;try{var fd=new FormData(),d=mail(reportLink(""),"");for(var k in d)fd.append(k,d[k]);navigator.sendBeacon("https://api.web3forms.com/submit",fd)}catch(e){}})}
+
+var ACCESS_KEY="7ab21201-72f8-4e0e-b5c1-0ac6622506fb";
+var sendingReport=false;
+function sendReport(){
+ var status=document.getElementById("report-status"),retry=document.getElementById("retry-report");
+ if(PREVIEW){status.textContent="Ваша анкета и результат теста сохранены.";return}
+ if(sendingReport)return;
+ sendingReport=true;
+ retry.hidden=true;
+ status.textContent="Отправляем вашу анкету и результат…";
+ shortLink(function(link){
+  var payload={access_key:ACCESS_KEY,subject:"Тест We Talk: "+S.form.name+", "+S.form.age+" — "+S.res.lv,
+   from_name:"We Talk — тест уровня",botcheck:"","Открыть подробный отчёт":link,"Отчёт (текстом)":report()};
+  fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(payload)})
+   .then(function(response){if(!response.ok)throw new Error("Report submission failed");return response.json()})
+   .then(function(data){if(!data||!data.success)throw new Error("Report submission failed");status.textContent="Ваша анкета и результат теста сохранены и отправлены."})
+   .catch(function(){sendingReport=false;status.textContent="Не удалось отправить анкету и результат. Попробуйте ещё раз.";retry.hidden=false});
+ });
+}
 /* ---------- режим просмотра страниц (?preview / #preview) ---------- */
-var PREVIEW=/preview/.test(location.search+location.hash);
+var PREVIEW=/(?:^|[?&])preview(?:[=&]|$)/.test(location.search);
 if(PREVIEW){
  demoForm();
  function demoForm(){S.form={name:"Анна",age:"30",fmt:"В мини-группе (до 4 человек)",exp:["Учила в школе"],when:"",weak:[],weako:"",str:"",goal:"",expect:""}}
  function demoGrammar(L){demoForm();S.L=L;S.stage=0;S.seen={A1:{},A2:{},B1:{},B2:{},C1:{}};S.answers=[];S.stages=[];nextStage()}
- function demoRead(b){demoForm();S.answers=[];S.gl={g:{low:1,mid:2,high:3}[b],by:{}};S.read=b;S.rAns=[];reading()}
- function demoListen(b){demoForm();S.gl={g:{low:1,mid:2,high:3}[b],by:{}};S.listen=b;S.lAns=[];S.plays=0;listening()}
+ function demoRead(b,followUp){demoForm();S.answers=[];S.gl={g:{low:1,mid:2,high:3,advanced:4}[b],by:{}};S.read=b;S.rAns=followUp?[true,true,false,false].map(function(ok){return {ok:ok}}):[];reading(followUp)}
+ function demoListen(b,followUp){demoForm();S.gl={g:{low:1,mid:2,high:3,advanced:4}[b],by:{}};S.listen=b;S.lAns=followUp?[true,true,false,false].map(function(ok){return {ok:ok}}):[];S.plays=0;listening(followUp)}
  function demoResult(lv){demoForm();var k=LV.indexOf(lv);S.answers=[];S.stages=[];
   [0,1,2,3,4].forEach(function(i){var L=LV[Math.max(0,Math.min(4,k-1+(i>2?1:0)))];BANK[L].slice(i*2,i*2+6).forEach(function(q,j){var ok=j<4;S.answers.push({lv:L,q:q[0],ans:ok?q[1][0]:q[1][1],ok:ok,right:q[1][0],topic:q[2],bi:i*2+j,oi:ok?0:1})})});
   S.gl={g:k,by:{},low:false};var b=band(k);S.read=b;S.listen=b;S.rAns=[1,1,1,0].map(function(o){return{ok:!!o,q:"",ans:"",right:"",oi:o?0:2}});S.lAns=[1,1,0,1].map(function(o){return{ok:!!o,q:"",ans:"",right:"",oi:o?0:1}});result()}
  var bar=document.createElement("div");bar.className="pvbar";
  var B=[["Начало",intro],["Анкета",function(){demoForm();survey()}],["Вопросы A1",function(){demoGrammar(0)}],["A2",function(){demoGrammar(1)}],["B1",function(){demoGrammar(2)}],["B2",function(){demoGrammar(3)}],["C1",function(){demoGrammar(4)}],
-  ["Чтение: простое",function(){demoRead("low")}],["среднее",function(){demoRead("mid")}],["сложное",function(){demoRead("high")}],
-  ["Аудирование: простое",function(){demoListen("low")}],["среднее",function(){demoListen("mid")}],["сложное",function(){demoListen("high")}],
-  ["Отчёт для преподавателя",function(){demoResult("B1");window.open(reportLink("+1 555 123 4567").replace("https://we-talk.ru/","../"),"_blank")}],["Результат A1",function(){demoResult("A1")}],["A2",function(){demoResult("A2")}],["B1",function(){demoResult("B1")}],["B2",function(){demoResult("B2")}],["C1",function(){demoResult("C1")}]];
+  ["Чтение: простое",function(){demoRead("low")}],["среднее",function(){demoRead("mid")}],["Чтение B2",function(){demoRead("high")}],["Чтение C1",function(){demoRead("advanced")}],
+  ["Аудирование: простое",function(){demoListen("low")}],["среднее",function(){demoListen("mid")}],["Аудирование B2",function(){demoListen("high")}],["Аудирование C1",function(){demoListen("advanced")}],
+  ["Доп. чтение B2",function(){demoRead("high",true)}],["Доп. аудирование C1",function(){demoListen("advanced",true)}],["Результат A1",function(){demoResult("A1")}],["A2",function(){demoResult("A2")}],["B1",function(){demoResult("B1")}],["B2",function(){demoResult("B2")}],["C1",function(){demoResult("C1")}]];
  bar.innerHTML='<b>Просмотр страниц теста</b>'+B.map(function(x,i){return '<button type="button" data-i="'+i+'">'+x[0]+'</button>'}).join("");
  bar.addEventListener("click",function(e){var t=e.target.closest("button");if(t){B[+t.dataset.i][1]()}});
  document.body.appendChild(bar);
@@ -357,3 +400,4 @@ intro();
 </script>
 </body>
 </html>
+
