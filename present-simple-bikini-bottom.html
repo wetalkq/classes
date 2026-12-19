@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Present Simple — Bikini Bottom</title>
+<style>*{box-sizing:border-box}body{margin:0;font:18px Poppins,Arial,sans-serif;color:#123e50;background:#b9f1e8}header{background:linear-gradient(#26b9cf,#8ce8e1);padding:30px 20px;text-align:center;border-bottom:8px solid #f5cb59}h1{font-size:clamp(36px,8vw,76px);line-height:1.05;color:#ffe45c;text-shadow:3px 4px #164c63;margin:12px 0}h2{font-size:28px;color:#075b70}h3{color:#075b70}main{max-width:980px;margin:auto;padding:16px}section{background:#fffdf0;border:3px solid #187b89;border-radius:26px;padding:clamp(16px,4vw,30px);margin:22px 0;box-shadow:0 7px #399da5}button,input{font:inherit}button{cursor:pointer;border:2px solid #15576b;border-radius:16px;padding:12px 18px;background:#ffe45c;color:#123e50;font-weight:700}button:focus-visible,input:focus-visible{outline:4px solid #ee8b39}input[type=text]{max-width:100%;width:240px;padding:12px;border:2px solid #187b89;border-radius:12px;background:white}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;background:#125c70;padding:12px}nav a{color:white;font-weight:600} .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.card{min-height:145px;background:#ffe46b;box-shadow:0 4px #d6a52e;padding:12px}.card:nth-child(3n){background:#b4eee0}.card:nth-child(3n+2){background:#ffc2ac}.card strong{display:block;font-size:25px}.ipa{font:20px 'Times New Roman',serif}.back{display:none;font-size:16px}.card.flipped .front{display:none}.card.flipped .back{display:block}table{width:100%;border-collapse:collapse;font-size:clamp(13px,3vw,18px)}td,th{padding:10px 6px;border:1px solid #8bc6c5;text-align:left}th{background:#b9eee5}td:first-child{font-weight:bold}.rule{background:#fff0a3;border-radius:15px;padding:14px}.q{padding:16px 0;border-bottom:1px dashed #9bc7c4}.q p{margin:0 0 8px;font-size:21px;font-weight:600}.options{display:flex;gap:8px;flex-wrap:wrap}.options button{background:white}.options button.selected{background:#ffe45c}.feedback{min-height:25px;font-weight:600}.good{color:#087344}.bad{color:#a03928}.track{height:18px;background:#d3e6e3;border-radius:20px;overflow:hidden}.track span{display:block;height:100%;background:#21a58b;width:0}.tag{font-weight:800;letter-spacing:2px;color:#08788b}.story{background:#e2f5ef;padding:18px;border-radius:16px}footer{text-align:center;padding:30px}svg{max-width:100%;height:auto}small{display:block}body{background-image:radial-gradient(circle at 20px 20px,transparent 7px,#fff6 8px,transparent 10px);background-size:95px 95px}</style>
+</head>
+<body>
+<header>
+<div class="tag">WE TALK · UNDERWATER ENGLISH</div>
+<h1>Present Simple</h1>
+<p>Bikini Bottom adventure</p>
+<svg viewBox="0 0 600 180" width="600" role="img" aria-label="Подводный мир с домом-ананасом">
+<g fill="none" stroke="#d7f7e8" stroke-width="5" opacity=".8">
+<path d="M75 60q-50-55-40 5q-60 20 0 35q-5 60 40 15q50 35 40-20q55-30-5-40q0-50-35 5Z"/>
+<path d="M510 35q-35-35-30 5q-40 15 0 25q-5 40 30 10q35 25 30-10q40-20-5-25q0-35-25-5Z"/>
+<circle cx="170" cy="40" r="13"/>
+<circle cx="435" cy="75" r="18"/>
+</g>
+<path d="M0 158Q150 140 300 158T600 158V180H0Z" fill="#f4d18a"/>
+<g stroke="#985a22" stroke-width="3">
+<path d="M260 50Q230 85 245 157H355Q370 85 340 50Z" fill="#ffae35"/>
+<path d="M260 55L350 140M245 90L320 157M340 55L250 140M355 90L280 157" fill="none"/>
+<path d="M285 55L260 5L300 32L320 0L325 35L355 10L330 55Z" fill="#4aab63" stroke="#247b55"/>
+<rect x="285" y="115" width="30" height="42" rx="14" fill="#397f9a"/>
+<circle cx="300" cy="87" r="15" fill="#b9f1e8"/>
+</g>
+<g fill="#e9899d" stroke="#ac5478" stroke-width="3">
+<path d="M110 100Q85 72 60 100L55 120H115Z"/>
+<path d="M65 120q-15 20 0 30M85 120q-15 20 0 30M105 120q-15 20 0 30" fill="none"/>
+</g>
+<g fill="#e6c94b" stroke="#8c742a" stroke-width="3">
+<rect x="390" y="88" width="70" height="65" rx="8"/>
+<circle cx="405" cy="102" r="5" fill="#bda038"/>
+<circle cx="446" cy="137" r="6" fill="#bda038"/>
+<circle cx="426" cy="116" r="4" fill="#bda038"/>
+</g>
+</svg>
+</header>
+<nav>
+<a href="#words">Слова</a>
+<a href="#rules">Правила</a>
+<a href="#task0">Игры</a>
+<a href="#task4">Текст</a>
+</nav>
+<main>
+<section>
+<h2>Привет, юный исследователь!</h2>
+<form id="nameform">
+<label for="name">Твоё имя</label>
+<br>
+<input id="name" type="text" required maxlength="40" autocomplete="given-name">
+<button>Сохранить имя</button>
+</form>
+<p>Вводи только имя, без фамилии. Каждый раз пиши его одинаково, чтобы ответы попадали в твою папку. Урок можно проходить снова.</p>
+<p id="status" role="status">
+</p>
+<div class="track">
+<span id="bar">
+</span>
+</div>
+<p id="score">
+</p>
+</section>
+<section id="words">
+<div class="tag">20 ACTION WORDS</div>
+<h2>Что мы умеем делать?</h2>
+<p>Нажми на карточку, чтобы узнать перевод. Нажми ещё раз, чтобы вернуться.</p>
+<div class="cards">
+<button class="card" type="button" aria-pressed="false">
+<span class="front">
+<strong>draw</strong>
+<span class="ipa">/drɔː/</span>
+</span>
+<span class="back">
+<strong>рисовать</strong>I draw a fish.</span>
+</button>
+<button class="card" type="button" aria-pressed="false">
+<span class="front">
+<strong>come</strong>
+<span class="ipa">/kʌm/</span>
+</span>
+<span class="back">
+<strong>приходить</strong>I come home.</span>
+</button>
+<button class="card" type="button" aria-pressed="false">
+<span class="front">
+<strong>go</strong>
+<span class="ipa">/ɡəʊ/</span>
+</span>
+<span class="back">
+<strong>идти</strong>I go to school.</span>
+</button>
+<button class="card" type="button" aria-pressed="false">
+<span class="front">
+<strong>run</strong>
+<span class="ipa">/rʌn/</span>
+</span>
+<span class="back">
+<strong>бегать</strong>I run fast.</span>
+</button>
+<button class="card" type="button" aria-pressed="false">
+<span class="front">
+<strong>jump</strong>
+<span class="ipa">/dʒʌmp/</span>
+</span>
+<span class="back">
+<strong>прыгать</strong>I jump high.</span>
+</button>
+<button class="card" type="button" aria-pressed="false">
+<span class="front">
+<strong>swim</strong>
+<span class="ipa">/swɪm/</span>
+</span>
+<span class="back">
+<strong>плавать</strong>I swim in the sea.</span>
+</button>
+<button class="card" type="button" aria-pressed="false">
+<span class="front">
+<strong>play</strong>
+<span class="ipa">/pleɪ/</span>
+</span>
+<span class="back">
+<strong>играть</strong>I play with a ball.</span>
+</button>
+<button class="card" type="button" aria-pressed="false">
+<span class="front">
+<strong>eat</strong>
+<span class="ipa">/iːt/</span>
+</span>
+<span class="back">
+<strong>есть</strong>I eat an apple.</span>
+</button>
+<button class="card" type="button" aria-pressed="false">
+<span class="front">
+<strong>drink</strong>
+<span class="ipa">/drɪŋk/</span>
+</span>
+<span class="back">
+<strong>пить</strong>I drink water.</span>
+</button>
+<button class="card" type="button" aria-pressed="false">
+<span class="front">
+<strong>sleep</strong>
+<span class="ipa">/sliːp/</span>
+</span>
+<span class="back">
+<strong>спать</strong>I sleep at night.</span>
+</button>
+<button class="card" type="button" aria-pressed="false">
+<span class="front">
+<strong>read</strong>
+<span class="ipa">/riːd/</span>
+</span>
+<span class="back">
+<strong>читать</strong>I read a book.</span>
+</button>
+<button class="card" type="button" aria-pressed="false">
+<span class="front">
+<strong>write</strong>
+<span class="ipa">/raɪt/</span>
+</span>
+<span class="back">
+<strong>писать</strong>I write my name.</span>
+</button>
+<button class="card" type="button" aria-pressed="false">
+<span class="front">
+<strong>sing</strong>
+<span class="ipa">/sɪŋ/</span>
+</span>
+<span class="back">
+<strong>петь</strong>I sing a song.</span>
+</button>
+<button class="card" type="button" aria-pressed="false">
+<span class="front">
+<strong>dance</strong>
+<span class="ipa">/dɑːns/</span>
+</span>
+<span class="back">
+<strong>танцевать</strong>I dance at home.</span>
+</button>
+<button class="card" type="button" aria-pressed="false">
+<span class="front">
+<strong>walk</strong>
+<span class="ipa">/wɔːk/</span>
+</span>
+<span class="back">
+<strong>ходить пешком</strong>I walk to school.</span>
+</button>
+<button class="card" type="button" aria-pressed="false">
+<span class="front">
+<strong>look</strong>
+<span class="ipa">/lʊk/</span>
+</span>
+<span class="back">
+<strong>смотреть</strong>I look at the fish.</span>
+</button>
+<button class="card" type="button" aria-pressed="false">
+<span class="front">
+<strong>listen</strong>
+<span class="ipa">/ˈlɪsən/</span>
+</span>
+<span class="back">
+<strong>слушать</strong>I listen to music.</span>
+</button>
+<button class="card" type="button" aria-pressed="false">
+<span class="front">
+<strong>help</strong>
+<span class="ipa">/help/</span>
+</span>
+<span class="back">
+<strong>помогать</strong>I help my mum.</span>
+</button>
+<button class="card" type="button" aria-pressed="false">
+<span class="front">
+<strong>wash</strong>
+<span class="ipa">/wɒʃ/</span>
+</span>
+<span class="back">
+<strong>мыть</strong>I wash my hands.</span>
+</button>
+<button class="card" type="button" aria-pressed="false">
+<span class="front">
+<strong>watch</strong>
+<span class="ipa">/wɒtʃ/</span>
+</span>
+<span class="back">
+<strong>смотреть (наблюдать)</strong>I watch cartoons.</span>
+</button>
+</div>
+</section>
+<section id="rules">
+<h2>Два подводных правила</h2>
+<p>Present Simple — когда говорим о том, что делаем обычно, или о том, кто мы, какие мы и где мы.</p>
+<h3>1. Am / is / are</h3>
+<p class="rule">Я весёлый. Он дома. Мы друзья. Здесь нужен am, is или are.</p>
+<table>
+<tr>
+<th>Кто?</th>
+<th>Слово</th>
+<th>Пример</th>
+</tr>
+<tr>
+<td>I — я</td>
+<td>am</td>
+<td>I am happy. — Я весёлый.</td>
+</tr>
+<tr>
+<td>He / She / It — он / она / оно</td>
+<td>is</td>
+<td>He is at home. — Он дома.</td>
+</tr>
+<tr>
+<td>You / We / They — ты, вы / мы / они</td>
+<td>are</td>
+<td>We are friends. — Мы друзья.</td>
+</tr>
+</table>
+<p>Вопрос: ставим am, is, are вперёд. <b>Are you happy?</b> — Ты весёлый?</p>
+<p>Отрицание: добавляем not. <b>He is not sad.</b> — Он не грустный.</p>
+<h3>2. Глаголы действия</h3>
+<p class="rule">I play — я играю. He plays — он играет. С he, she, it обычно добавляем -s. Иногда -es: go → goes, wash → washes, watch → watches.</p>
+<table>
+<tr>
+<th>Кто?</th>
+<th>Действие</th>
+<th>Вопрос</th>
+<th>Отрицание</th>
+</tr>
+<tr>
+<td>I / you / we / they</td>
+<td>play</td>
+<td>Do you play?</td>
+<td>I do not play.</td>
+</tr>
+<tr>
+<td>he / she / it</td>
+<td>plays</td>
+<td>Does he play?</td>
+<td>He does not play.</td>
+</tr>
+</table>
+<p>Do you play? — Ты играешь? Does he play? — Он играет?</p>
+<p>I do not play. — Я не играю. He does not play. — Он не играет.</p>
+<p class="rule">
+<b>Запомни:</b> после does и does not глагол без -s: Does he <b>play</b>? He does not <b>play</b>. Не добавляй do или does к am, is, are.</p>
+</section>
+<section id="task0">
+<div class="tag">01 · Bubbles</div>
+<h2>Вставь am, is или are.</h2>
+<div class="q" data-answer="am">
+<p>1. I ___ happy.</p>
+<input type="text" aria-label="Ответ 1" placeholder="Впиши слово" autocomplete="off" spellcheck="false">
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<div class="q" data-answer="is">
+<p>2. He ___ my friend.</p>
+<input type="text" aria-label="Ответ 2" placeholder="Впиши слово" autocomplete="off" spellcheck="false">
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<div class="q" data-answer="are">
+<p>3. They ___ at home.</p>
+<input type="text" aria-label="Ответ 3" placeholder="Впиши слово" autocomplete="off" spellcheck="false">
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<div class="q" data-answer="are">
+<p>4. You ___ funny.</p>
+<input type="text" aria-label="Ответ 4" placeholder="Впиши слово" autocomplete="off" spellcheck="false">
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<div class="q" data-answer="is">
+<p>5. She ___ sad.</p>
+<input type="text" aria-label="Ответ 5" placeholder="Впиши слово" autocomplete="off" spellcheck="false">
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<div class="q" data-answer="are">
+<p>6. We ___ ready.</p>
+<input type="text" aria-label="Ответ 6" placeholder="Впиши слово" autocomplete="off" spellcheck="false">
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<div class="q" data-answer="is">
+<p>7. It ___ yellow.</p>
+<input type="text" aria-label="Ответ 7" placeholder="Впиши слово" autocomplete="off" spellcheck="false">
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<div class="q" data-answer="am">
+<p>8. I ___ five.</p>
+<input type="text" aria-label="Ответ 8" placeholder="Впиши слово" autocomplete="off" spellcheck="false">
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<button type="button" data-check="0">Проверить</button> <button type="button" data-reset="0">Заново</button>
+</section>
+<section id="task1">
+<div class="tag">02 · Jellyfish fields</div>
+<h2>Выбери правильный глагол.</h2>
+<div class="q" data-answer="draw">
+<p>1. I ___ fish. (рисую)</p>
+<div class="options">
+<button type="button" data-choice="draw">draw</button>
+<button type="button" data-choice="draws">draws</button>
+</div>
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<div class="q" data-answer="runs">
+<p>2. He ___ fast.</p>
+<div class="options">
+<button type="button" data-choice="run">run</button>
+<button type="button" data-choice="runs">runs</button>
+</div>
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<div class="q" data-answer="swim">
+<p>3. They ___ in the sea.</p>
+<div class="options">
+<button type="button" data-choice="swims">swims</button>
+<button type="button" data-choice="swim">swim</button>
+</div>
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<div class="q" data-answer="goes">
+<p>4. She ___ to school.</p>
+<div class="options">
+<button type="button" data-choice="go">go</button>
+<button type="button" data-choice="goes">goes</button>
+</div>
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<div class="q" data-answer="play">
+<p>5. We ___ football.</p>
+<div class="options">
+<button type="button" data-choice="play">play</button>
+<button type="button" data-choice="plays">plays</button>
+</div>
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<div class="q" data-answer="washes">
+<p>6. He ___ his hands.</p>
+<div class="options">
+<button type="button" data-choice="wash">wash</button>
+<button type="button" data-choice="washes">washes</button>
+</div>
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<div class="q" data-answer="watches">
+<p>7. She ___ cartoons.</p>
+<div class="options">
+<button type="button" data-choice="watches">watches</button>
+<button type="button" data-choice="watch">watch</button>
+</div>
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<div class="q" data-answer="comes">
+<p>8. Patrick ___ home.</p>
+<div class="options">
+<button type="button" data-choice="come">come</button>
+<button type="button" data-choice="comes">comes</button>
+</div>
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<button type="button" data-check="1">Проверить</button> <button type="button" data-reset="1">Заново</button>
+</section>
+<section id="task2">
+<div class="tag">03 · Krusty Krab</div>
+<h2>Вставь do или does.</h2>
+<div class="q" data-answer="do">
+<p>1. ___ you like fish?</p>
+<input type="text" aria-label="Ответ 1" placeholder="Впиши слово" autocomplete="off" spellcheck="false">
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<div class="q" data-answer="does">
+<p>2. ___ he swim?</p>
+<input type="text" aria-label="Ответ 2" placeholder="Впиши слово" autocomplete="off" spellcheck="false">
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<div class="q" data-answer="do">
+<p>3. ___ they play?</p>
+<input type="text" aria-label="Ответ 3" placeholder="Впиши слово" autocomplete="off" spellcheck="false">
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<div class="q" data-answer="does">
+<p>4. ___ she sing?</p>
+<input type="text" aria-label="Ответ 4" placeholder="Впиши слово" autocomplete="off" spellcheck="false">
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<div class="q" data-answer="do">
+<p>5. ___ we read?</p>
+<input type="text" aria-label="Ответ 5" placeholder="Впиши слово" autocomplete="off" spellcheck="false">
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<div class="q" data-answer="does">
+<p>6. ___ SpongeBob dance?</p>
+<input type="text" aria-label="Ответ 6" placeholder="Впиши слово" autocomplete="off" spellcheck="false">
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<button type="button" data-check="2">Проверить</button> <button type="button" data-reset="2">Заново</button>
+</section>
+<section id="task3">
+<div class="tag">04 · Treasure hunt</div>
+<h2>Выбери правильное слово.</h2>
+<div class="q" data-answer="do">
+<p>1. I ___ not eat fish.</p>
+<div class="options">
+<button type="button" data-choice="do">do</button>
+<button type="button" data-choice="does">does</button>
+<button type="button" data-choice="am">am</button>
+</div>
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<div class="q" data-answer="does">
+<p>2. He ___ not run.</p>
+<div class="options">
+<button type="button" data-choice="do">do</button>
+<button type="button" data-choice="does">does</button>
+<button type="button" data-choice="is">is</button>
+</div>
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<div class="q" data-answer="drink">
+<p>3. She does not ___ milk.</p>
+<div class="options">
+<button type="button" data-choice="drink">drink</button>
+<button type="button" data-choice="drinks">drinks</button>
+</div>
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<div class="q" data-answer="are">
+<p>4. ___ you happy?</p>
+<div class="options">
+<button type="button" data-choice="Do">Do</button>
+<button type="button" data-choice="Are">Are</button>
+<button type="button" data-choice="Is">Is</button>
+</div>
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<div class="q" data-answer="does">
+<p>5. ___ he play?</p>
+<div class="options">
+<button type="button" data-choice="Is">Is</button>
+<button type="button" data-choice="Do">Do</button>
+<button type="button" data-choice="Does">Does</button>
+</div>
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<div class="q" data-answer="is">
+<p>6. He ___ not sad.</p>
+<div class="options">
+<button type="button" data-choice="is">is</button>
+<button type="button" data-choice="does">does</button>
+</div>
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<button type="button" data-check="3">Проверить</button> <button type="button" data-reset="3">Заново</button>
+</section>
+<section id="task4">
+<div class="tag">05 · Story time</div>
+<h2>Прочитай и вставь слово.</h2>
+<div class="story">SpongeBob is happy. He draws a fish. Patrick and SpongeBob are friends. They play together.<p>Губка Боб весёлый. Он рисует рыбку. Патрик и Губка Боб — друзья. Они играют вместе.</p>
+</div>
+<div class="q" data-answer="is">
+<p>1. SpongeBob ___ happy.</p>
+<input type="text" aria-label="Ответ 1" placeholder="Впиши слово" autocomplete="off" spellcheck="false">
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<div class="q" data-answer="draws">
+<p>2. He ___ a fish. (рисует)</p>
+<input type="text" aria-label="Ответ 2" placeholder="Впиши слово" autocomplete="off" spellcheck="false">
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<div class="q" data-answer="are">
+<p>3. Patrick and SpongeBob ___ friends.</p>
+<input type="text" aria-label="Ответ 3" placeholder="Впиши слово" autocomplete="off" spellcheck="false">
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<div class="q" data-answer="play">
+<p>4. They ___ together. (играют)</p>
+<input type="text" aria-label="Ответ 4" placeholder="Впиши слово" autocomplete="off" spellcheck="false">
+<div class="feedback" aria-live="polite">
+</div>
+</div>
+<button type="button" data-check="4">Проверить</button> <button type="button" data-reset="4">Заново</button>
+</section>
+<section>
+<h2>Сокровище найдено!</h2>
+<p id="finalscore">
+</p>
+<p id="sendstatus" role="status">
+</p>
+</section>
+<footer>WE TALK · ENGLISH FOR KIDS</footer>
+</main>
+<script>
+const loggerReady=new Promise(function(resolve){var el=document.createElement('script');el.src='shared/results-logger.js?v=20261219';el.onload=resolve;el.onerror=resolve;document.head.appendChild(el);setTimeout(resolve,8000)});let student='',registered=false;const nameField=document.getElementById('name'),status=document.getElementById('status'),send=document.getElementById('sendstatus');try{nameField.value=localStorage.getItem('wt_student_name')||''}catch(e){}const norm=x=>String(x||'').trim().toLowerCase();function progress(){let n=document.querySelectorAll('.q[data-ok="1"]').length,total=document.querySelectorAll('.q').length;document.getElementById('bar').style.width=100*n/total+'%';document.getElementById('score').textContent='Верно: '+n+' из '+total;document.getElementById('finalscore').textContent='Твой результат: '+n+' из '+total}function report(p){return loggerReady.then(function(){return typeof window.logStudentResult==='function'?window.logStudentResult(p):{ok:false}}).catch(function(){return {ok:false}})}document.getElementById('nameform').onsubmit=async e=>{e.preventDefault();let n=nameField.value.trim();if(!n)return;student=window.wtCanonicalName?window.wtCanonicalName(n):n;registered=true;try{localStorage.setItem('wt_student_name',student)}catch(e){}status.textContent='Имя принято. Отправляем в хранилище…';let current=student;let result=await Promise.race([report({name:student,kind:'Регистрация',phrase:'Имя сохранено',chosen:'',answer:''}),new Promise(r=>setTimeout(()=>r({ok:false}),12000))]);if(student===current&&registered)status.textContent=result&&result.ok?'Имя сохранено в хранилище: '+student:'Имя принято. Сервер пока не подтвердил сохранение.'};nameField.oninput=()=>{registered=false;status.textContent='Нажми «Сохранить имя».'};document.querySelectorAll('.card').forEach(b=>b.onclick=()=>{b.classList.toggle('flipped');b.setAttribute('aria-pressed',b.classList.contains('flipped'))});function clear(q){delete q.dataset.ok;q.querySelector('.feedback').textContent='';progress()}document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{let q=b.closest('.q');q.querySelectorAll('[data-choice]').forEach(x=>x.classList.toggle('selected',x===b));clear(q)});document.querySelectorAll('.q input').forEach(i=>i.oninput=()=>clear(i.closest('.q')));document.querySelectorAll('[data-check]').forEach(b=>b.onclick=async()=>{if(!registered){status.textContent='Сначала сохрани имя.';nameField.scrollIntoView({block:'center'});return}let jobs=[];let section=b.closest('section');section.querySelectorAll('.q').forEach(q=>{let v=((q.querySelector('input')||{}).value||(q.querySelector('.selected')||{dataset:{}}).dataset.choice||'').trim(),a=q.dataset.answer,f=q.querySelector('.feedback');if(!v){f.textContent='Впиши или выбери слово.';return}let ok=norm(v)===norm(a);q.dataset.ok=ok?'1':'0';f.className='feedback '+(ok?'good':'bad');f.textContent=ok?'Верно!':'Попробуй ещё раз.';jobs.push(report({name:student,kind:'Present Simple — '+section.querySelector('.tag').textContent,phrase:q.querySelector('p').textContent,chosen:v,answer:a,correct:ok}))});progress();if(!jobs.length)return;b.disabled=true;send.textContent='Отправляем ответы…';let result=await Promise.race([Promise.all(jobs),new Promise(r=>setTimeout(()=>r(null),20000))]);send.textContent=result&&result.every(x=>x&&x.ok)?'Ответы сохранены в хранилище.':'Сервер пока не подтвердил все ответы. Не закрывай урок сразу.';b.disabled=false});document.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>{b.closest('section').querySelectorAll('.q').forEach(q=>{q.querySelectorAll('.selected').forEach(x=>x.classList.remove('selected'));let i=q.querySelector('input');if(i)i.value='';clear(q)})});progress();</script>
+</body>
+</html>
