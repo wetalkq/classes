@@ -170,21 +170,28 @@ window.wtCanonicalName = function(name) {
   return Object.prototype.hasOwnProperty.call(aliases,key)?aliases[key]:raw;
 };
 
-window.logStudentResult = function (payload) {
-  var endpoint = window.WT_RESULTS_ENDPOINT;
-  if (!endpoint || endpoint.indexOf('PASTE_') === 0) return; // not configured yet — silently skip
-  try {
-    var body = Object.assign(
-      { lesson: document.title || location.pathname, page: location.pathname },
-      payload
-    );
-    body.name = window.wtCanonicalName(body.name);
-    return fetch(endpoint, {
-      method: 'POST',
-      // text/plain avoids a CORS preflight; Apps Script still reads the
-      // raw JSON string from e.postData.contents regardless of this header.
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(body)
-    }).then(function(response){if(!response.ok)throw new Error('HTTP '+response.status);return response.json();}).then(function(data){if(!data.ok)throw new Error(data.error||'Save failed');return data;}).catch(function(error){console.error('We Talk results:',error);return {ok:false,error:String(error)};});
-  } catch (e) {}
-};
+/* One request at a time; retain unsent answers across reloads. */
+(function(){
+  var key='wt_pending_results_v2', queue=[], busy=false, callbacks={};
+  try { queue=JSON.parse(localStorage.getItem(key)||'[]'); if(!Array.isArray(queue))queue=[]; } catch(e){queue=[];}
+  function persist(){try{localStorage.setItem(key,JSON.stringify(queue));}catch(e){console.error('Results queue storage unavailable',e);}}
+  function drain(){
+    if(busy||!queue.length||navigator.onLine===false)return;
+    busy=true;
+    var item=queue[0];
+    fetch(window.WT_RESULTS_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(item.body)})
+    .then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.json();})
+    .then(function(d){if(!d.ok)throw Error(d.error||'Save failed');queue.shift();persist();if(callbacks[item.id]){callbacks[item.id](d);delete callbacks[item.id];}busy=false;drain();})
+    .catch(function(e){busy=false;console.error('We Talk results pending:',e);if(callbacks[item.id]){callbacks[item.id]({ok:false,pending:true,error:String(e)});delete callbacks[item.id];}if(/lock|429|503|network|fetch/i.test(String(e)))setTimeout(drain,15000);});
+  }
+  window.logStudentResult=function(payload){
+    var body=Object.assign({lesson:document.title||location.pathname,page:location.pathname},payload);
+    body.name=window.wtCanonicalName(body.name);
+    if(!body.name||body.name==='Без имени')return Promise.resolve({ok:false,error:'Name required'});
+    var id=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+    body.eventId=id;
+    return new Promise(function(resolve){callbacks[id]=resolve;queue.push({id:id,body:body});persist();drain();});
+  };
+  window.addEventListener('online',drain);
+  drain();
+})();
