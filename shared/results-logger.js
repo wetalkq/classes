@@ -163,6 +163,13 @@ function wtShowNamePrompt(onResolved) {
   setTimeout(function () { input.focus(); }, 50);
 }
 
+window.wtCanonicalName = function(name) {
+  var raw=String(name||'').trim();
+  var key=raw.normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+  var aliases={linda:'Linda','линда':'Linda',saida:'Saida',sayda:'Saida','саида':'Saida','сайда':'Saida',muhammad:'Muhammad',mohammad:'Muhammad',muhammed:'Muhammad','мухаммад':'Muhammad','мухьаммад':'Muhammad','мухамед':'Muhammad',dara:'Dara','дара':'Dara',marem:'Marem','марем':'Marem',stefania:'Stefania',stefaniya:'Stefania','стефания':'Stefania',fatima:'Fatima','фатима':'Fatima',diana:'Diana','диана':'Diana',amina:'Amina','амина':'Amina'};
+  return Object.prototype.hasOwnProperty.call(aliases,key)?aliases[key]:raw;
+};
+
 window.logStudentResult = function (payload) {
   var endpoint = window.WT_RESULTS_ENDPOINT;
   if (!endpoint || endpoint.indexOf('PASTE_') === 0) return; // not configured yet — silently skip
@@ -171,12 +178,13 @@ window.logStudentResult = function (payload) {
       { lesson: document.title || location.pathname, page: location.pathname },
       payload
     );
-    fetch(endpoint, {
+    body.name = window.wtCanonicalName(body.name);
+    return fetch(endpoint, {
       method: 'POST',
       // text/plain avoids a CORS preflight; Apps Script still reads the
       // raw JSON string from e.postData.contents regardless of this header.
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(body)
-    }).catch(function () {});
+    }).then(function(response){if(!response.ok)throw new Error('HTTP '+response.status);return response.json();}).then(function(data){if(!data.ok)throw new Error(data.error||'Save failed');return data;}).catch(function(error){console.error('We Talk results:',error);return {ok:false,error:String(error)};});
   } catch (e) {}
 };
