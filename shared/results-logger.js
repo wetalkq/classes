@@ -173,7 +173,7 @@ window.wtCanonicalName = function(name) {
 /* One request at a time; retain unsent answers across reloads. */
 (function(){
   var key='wt_pending_results_v2', queue=[], busy=false, callbacks={};
-  try { queue=JSON.parse(localStorage.getItem(key)||'[]'); if(!Array.isArray(queue))queue=[]; } catch(e){queue=[];}
+  try { queue=JSON.parse(localStorage.getItem(key)||'[]'); if(!Array.isArray(queue))queue=[]; queue=queue.filter(function(x){return !x.body||x.body.kind!=='Регистрация';}); localStorage.setItem(key,JSON.stringify(queue)); } catch(e){queue=[];}
   function persist(){try{localStorage.setItem(key,JSON.stringify(queue));}catch(e){console.error('Results queue storage unavailable',e);}}
   function drain(){
     if(busy||!queue.length||navigator.onLine===false)return;
@@ -185,11 +185,13 @@ window.wtCanonicalName = function(name) {
     .catch(function(e){busy=false;console.error('We Talk results pending:',e);if(callbacks[item.id]){callbacks[item.id]({ok:false,pending:true,error:String(e)});delete callbacks[item.id];}if(/lock|429|503|network|fetch/i.test(String(e)))setTimeout(drain,15000);});
   }
   window.logStudentResult=function(payload){
+if(String(payload.kind||'').trim()==='Регистрация'){try{localStorage.setItem('wt_student_name',window.wtCanonicalName(payload.name));}catch(e){return Promise.resolve({ok:false,error:'Local storage unavailable'});}return Promise.resolve({ok:true,localOnly:true});}
+
     var body=Object.assign({lesson:document.title||location.pathname,page:location.pathname},payload);
     body.name=window.wtCanonicalName(body.name);
     if(!body.name||body.name==='Без имени')return Promise.resolve({ok:false,error:'Name required'});
     var id=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
-    body.eventId=id;
+    body.eventId=id; body.occurredAt=new Date().toISOString();
     return new Promise(function(resolve){callbacks[id]=resolve;queue.push({id:id,body:body});persist();drain();});
   };
   window.addEventListener('online',drain);
