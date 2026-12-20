@@ -1,0 +1,24 @@
+name: Results email-off QA
+on:
+  push:
+    paths:
+      - '.github/workflows/results-email-off-qa.yml'
+permissions:
+  contents: read
+jobs:
+  qa:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          python - <<'PY'
+          import json, urllib.request
+          url='https://script.google.com/macros/s/AKfycbwByEOdSPguZ-zcSoMjC-1P_htfNM7nTpw2jb_5-f-du8qY0E1vTXmb2DVmAGkdD0it/exec'
+          p=dict(name='Test123',lesson='System QA — Telegram only',kind='SYSTEM TEST',phrase='Email disabled check',chosen='test',answer='test',correct=True,eventId='qa-email-off-20261220-01',page='/system-qa')
+          req=urllib.request.Request(url,data=json.dumps(p).encode(),headers={'Content-Type':'text/plain;charset=utf-8'})
+          with urllib.request.urlopen(req,timeout=60) as r:
+              d=json.load(r)
+          print(d,flush=True)
+          assert d.get('ok') and d.get('saved') and d.get('notification') is False
+          PY
