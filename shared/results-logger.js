@@ -184,16 +184,47 @@ window.wtCanonicalName = function(name) {
     .then(function(d){if(!d.ok)throw Error(d.error||'Save failed');queue.shift();persist();if(callbacks[item.id]){callbacks[item.id](d);delete callbacks[item.id];}busy=false;drain();})
     .catch(function(e){busy=false;console.error('We Talk results pending:',e);if(callbacks[item.id]){callbacks[item.id]({ok:false,pending:true,error:String(e)});delete callbacks[item.id];}if(/lock|429|503|network|fetch/i.test(String(e)))setTimeout(drain,15000);});
   }
+  // Version 3: identify page visits without changing the existing receiver's JSON schema.
+  // The receiver preserves `page` and `eventId` (explicit visitId/attemptId may be ignored).
+  // Store metadata in a fragment of the existing page field as a backwards-compatible fallback.
+  var visitId=makeId(), visitStartedAt=new Date().toISOString(), identities=Object.create(null);
+  function makeId(){try{if(window.crypto&&typeof window.crypto.randomUUID==='function')return window.crypto.randomUUID();}catch(e){}return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2);}
+  function teacherView(){try{return new URLSearchParams(location.search).get('teacher')==='1';}catch(e){return false;}}
+  function normalizeName(n){return window.wtCanonicalName(String(n||'').trim());}
+  function validName(n){return !!n&&n!=='Без имени'&&n.length<=100;}
+  function knownName(){try{var p=new URLSearchParams(location.search),n=p.get('name')||localStorage.getItem('wt_student_name')||'';return normalizeName(n);}catch(e){return '';}}
+  function defaultLesson(){return document.title||location.pathname;}
+  function enqueue(body,callback){var id=body.eventId;return new Promise(function(resolve){if(callback!==false)callbacks[id]=resolve;queue.push({id:id,body:body});persist();drain();if(callback===false)resolve({ok:true,queued:true});});}
+  function annotate(body,state,attempt,occurredAt){
+    body.eventId=makeId();body.occurredAt=occurredAt||new Date().toISOString();body.visitId=state.visit;body.attemptId=attempt||'';
+    var base=String(body.page||location.pathname).split('#')[0];body.page=base+'#wt_v='+encodeURIComponent(state.visit)+'&wt_a='+encodeURIComponent(attempt||'')+'&wt_e='+encodeURIComponent(body.eventId)+'&wt_t='+encodeURIComponent(body.occurredAt);
+    return body;
+  }
+  function ensureVisit(name,lesson){
+    var key=JSON.stringify([name,lesson]),state=identities[key];if(state)return state;
+    state={visit:visitId,attempt:'',seen:Object.create(null),reset:false};identities[key]=state;
+    var marker=annotate({name:name,lesson:lesson,page:location.pathname,kind:'WT_VISIT_V1',phrase:'Посещение урока',chosen:'',answer:'',eventType:'visit'},state,'',visitStartedAt);
+    enqueue(marker,false);return state;
+  }
+  function trackKnown(){if(teacherView())return;var name=knownName();if(validName(name))ensureVisit(name,defaultLesson());}
+  // Explicit attempt boundaries can also be supplied by new lesson code. For legacy
+  // lesson code, reset controls or repeating a question initiate a new series.
+  window.wtBeginAttempt=function(name,lesson){name=normalizeName(name||knownName());if(teacherView()||!validName(name))return;ensureVisit(name,lesson||defaultLesson()).reset=true;};
+  window.wtTrackVisit=function(name,lesson){name=normalizeName(name||knownName());if(!teacherView()&&validName(name))ensureVisit(name,lesson||defaultLesson());};
   window.logStudentResult=function(payload){
-
-
-    var body=Object.assign({lesson:document.title||location.pathname,page:location.pathname},payload);
-    body.name=window.wtCanonicalName(body.name);
-    if(!body.name||body.name==='Без имени')return Promise.resolve({ok:false,error:'Name required'});
-    var id=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
-    body.eventId=id; body.occurredAt=new Date().toISOString();
-    return new Promise(function(resolve){callbacks[id]=resolve;queue.push({id:id,body:body});persist();drain();});
+    var body=Object.assign({lesson:defaultLesson(),page:location.pathname},payload);
+    body.name=normalizeName(body.name);if(!validName(body.name))return Promise.resolve({ok:false,error:'Name required'});
+    if(teacherView()){body.eventId=makeId();body.occurredAt=new Date().toISOString();return enqueue(body);}
+    var state=ensureVisit(body.name,body.lesson),assessed=body.kind!=='Регистрация'&&body.kind!=='Начало просмотра материала'&&body.kind!=='WT_VISIT_V1';
+    if(assessed){var fingerprint=JSON.stringify([String(body.kind||''),String(body.phrase||''),String(body.answer||'')]);if(!state.attempt||state.reset||state.seen[fingerprint]){state.attempt=makeId();state.seen=Object.create(null);state.reset=false;}state.seen[fingerprint]=true;}
+    annotate(body,state,assessed?state.attempt:'');return enqueue(body);
   };
+  function onReady(){trackKnown();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',onReady,{once:true});else setTimeout(onReady,0);
+  // Capture name saves from older lessons that do not send a registration event.
+  document.addEventListener('submit',function(){setTimeout(trackKnown,0);},true);
+  document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('button,input[type=button],input[type=submit]');if(!b)return;var label=(b.textContent||b.value||'').trim().toLowerCase(),id=(b.id||'').toLowerCase();if(/сохранить имя|save name|продолжить/.test(label)||/save.?name/.test(id))setTimeout(trackKnown,0);if(/^(reset|restart)([-_].*)?$/.test(id)||b.classList&&b.classList.contains('reset')||/^(начать заново|сбросить|reset|try again|start over)$/.test(label))Object.keys(identities).forEach(function(k){identities[k].reset=true;});},true);
+  window.addEventListener('pageshow',function(e){if(e.persisted){visitId=makeId();visitStartedAt=new Date().toISOString();identities=Object.create(null);trackKnown();}});
   window.addEventListener('online',drain);
   drain();
 })();
