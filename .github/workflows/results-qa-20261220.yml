@@ -1,0 +1,33 @@
+name: Results QA one-time
+on:
+  push:
+    paths:
+      - '.github/workflows/results-qa-20261220.yml'
+permissions:
+  contents: read
+jobs:
+  qa:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Test registration and duplicate answer
+        run: |
+          python - <<'PY'
+          import json, urllib.request
+          url='https://script.google.com/macros/s/AKfycbwByEOdSPguZ-zcSoMjC-1P_htfNM7nTpw2jb_5-f-du8qY0E1vTXmb2DVmAGkdD0it/exec'
+          base={'name':'Test123','lesson':'System QA 2026-12-20','page':'/system-qa'}
+          def post(p):
+              req=urllib.request.Request(url,data=json.dumps(p).encode(),headers={'Content-Type':'text/plain;charset=utf-8'})
+              with urllib.request.urlopen(req,timeout=60) as r:
+                  d=json.load(r)
+              print(d,flush=True)
+              return d
+          a=post(dict(base,kind='Регистрация',phrase='Имя сохранено'))
+          assert a.get('ok') and a.get('registered') and a.get('notification') is False
+          p=dict(base,kind='SYSTEM TEST',phrase='Synthetic QA only',chosen='test',answer='test',correct=True,eventId='qa-20261220-unique-01')
+          b=post(p)
+          assert b.get('ok') and b.get('saved')
+          c=post(p)
+          assert c.get('ok') and c.get('duplicate')
+          PY
