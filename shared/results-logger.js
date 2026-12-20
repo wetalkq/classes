@@ -185,7 +185,7 @@ window.wtCanonicalName = function(name) {
     .catch(function(e){busy=false;console.error('We Talk results pending:',e);if(callbacks[item.id]){callbacks[item.id]({ok:false,pending:true,error:String(e)});delete callbacks[item.id];}if(/lock|429|503|network|fetch/i.test(String(e)))setTimeout(drain,15000);});
   }
   window.logStudentResult=function(payload){
-if(String(payload.kind||'').trim()==='Регистрация'){try{localStorage.setItem('wt_student_name',window.wtCanonicalName(payload.name));}catch(e){return Promise.resolve({ok:false,error:'Local storage unavailable'});}return Promise.resolve({ok:true,localOnly:true});}
+
 
     var body=Object.assign({lesson:document.title||location.pathname,page:location.pathname},payload);
     body.name=window.wtCanonicalName(body.name);
