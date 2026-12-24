@@ -192,7 +192,7 @@ window.wtCanonicalName = function(name) {
   function teacherView(){try{return new URLSearchParams(location.search).get('teacher')==='1';}catch(e){return false;}}
   function normalizeName(n){return window.wtCanonicalName(String(n||'').trim());}
   function validName(n){return !!n&&n!=='Без имени'&&n.length<=100;}
-  function knownName(){try{var p=new URLSearchParams(location.search),n=p.get('name')||localStorage.getItem('wt_student_name')||'';return normalizeName(n);}catch(e){return '';}}
+  function knownName(){if(window.WT_REQUIRE_EXPLICIT_NAME===true)return '';try{var p=new URLSearchParams(location.search),n=p.get('name')||localStorage.getItem('wt_student_name')||'';return normalizeName(n);}catch(e){return '';}}
   function defaultLesson(){return document.title||location.pathname;}
   function enqueue(body,callback){var id=body.eventId;return new Promise(function(resolve){if(callback!==false)callbacks[id]=resolve;queue.push({id:id,body:body});persist();drain();if(callback===false)resolve({ok:true,queued:true});});}
   function annotate(body,state,attempt,occurredAt){
