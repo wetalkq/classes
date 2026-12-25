@@ -190,7 +190,7 @@ button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visi
 <section aria-label="Student name" class="student-panel">
 <label for="studentName">Your name</label>
 <div class="student-row">
-<input autocomplete="name" id="studentName" maxlength="100" placeholder="Enter your first and last name" type="text"/>
+<input autocomplete="off" id="studentName" maxlength="100" placeholder="Enter your first name" type="text"/>
 <button id="saveStudentName" type="button">Save name</button>
 </div>
 <p class="student-reminder">Please use exactly the same name every time you complete a We Talk assignment. Your results will be saved under this name.</p>
@@ -365,67 +365,9 @@ button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visi
 </section>
 <footer>We Talk · B2–C1 · лексика по теме соцсетей, алгоритмов и книги Kyle Chayka «Filterworld»</footer>
 </div>
-<script src="shared/results-logger.js"></script>
-<script>
-let VIEWER_NAME = "";
-const nameInput = document.getElementById("studentName");
-const nameStatus = document.getElementById("studentStatus");
-try {
-  const savedName = localStorage.getItem("wt_student_name") || "";
-  if (savedName) { nameInput.value = savedName; VIEWER_NAME = savedName; nameStatus.textContent = "Saved name: " + savedName; }
-} catch(e) {}
-document.getElementById("saveStudentName").addEventListener("click", () => {
-  const name = nameInput.value.trim();
-  if (!name) { nameStatus.textContent = "Please enter your name before checking your answers."; nameInput.focus(); return; }
-  VIEWER_NAME = name;
-  try { localStorage.setItem("wt_student_name", name); } catch(e) {}
-  nameStatus.textContent = "Your name is saved for your next We Talk assignments.";
-});
-nameInput.addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("saveStudentName").click(); });
-
-// Native details/summary opens each card; tapping its reverse side closes it again.
-document.querySelectorAll('.flip-card .flip-back').forEach(back => {
-  back.addEventListener('click', () => {
-    const card = back.closest('details.flip-card');
-    if (card) card.open = false;
-  });
-});
-// JavaScript is used for card interaction and answer checking.
-
-function wireCheck(boxId, buttonId, scoreId){
-  document.getElementById(buttonId).addEventListener('click', ()=>{
-    if (!VIEWER_NAME) {
-      nameStatus.textContent = 'Please enter and save your name before checking your answers.';
-      nameInput.focus();
-      return;
-    }
-    const box = document.getElementById(boxId);
-    let correct = 0;
-    const selects = box.querySelectorAll('select.gap-select');
-    selects.forEach((sel, index)=>{
-      sel.classList.remove('correct','wrong');
-      const isCorrect = sel.value === sel.dataset.answer;
-      if(isCorrect){ sel.classList.add('correct'); correct++; }
-      else { sel.classList.add('wrong'); }
-      if (window.logStudentResult) {
-        window.logStudentResult({
-          name: VIEWER_NAME,
-          kind: boxId === 'storyBox1' ? 'Vocabulary gap-fill — personal experience' : 'Vocabulary gap-fill — Filterworld and algorithms',
-          phrase: 'Gap ' + (index + 1),
-          chosen: sel.value || 'No answer',
-          answer: sel.dataset.answer,
-          correct: isCorrect,
-          page: location.pathname
-        });
-      }
-    });
-    const scoreEl = document.getElementById(scoreId);
-    scoreEl.style.display='inline-block';
-    scoreEl.textContent = `Результат: ${correct} / ${selects.length}`;
-  });
-}
-wireCheck('storyBox1','checkGaps1','gapScore1');
-wireCheck('storyBox2','checkGaps2','gapScore2');
-</script>
+<script>window.WT_REQUIRE_EXPLICIT_NAME=true;</script>
+<script src="shared/results-logger.js?v=20261225-completion"></script>
+<script>window.WT_SELECT_LESSON={"groups":[{"box":"storyBox1","button":"checkGaps1","score":"gapScore1","kind":"Vocabulary gap-fill — personal experience"},{"box":"storyBox2","button":"checkGaps2","score":"gapScore2","kind":"Vocabulary gap-fill — Filterworld and algorithms"}],"flip":true};document.querySelectorAll('.flip-card .flip-back').forEach(back=>back.addEventListener('click',()=>{const card=back.closest('details.flip-card');if(card)card.open=false;}));</script>
+<script src="shared/verified-selects.js?v=20261225-1"></script>
 </body>
 </html>
