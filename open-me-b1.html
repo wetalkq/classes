@@ -110,7 +110,9 @@ footer{margin-top:42px;text-align:center;color:#8a6573;font-size:12px}.foot-orna
 </section>
 <footer><span class="foot-ornament" aria-hidden="true">✦</span>WE TALK · English with joy</footer>
 </main>
-<script src="https://we-talk.ru/shared/results-logger.js?v=20261219"></script>
+<script>window.WT_REQUIRE_EXPLICIT_NAME=true;</script>
+<script src="shared/results-logger.js?v=20261225-completion"></script>
+<script src="shared/verified-progress.js?v=20261225-1"></script>
 <script>
 'use strict';
 const vocab = [
@@ -132,7 +134,7 @@ const exercises = [
  {text:'The colour and size of a gift box can ______.',answer:'influence our choice',hint:'влиять на наш выбор'}
 ];
 const $=id=>document.getElementById(id);
-let savedName='', run=0, registration=0, visited=new Set();
+let visited=new Set();
 const grid=$('card-grid');
 vocab.forEach((v,i)=>{
  const b=document.createElement('button');b.type='button';b.className='flip';b.setAttribute('aria-pressed','false');
@@ -152,49 +154,21 @@ exercises.forEach((q,i)=>{
  rows.push({el,inp,q});$('questions').appendChild(el);
 });
 function status(id,msg,type=''){const e=$(id);e.textContent=msg;e.className='status'+(type?' '+type:'')}
-try{const prior=localStorage.getItem('wt_student_name');if(prior&&prior!=='Без имени'){$('name').value=prior;status('name-status','Проверь имя и нажми «Сохранить имя».')}}catch(e){}
-function within(p,ms){return Promise.race([Promise.resolve(p),new Promise(resolve=>setTimeout(()=>resolve({ok:false,pending:true}),ms))])}
-function report(payload){try{return typeof window.logStudentResult==='function'?within(window.logStudentResult(payload),17000):Promise.resolve({ok:false,unavailable:true})}catch(e){return Promise.resolve({ok:false,unavailable:true})}}
-$('name').addEventListener('input',()=>{registration++;savedName='';status('name-status','Нажми «Сохранить имя».');run++;status('result-status','')});
-$('name-form').addEventListener('submit',async e=>{
- e.preventDefault();const n=$('name').value.trim();
- if(!/^[\p{L}\p{M}]+(?:[-’'][\p{L}\p{M}]+)*$/u.test(n)){status('name-status','Введи только имя, без фамилии, цифр и пробелов.','bad');$('name').focus();return}
- const current=++registration;
- savedName=typeof window.wtCanonicalName==='function'?window.wtCanonicalName(n):n;
- $('name').value=n;try{localStorage.setItem('wt_student_name',n)}catch(e){}
- status('name-status','Имя принято. Сохраняем в хранилище…');
- const result=await report({name:savedName,kind:'Регистрация',phrase:'Имя сохранено',chosen:'',answer:''});
- if(current!==registration)return;
- if(result?.ok)status('name-status','Имя сохранено: '+n,'good');
- else if(result?.unavailable)status('name-status','Имя принято на этом устройстве. Сервер недоступен.','bad');
- else status('name-status','Имя принято. Сервер пока не подтвердил сохранение.','bad');
-});
 function norm(s){return String(s||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[.!?]+$/,'')}
 function updateProgress(){const n=rows.filter(r=>r.el.classList.contains('correct')).length;$('progress-text').textContent='Верных ответов: '+n+' из '+rows.length;$('progress-bar').setAttribute('aria-valuenow',String(n));$('progress-bar').firstElementChild.style.width=(n/rows.length*100)+'%';return n}
-$('exercise').addEventListener('submit',async e=>{
- e.preventDefault();
- if(!savedName){status('name-status','Сначала введи и сохрани имя.','bad');$('name').focus();$('name-form').scrollIntoView({block:'center',behavior:'smooth'});return}
- const name=savedName,id=++run, items=[];
- for(const r of rows){
-  const v=r.inp.value.trim(),ok=norm(v)===norm(r.q.answer);
-  r.el.classList.toggle('correct',ok);r.el.classList.toggle('incorrect',!ok);
-  r.inp.setAttribute('aria-invalid',String(!ok));
-  r.el.querySelector('.feedback').textContent=ok?'Верно!':v?'Пока неверно. Попробуй ещё раз.':'Впиши ответ.';
-  if(v)items.push({name,kind:'Open Me! — Vocabulary practice',phrase:r.q.text,chosen:v,answer:r.q.answer,correct:ok});
- }
- const score=updateProgress();$('result').textContent='Твой результат: '+score+' / '+rows.length+(score===rows.length?' — Well done!':'');
- if(!items.length){status('result-status','Введи ответы, чтобы сохранить результат.');return}
- try{const k='wt_open_me_b1_attempts';const history=JSON.parse(localStorage.getItem(k)||'[]');history.push({name,at:new Date().toISOString(),score,total:rows.length,answers:items});localStorage.setItem(k,JSON.stringify(history.slice(-50)))}catch(e){}
- status('result-status','Отправляем ответы в хранилище…');
- // All answers go through the shared We Talk queue, including repeated attempts.
- const results=await Promise.all(items.map(report));
- if(id!==run)return;
- const count=results.filter(r=>r?.ok).length;
- if(count===items.length)status('result-status','Все ответы сохранены в хранилище.','good');
- else if(results.every(r=>r?.unavailable))status('result-status','Ответы проверены, но сервер недоступен. Отправка не подтверждена.','bad');
- else status('result-status','Подтверждено '+count+' из '+items.length+' ответов. Остальные пока не подтверждены.','bad');
+let locked=false;
+const fields=rows.map((r,i)=>({field:r.inp,id:"gap-"+(i+1)}));
+const progress=window.wtCreateProgressController({input:$('name'),nameStatus:$('name-status'),saveButton:$('save-name'),fields,onUpdate:s=>status('result-status',s.hasAnswers?s.message:'',s.phase==='saved'?'good':s.phase==='error'?'bad':'')});
+$('name-form').addEventListener('submit',e=>{e.preventDefault();progress.save();});
+$('exercise').addEventListener('submit',e=>{
+ e.preventDefault();if(locked||!progress.ready())return;
+ let answered=0,recorded=true;
+ rows.forEach((r,i)=>{const v=r.inp.value.trim(),ok=Boolean(v)&&norm(v)===norm(r.q.answer);r.el.classList.toggle('correct',ok);r.el.classList.toggle('incorrect',Boolean(v)&&!ok);if(v)r.inp.setAttribute('aria-invalid',String(!ok));else r.inp.removeAttribute('aria-invalid');r.el.querySelector('.feedback').textContent=ok?'Верно!':v?'Пока неверно. Попробуй ещё раз.':'Впиши ответ.';if(v){answered++;recorded=progress.record(fields[i].id,{kind:'Open Me! — Vocabulary practice',phrase:r.q.text,chosen:v,answer:r.q.answer,correct:ok})&&recorded;}});
+ const score=updateProgress();$('result').textContent='Твой результат: '+score+' / '+rows.length+(answered<rows.length?' · Заполни все пропуски ('+answered+'/'+rows.length+').':score===rows.length?' — Well done!':'');
+ if(answered!==rows.length||!recorded){if(answered<rows.length)rows.find(r=>!r.inp.value.trim()).inp.focus();return;}
+ const marker=progress.finish();if(marker||progress.state().preview){locked=true;rows.forEach(r=>r.inp.disabled=true);$('check').disabled=true;}
 });
-$('reset').addEventListener('click',()=>{run++;for(const r of rows){r.inp.value='';r.el.classList.remove('correct','incorrect');r.inp.removeAttribute('aria-invalid');r.el.querySelector('.feedback').textContent=''}updateProgress();$('result').textContent='';status('result-status','');rows[0].inp.focus()});
+$('reset').addEventListener('click',()=>{locked=false;for(const r of rows){r.inp.disabled=false;r.inp.value='';r.el.classList.remove('correct','incorrect');r.inp.removeAttribute('aria-invalid');r.el.querySelector('.feedback').textContent=''}$('check').disabled=false;updateProgress();$('result').textContent='';progress.restart();rows[0].inp.focus();});
 </script>
 </body>
 </html>
