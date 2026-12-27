@@ -47,7 +47,10 @@ body{background:radial-gradient(ellipse at 70% 2%,#e0cfe4 0%,transparent 42%),re
 <form class="exercise definition-list" id="exercise-1" novalidate><h3 lang="en">What does it mean?</h3><p class="instructions">Прочитай определения на английском и впиши подходящее выражение. Используй каждую из десяти фраз один раз.</p><div class="progress-text" aria-live="polite">Верных ответов: 0 из 10</div><div class="progress-bar" role="progressbar" aria-label="Верных ответов" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i></i></div><div class="text-body"></div><div class="actions"><button type="submit" class="primary">Проверить ответы</button><button type="button" class="secondary reset">Начать заново</button></div><p class="result" aria-live="polite"></p><p class="status result-status" aria-live="polite"></p></form></section>
 <section class="section" aria-label="People-pleasing vocabulary practice"><form class="exercise" id="exercise-2" novalidate><h3 lang="en">When saying yes feels like a duty</h3><p class="instructions">Прочитай текст и заполни пропуски всеми 14 выражениями. Каждую фразу используй по одному разу. Написание over-apologise и over-apologize принимается.</p><div class="progress-text" aria-live="polite">Верных ответов: 0 из 14</div><div class="progress-bar" role="progressbar" aria-label="Верных ответов" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0"><i></i></div><div class="text-body"></div><div class="actions"><button type="submit" class="primary">Проверить ответы</button><button type="button" class="secondary reset">Начать заново</button></div><p class="result" aria-live="polite"></p><p class="status result-status" aria-live="polite"></p></form></section>
 <p class="repeat">Ты можешь проходить материал сколько угодно раз. Главное — всегда используй одно и то же имя.</p><footer class="footer"><div class="chapter-rule" aria-hidden="true">✦</div>WE TALK</footer></main>
-<script src="https://we-talk.ru/shared/results-logger.js?v=20261219"></script><script>
+<script>window.WT_REQUIRE_EXPLICIT_NAME=true;</script>
+<script src="shared/results-logger.js?v=20261225-completion"></script>
+<script src="shared/verified-progress.js?v=20261225-1"></script>
+<script>
 'use strict';
 const vocabulary=[
 {phrase:'emotionally drained',ipa:'/ɪˈməʊʃənəli dreɪnd/',ru:'эмоционально истощённый; эмоционально вымотанный',example:'I felt <b>emotionally drained</b> after the argument.'},
@@ -96,16 +99,11 @@ const task2=[
 ['When you always try to keep everyone happy, you may feel ',{a:0,h:'эмоционально истощённой'},'. Here are some signs that you might be trying too hard. You ',{a:10,h:'имеешь привычку извиняться слишком часто'},', even when you have done nothing wrong. You ',{a:11,h:'с трудом говоришь «нет»'},' because you worry about ',{a:6,h:'подвести кого-либо'},'. You ',{a:12,h:'соглашаешься со всеми'},', even when you have a different opinion. You may also ',{a:13,h:'менять себя, чтобы подстроиться под других'},' because you want to fit in. You may feel you have to ',{a:2,h:'подстраиваться под нормы'},' and look for ',{a:8,h:'одобрение окружающих'},'.'],
 ['Last Friday, Nina wanted a quiet evening at home. Her friends kept asking her to come out, and she eventually ',{a:7,h:'уступила'},'. She was upset because she often helps others ',{a:3,h:'в ущерб'},' her own needs. Sometimes people ',{a:4,h:'пользуются в своих интересах'},' her kindness. Now she is learning to ',{a:5,h:'отклонять'},' invitations when she needs a break. “You can ',{a:1,h:'открыто говорить то, что думаешь'},' without being rude,” her friend Jake told her. Jake is honest and always ',{a:9,h:'признаёт'},' his mistakes. He reminds Nina that a good friendship leaves room for both people’s needs.']
 ];
-let savedName='',registration=0;
 function status(el,msg,type=''){el.textContent=msg;el.classList.remove('good','bad');if(type)el.classList.add(type)}
-try{const prior=localStorage.getItem('wt_student_name');if(prior&&prior!=='Без имени'){$('name').value=prior;status($('name-status'),'Проверь имя и нажми «Сохранить имя».')}}catch(e){}
-function within(p,ms){return Promise.race([Promise.resolve(p),new Promise(resolve=>setTimeout(()=>resolve({ok:false,pending:true}),ms))])}
-function report(payload){try{return typeof window.logStudentResult==='function'?within(window.logStudentResult(payload),17000):Promise.resolve({ok:false,unavailable:true})}catch(e){return Promise.resolve({ok:false,unavailable:true})}}
-$('name').addEventListener('input',()=>{registration++;savedName='';status($('name-status'),'Нажми «Сохранить имя».')});
-$('name-form').addEventListener('submit',async e=>{e.preventDefault();const n=$('name').value.trim();if(!/^[\p{L}\p{M}]+(?:[-’'][\p{L}\p{M}]+)*$/u.test(n)){status($('name-status'),'Введи только имя, без фамилии, цифр и пробелов.','bad');$('name').focus();return}const current=++registration;savedName=typeof window.wtCanonicalName==='function'?window.wtCanonicalName(n):n;$('name').value=n;try{localStorage.setItem('wt_student_name',n)}catch(e){}status($('name-status'),'Имя принято. Сохраняем в хранилище…');const result=await report({name:savedName,kind:'Регистрация',phrase:'Имя сохранено',chosen:'',answer:''});if(current!==registration)return;if(result?.ok)status($('name-status'),'Имя сохранено: '+n,'good');else if(result?.unavailable)status($('name-status'),'Имя принято на этом устройстве. Сервер недоступен.','bad');else status($('name-status'),'Имя принято. Сервер пока не подтвердил сохранение.','bad')});
 function norm(s){return String(s||'').normalize('NFKC').trim().toLowerCase().replace(/[‘’]/g,"'").replace(/[‐‑‒–—]/g,'-').replace(/\s+/g,' ').replace(/\s*,\s*/g,', ').trim().replace(/[.,!?]+$/,'')}
+let controller,locked=false;const groups=[],allFields=[];
 function makeTask(id,data,words,kind){
- const form=$(id),body=form.querySelector('.text-body'),rows=[];let run=0;
+ const form=$(id),body=form.querySelector('.text-body'),rows=[];
  const setProgress=()=>{const n=rows.filter(r=>r.blank.classList.contains('correct')).length;form.querySelector('.progress-text').textContent='Верных ответов: '+n+' из '+rows.length;const bar=form.querySelector('.progress-bar');bar.setAttribute('aria-valuenow',String(n));bar.firstElementChild.style.width=(100*n/rows.length)+'%';return n};
  for(const para of data){
   const p=document.createElement('p');p.lang='en';
@@ -121,22 +119,27 @@ function makeTask(id,data,words,kind){
     blank.append(input,hint,feedback);p.appendChild(blank);
     const question=para.map((x,j)=>typeof x==='string'?x+(j===0&&(/^(Lena|Sam):$/.test(x)||id==='exercise-1')?' ':''):(x===part?'______':words[x.a].phrase)).join('');
     rows.push({blank,input,feedback,answer,question:question.replace(/\s+/g,' ').trim()});
-    input.addEventListener('input',()=>{run++;blank.classList.remove('correct','incorrect');input.removeAttribute('aria-invalid');feedback.textContent='';form.querySelector('.result').textContent='';status(form.querySelector('.result-status'),'');setProgress()});
+    input.addEventListener('input',()=>{blank.classList.remove('correct','incorrect');input.removeAttribute('aria-invalid');feedback.textContent='';form.querySelector('.result').textContent='';setProgress()});
    }
   });body.appendChild(p);
  }
- const resultEl=form.querySelector('.result'),statusEl=form.querySelector('.result-status');
- form.addEventListener('submit',async e=>{
-  e.preventDefault();if(!savedName){status($('name-status'),'Сначала введи и сохрани имя.','bad');$('name').focus();$('name-form').scrollIntoView({block:'center',behavior:'smooth'});return}
-  const name=savedName,idRun=++run,items=[];
-  for(const r of rows){const entered=r.input.value.trim(),ok=norm(entered)===norm(r.answer)||(r.answer==='tend to over-apologise'&&norm(entered)==='tend to over-apologize');r.blank.classList.toggle('correct',ok);r.blank.classList.toggle('incorrect',!ok);r.input.setAttribute('aria-invalid',String(!ok));r.feedback.textContent=ok?'Верно!':entered?'Пока неверно. Проверь выражение.':'Впиши выражение.';if(entered)items.push({name,kind,phrase:r.question,chosen:entered,answer:r.answer,correct:ok})}
-  const score=setProgress();resultEl.textContent='Твой результат: '+score+' / '+rows.length+(score===rows.length?' — Well done!':'');
-  if(!items.length){status(statusEl,'Введи ответы, чтобы сохранить результат.');return}
-  try{const k='wt_people_pleasing_b1_attempts';const history=JSON.parse(localStorage.getItem(k)||'[]');history.push({name,kind,at:new Date().toISOString(),score,total:rows.length,answers:items});localStorage.setItem(k,JSON.stringify(history.slice(-50)))}catch(e){}
-  status(statusEl,'Отправляем ответы в хранилище…');const results=await Promise.all(items.map(report));if(idRun!==run)return;const count=results.filter(r=>r?.ok).length;
-  if(count===items.length)status(statusEl,'Все ответы сохранены в хранилище.','good');else if(results.every(r=>r?.unavailable))status(statusEl,'Ответы проверены, но сервер недоступен. Отправка не подтверждена.','bad');else status(statusEl,'Подтверждено '+count+' из '+items.length+' ответов. Остальные пока не подтверждены.','bad');
+
+ const resultEl=form.querySelector('.result'),statusEl=form.querySelector('.result-status'),check=form.querySelector('button[type="submit"]'),retry=form.querySelector('.reset');
+ rows.forEach((r,i)=>{r.id=id+"-gap-"+(i+1);allFields.push({field:r.input,id:r.id});});
+ const group={rows,form,setProgress,resultEl,statusEl,check,retry};groups.push(group);
+ form.addEventListener('submit',e=>{
+  e.preventDefault();if(locked||!controller.ready())return;
+  let answered=0,recorded=true;
+  for(const r of rows){const entered=r.input.value.trim(),ok=Boolean(entered)&&(norm(entered)===norm(r.answer)||(r.answer==='tend to over-apologise'&&norm(entered)==='tend to over-apologize'));r.blank.classList.toggle('correct',ok);r.blank.classList.toggle('incorrect',Boolean(entered)&&!ok);if(entered)r.input.setAttribute('aria-invalid',String(!ok));else r.input.removeAttribute('aria-invalid');r.feedback.textContent=ok?'Верно!':entered?'Пока неверно. Проверь выражение.':'Впиши выражение.';if(entered){answered++;recorded=controller.record(r.id,{kind,phrase:r.question,chosen:entered,answer:r.answer,correct:ok})&&recorded;}}
+  const score=setProgress();resultEl.textContent='Твой результат: '+score+' / '+rows.length+(answered<rows.length?' · Заполни все пропуски ('+answered+'/'+rows.length+').':score===rows.length?' — Well done!':'');
+  if(answered!==rows.length||!recorded){if(answered<rows.length)rows.find(r=>!r.input.value.trim()).input.focus();return;}
+  if(controller.state().done!==allFields.length)return;
+  const marker=controller.finish();if(marker||controller.state().preview){locked=true;allFields.forEach(r=>r.field.disabled=true);groups.forEach(g=>g.check.disabled=true);}
  });
- form.querySelector('.reset').addEventListener('click',()=>{run++;for(const r of rows){r.input.value='';r.blank.classList.remove('correct','incorrect');r.input.removeAttribute('aria-invalid');r.feedback.textContent=''}setProgress();resultEl.textContent='';status(statusEl,'');rows[0].input.focus()});
+ retry.addEventListener('click',()=>{if(locked){locked=false;groups.forEach(clearGroup);controller.restart();}else{clearGroup(group);controller.clear(rows.map(r=>r.id));}rows[0].input.focus();});
 }
+function clearGroup(g){for(const r of g.rows){r.input.disabled=false;r.input.value='';r.blank.classList.remove('correct','incorrect');r.input.removeAttribute('aria-invalid');r.feedback.textContent=''}g.check.disabled=false;g.setProgress();g.resultEl.textContent='';}
 makeTask('exercise-1',task1,vocabulary,'People-Pleasing — Definitions');makeTask('exercise-2',task2,allWords,'People-Pleasing — Vocabulary in context');
+controller=window.wtCreateProgressController({input:$('name'),nameStatus:$('name-status'),saveButton:$('save-name'),fields:allFields,onUpdate:s=>groups.forEach(g=>status(g.statusEl,s.hasAnswers?s.message:'',s.phase==='saved'?'good':s.phase==='error'?'bad':''))});
+$('name-form').addEventListener('submit',e=>{e.preventDefault();controller.save();});
 </script></body></html>
