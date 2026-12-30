@@ -122,7 +122,7 @@ const ACTION_LABEL={join:'Joined',stage:'Opened stage',flip:'Revealed a card',ma
 </script><script>'use strict';
 const $=s=>document.getElementById(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const API='https://we-talk.ru/winter-salon-c1.html/api/';
+const API='https://wetalk-winter-salon.hoooooneeeyyyyy98.workers.dev/winter-salon-c1.html/api/';
 const hash=new URLSearchParams(location.hash.slice(1));
 const teacherToken=hash.get('teacher')||'',roomToken=hash.get('room')||'';
 const teacherMode=!!teacherToken,preview=!teacherMode&&!roomToken;
