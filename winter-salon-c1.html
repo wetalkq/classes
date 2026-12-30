@@ -404,7 +404,7 @@ function task(n,title,mins,how,body){return '<article class="worksheet-task"><he
 function lookupQ(id){if(id.startsWith('c'))return {...caseQ(Number(id.slice(1))),kind:'case'};let q=[...NEWGAPS,...EXTRA,...EXIT].find(q=>q.id===id);return q?{...q,kind:'gap'}:null}
 function simpleWarm(){return task(1,'Let’s talk',4,'<b>Answer the question next to your name.</b> Use the expressions below. Then ask the next person the follow-up question. Everyone speaks.',ROSTER.map((person,i)=>'<div class="worksheet-item '+(person===name&&!teacherMode?'assigned':'')+'"><b>'+esc(person)+(person===name&&!teacherMode?' · your question':'')+'</b><p class="prompt">'+esc(WARM[i].q)+'</p>'+words(WARM[i].words)+'<p class="follow-up"><b>Ask '+esc(ROSTER[(i+1)%4])+':</b> '+esc(WARM[i].follow)+'</p>'+(person===name||teacherMode?'<div class="mark-list">'+markButton('warm_answer','I answered','speak')+markButton('warm_ask','I asked the question','question')+'</div>':'')+'</div>').join(''))}
 function numberedMC(q,i,kind='gap'){return '<div class="numbered-question"><span class="item-num">'+(i+1)+'.</span>'+mc(q,kind)+'</div>'}
-function simpleVocab(){return task(2,'Match the expressions with their definitions',5,'<b>Click an expression on the left, then its definition on the right.</b> Complete all three sets. You can change your choices.',NEWMATCH.map(matchSet).join(''))+
+function simpleVocab(){return task(2,'Match the expressions with their definitions',5,'<b>Click an expression on the left, then its definition on the right.</b> After each set, ask and answer the speaking questions below it. You can change your matches.',NEWMATCH.map((set,i)=>matchSet(set,i)+matchPeerPractice(set,i)).join(''))+
 task(3,'Choose the correct expression',5,'<b>Read each sentence.</b> Click the expression that best completes it.',NEWGAPS.map((q,i)=>numberedMC(q,i)).join(''))+
 task(4,'Complete the collocations',3,'<b>Choose the missing word.</b> Read the completed sentence aloud.',EXTRA.map((q,i)=>numberedMC(q,i)).join('')+glossary())}
 function simpleCases(){let ids=teacherMode?[0,1,2,3]:[own()];return task(5,'Read, identify the problem and give advice',7,'<b>Read your assigned text silently. Choose the main problem.</b> Then tell the others what happened in your own words, give one piece of advice and answer their questions.',ids.map(i=>{let c=CASES[i];return '<div class="worksheet-item"><b>'+esc(ROSTER[i])+' · '+esc(c.title)+'</b><p class="case-text">'+esc(c.text)+'</p><p><strong>Choose the main problem:</strong></p>'+mc(caseQ(i),'case')+'<p class="prompt"><b>Discuss:</b> '+esc(c.ask)+'</p>'+words(c.words)+(teacherMode?'':'<div class="mark-list">'+markButton('case_summary','I explained my text','speak')+markButton('case_probe','I asked someone a question','question')+'</div>')+'</div>'}).join('')+'<div class="worksheet-item"><b>While listening:</b> Ask each speaker one question. At the end, say which person has the most difficult decision and explain why.</div>')}
@@ -457,6 +457,37 @@ function bankTask(){return task(12,'Extra discussion questions','optional','<b>C
 function stageMarkup(n){let body=n===6?fullDebate()+dilemmaTask()+roleplayTask():n===7?simpleExit()+bankTask():[simpleWarm,simpleVocab,simpleCases,simpleRounds,simplePlans][n-1]();return body+(teacherMode?'<div class="stage-live" id="stageLive'+n+'"></div>':'')}
 function renderNav(){$('stagePill').textContent=teacherMode?'Teacher':'12 tasks'}
 function initTeacher(){name='Linda';$('signIn').hidden=true;$('student').hidden=false;$('liveDock').hidden=false;$('scrollTools').hidden=false;renderStage();$('student').addEventListener('click',clickStudent);$('student').addEventListener('toggle',e=>{if(e.target.id==='glossary')learner.glossOpen=e.target.open},true);pollBoard();setInterval(pollBoard,3000);initializeScroll();}
+
+const MATCH_SPEAKING=[
+ [
+  {q:'What tends to leave you emotionally drained, and how do you recover?',a:'Social commitments can leave me emotionally drained when I have no time to myself. A quiet evening usually helps me recover.'},
+  {q:'When do you find it difficult to speak your mind?',a:'I find it difficult to speak my mind when I disagree with someone I respect, but I try to be honest without being rude.'},
+  {q:'Why do people sometimes conform to a group even when they disagree with its views?',a:'People may conform because they fear rejection or want to feel accepted.'},
+  {q:'How can you tell when someone is taking advantage of your kindness?',a:'I notice it when someone repeatedly expects favours but never respects my boundaries.'},
+  {q:'Have you ever worried about letting someone down by saying no?',a:'Yes. I once turned down an invitation because I needed rest, even though I worried I would let my friend down.'}
+ ],
+ [
+  {q:'What would help you step out of your comfort zone during the winter break?',a:'Trying a new activity on my own would help me step out of my comfort zone and become more confident.'},
+  {q:'What kind of experience has helped you broaden your horizons?',a:'Meeting people from different cultural backgrounds has helped me broaden my horizons and reconsider my assumptions.'},
+  {q:'If you had a free year, which passion would you pursue?',a:'I would pursue my passion for photography and develop a portfolio of my own work.'},
+  {q:'Would you take on temporary work to fund a trip? Why or why not?',a:'I would take on temporary work if it allowed me to travel without relying on other people financially.'},
+  {q:'How do you plan to make the most of your time during the break?',a:'I plan to make the most of my time by balancing rest with activities I enjoy.'}
+ ],
+ [
+  {q:'Is it always useful to question everything, or can it become exhausting?',a:'It is useful to question everything occasionally, but constantly doubting every decision can become exhausting.'},
+  {q:'How has being exposed to different cultures changed your perspective?',a:'Being exposed to different ways of living has made me less likely to judge people by my own standards.'},
+  {q:'Can social media contribute to the homogenisation of taste? How?',a:'Yes. When platforms repeatedly recommend the same trends, they can contribute to the homogenisation of taste.'},
+  {q:'Can you describe a feedback loop you have noticed in your online habits?',a:'When I watch several videos about a particular topic, I receive more recommendations on the same topic, creating a feedback loop.'},
+  {q:'What subtle influence has changed your preferences without you noticing?',a:'The recommendations of close friends have had a subtle influence on the kinds of books I choose.'}
+ ]
+];
+function matchPeerPractice(set,i){
+ const rows=MATCH_SPEAKING[i].map((item,j)=>{
+  const from=ROSTER[(j+i)%4],to=ROSTER[(j+i+1)%4],term=VOCAB[set[j]][0];
+  return '<div class="worksheet-item '+(from===name&&!teacherMode?'assigned':'')+'"><b>'+esc(from)+' asks '+esc(to)+(j===4?' · bonus question':'')+'</b><p class="prompt">'+esc(item.q)+'</p><p class="muted"><strong>Target expression:</strong> '+esc(term)+'</p>'+(teacherMode?'<div class="teacher-key"><strong>Sample answer:</strong> '+esc(item.a)+'</div>':'')+(from===name||teacherMode?'<div class="mark-list">'+markButton('match_'+i+'_ask_'+j,'I asked the question','question')+'</div>':'')+(to===name||teacherMode?'<div class="mark-list">'+markButton('match_'+i+'_answer_'+j,'I answered using the expression','speak')+'</div>':'')+'</div>';
+ }).join('');
+ return '<div class="panel match-speaking"><h3>Speak! Practise the expressions from Set '+(i+1)+'</h3><p class="task-instructions"><strong>Ask the question next to your name.</strong> The person you ask answers using the target expression. Then she asks the next person her question. Keep each answer short; ask the bonus question if you have time.</p>'+rows+'</div>';
+}
 
 if(teacherMode)initTeacher();else{initStudent();$('scrollTools').hidden=false;initializeScroll();}
 </script></body></html>
